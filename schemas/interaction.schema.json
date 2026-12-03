@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HA-RCTS Research Interaction",
+  "description": "An evidenced participant response to a research decision or intellectual contribution.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "interaction_id",
+    "actor_id",
+    "target_kind",
+    "target_id",
+    "target_participant_ids",
+    "interaction_type",
+    "condition",
+    "evidence_refs",
+    "linked_contribution_id",
+    "review_status",
+    "revision_history"
+  ],
+  "properties": {
+    "interaction_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "actor_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_kind": {
+      "type": "string",
+      "enum": [
+        "decision",
+        "contribution"
+      ]
+    },
+    "target_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_participant_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "interaction_type": {
+      "type": "string",
+      "enum": [
+        "agreement",
+        "disagreement",
+        "acceptance",
+        "rejection",
+        "challenge",
+        "request_for_justification"
+      ]
+    },
+    "condition": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "evidence_refs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "linked_contribution_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "review_status": {
+      "enum": [
+        "unreviewed",
+        "reviewed",
+        "disputed"
+      ]
+    },
+    "revision_history": {
+      "type": "array",
+      "items": {
+        "$ref": "revision.schema.json"
+      }
+    }
+  }
+}

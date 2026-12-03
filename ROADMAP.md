@@ -111,3 +111,27 @@ Acceptance criteria: versioned benchmark cases and scoring procedures support re
 Evaluate variability across LLMs, AI assistants, platforms, and repeated executions of the same model. Measure agreement in decision and contribution identification, attribution, classification, and operational behavior. Record model and skill versions, available resources, execution settings when known, and coverage limitations. Distinguish computational reproducibility on fixed records from interpretive reproducibility on identical research evidence.
 
 Acceptance criteria: publish reproducible evaluation protocols and measured variability, including within-model and between-model results. Do not claim identical execution behavior or cross-platform conformance without supporting evidence.
+
+### Interaction Network Analysis
+
+- Status: Backlog
+- Target release: Post-v0.1.0
+- Priority: To be determined
+
+Define directional human–AI interaction metrics, including mixed and unknown targets, self-directed interactions, and deduplication. Evaluate interaction type distributions, disagreement, conditional and contribution-linked rates before adopting additional reference metrics.
+
+### Conditional Interaction Resolution
+
+- Status: Backlog
+- Target release: Post-v0.1.0
+- Priority: To be determined
+
+Investigate explicit links between conditional positions and subsequent resolutions, preserving original evidence and history. Define resolution semantics and metric eligibility without inferring satisfaction from silence.
+
+### AI Agreement Bias Assessment
+
+- Status: Backlog
+- Target release: Post-v0.1.0
+- Priority: To be determined
+
+Investigate excessive or unsupported AI agreement using controlled benchmarks and human-reviewed evidence. Distinguish agreement frequency from bias and scientific quality; do not infer bias from agreement rates alone.

@@ -57,7 +57,8 @@
       "status": "adopted",
       "related_decisions": [],
       "contribution_ids": [
-        "C1"
+        "C1",
+        "C2"
       ],
       "evidence_refs": [
         "E1",
@@ -132,47 +133,84 @@
   ],
   "contributions": [
     {
-      "id": "C1",
-      "decision_id": "RD-001",
-      "actor": "H1",
-      "type": "origination",
+      "contribution_id": "C1",
       "description": "Propose baseline comparison",
-      "evidence_ids": [
+      "attribution": {
+        "kind": "individual",
+        "participant_ids": [
+          "H1"
+        ],
+        "candidate_ids": [],
+        "rationale": null
+      },
+      "primary_type": "origination",
+      "secondary_tags": [],
+      "decision_ids": [
+        "RD-001"
+      ],
+      "evidence_refs": [
         "E1"
       ],
+      "review_status": "unreviewed",
       "revision_history": []
     },
     {
-      "id": "C2",
-      "decision_id": "RD-002",
-      "actor": "A1",
-      "type": "refinement",
-      "description": "Add repeated trials",
-      "evidence_ids": [
+      "contribution_id": "C2",
+      "description": "Conduct repeated trials to improve the statistical reliability of the experimental evaluation.",
+      "attribution": {
+        "kind": "individual",
+        "participant_ids": [
+          "A1"
+        ],
+        "candidate_ids": [],
+        "rationale": null
+      },
+      "primary_type": "refinement",
+      "secondary_tags": [],
+      "decision_ids": [
+        "RD-001",
+        "RD-002"
+      ],
+      "evidence_refs": [
         "E2"
       ],
+      "review_status": "unreviewed",
       "revision_history": []
     }
   ],
   "interactions": [
     {
-      "id": "I1",
-      "actor": "A1",
-      "decision_id": "RD-001",
-      "stance": "agree",
-      "evidence_ids": [
+      "interaction_id": "I1",
+      "actor_id": "A1",
+      "target_kind": "decision",
+      "target_id": "RD-001",
+      "target_participant_ids": [
+        "H1"
+      ],
+      "interaction_type": "agreement",
+      "condition": null,
+      "evidence_refs": [
         "E2"
       ],
+      "linked_contribution_id": null,
+      "review_status": "unreviewed",
       "revision_history": []
     },
     {
-      "id": "I2",
-      "actor": "H1",
-      "decision_id": "RD-001",
-      "stance": "adopt",
-      "evidence_ids": [
+      "interaction_id": "I2",
+      "actor_id": "H1",
+      "target_kind": "decision",
+      "target_id": "RD-001",
+      "target_participant_ids": [
+        "H1"
+      ],
+      "interaction_type": "acceptance",
+      "condition": null,
+      "evidence_refs": [
         "E3"
       ],
+      "linked_contribution_id": null,
+      "review_status": "unreviewed",
       "revision_history": []
     }
   ],
@@ -226,6 +264,6 @@
   "coverage_limitations": [
     "Illustrative synthetic data; not empirical results.",
     "Internal participation scope is assumed for both synthetic participants.",
-    "Decision, contribution, and interaction records retain the earlier example format pending schema migration."
+    "All record types in this example have been migrated; checkpoint schema is pending. H1 is assumed to have adoption authority in this synthetic example."
   ]
 }

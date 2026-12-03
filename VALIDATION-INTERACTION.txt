@@ -1,0 +1,64 @@
+HA-RCTS interaction validation
+59 checks passed
+
+PASS Schema definition: attribution.schema.json
+PASS Schema definition: interaction.schema.json
+PASS Schema definition: evidence.schema.json
+PASS Schema definition: participant.schema.json
+PASS Schema definition: contribution.schema.json
+PASS Schema definition: revision.schema.json
+PASS Schema definition: decision.schema.json
+PASS Integrated participants[0]
+PASS Integrated participants[1]
+PASS Integrated evidence[0]
+PASS Integrated evidence[1]
+PASS Integrated evidence[2]
+PASS Integrated decisions[0]
+PASS Integrated decisions[1]
+PASS Integrated contributions[0]
+PASS Integrated contributions[1]
+PASS Integrated interactions[0]
+PASS Integrated interactions[1]
+PASS Accept type agreement
+PASS Accept type disagreement
+PASS Accept type acceptance
+PASS Accept type rejection
+PASS Accept type challenge
+PASS Accept type request_for_justification
+PASS Accept empty targets
+PASS Accept conditional
+PASS Accept contribution target
+PASS Accept linked contribution
+PASS Accept self-directed
+PASS Reject missing interaction_id
+PASS Reject missing actor_id
+PASS Reject missing target_kind
+PASS Reject missing target_id
+PASS Reject missing target_participant_ids
+PASS Reject missing interaction_type
+PASS Reject missing condition
+PASS Reject missing evidence_refs
+PASS Reject missing linked_contribution_id
+PASS Reject missing review_status
+PASS Reject missing revision_history
+PASS Reject empty evidence
+PASS Reject duplicate evidence
+PASS Reject duplicate targets
+PASS Reject invalid type
+PASS Reject invalid target kind
+PASS Reject empty condition
+PASS Reject empty link
+PASS Reject null actor
+PASS Reject extra field
+PASS Reject invalid revision
+PASS Reject multiple actors
+PASS Unique interaction IDs
+PASS I1 actor and target participants resolve
+PASS I1 target resolves
+PASS I1 evidence resolves
+PASS I2 actor and target participants resolve
+PASS I2 target resolves
+PASS I2 evidence resolves
+PASS Non-interaction records preserved
+
+Limitations: no full checkpoint schema, no semantic validation, no full contextual toolkit or metric engine. Linked contribution compatibility not exercised by integrated example (both links null).

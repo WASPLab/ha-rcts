@@ -1,0 +1,17 @@
+{
+  "interaction_id": "I1",
+  "actor_id": "A1",
+  "target_kind": "decision",
+  "target_id": "RD-001",
+  "target_participant_ids": [
+    "H1"
+  ],
+  "interaction_type": "agreement",
+  "condition": null,
+  "evidence_refs": [
+    "E2"
+  ],
+  "linked_contribution_id": null,
+  "review_status": "unreviewed",
+  "revision_history": []
+}

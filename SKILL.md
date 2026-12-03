@@ -102,7 +102,7 @@ Distinguish an externally sourced idea from the participant who introduces it. P
 
 ## 6. Research interaction tracking
 
-Record explicit agreement, disagreement, acceptance, rejection, challenge, and requests for justification as separate interaction events. Conditional positions MAY be recorded with their conditions; do not count them as unconditional agreement or disagreement unless explicitly resolved.
+Record explicit agreement, disagreement, acceptance, rejection, challenge, and requests for justification as separate interaction events. Conditional positions MAY be recorded with their conditions; do not count them as unconditional agreement or disagreement; record explicit subsequent unconditional positions separately.
 
 Identify actor, target decision or contribution, target participant(s) where supported, evidence, and any linked contribution. A critique may qualify as both a contribution and an interaction; link the records and count the intellectual input only once in contribution metrics. Mere agreement is an interaction, not a contribution. Distinguish repeated paraphrases from genuinely new responses. Record adoption in the decision log independently of expressed agreement.
 
@@ -136,6 +136,8 @@ Do not assign fractional intellectual credit or numerical attribution confidence
 ### Interaction Log
 
 `interaction_id`, `actor_id`, `target_kind` (decision/contribution), `target_id`, `target_participant_ids`, `interaction_type`, `condition`, `evidence_refs`, `linked_contribution_id`, `review_status`, `revision_history`.
+
+All eleven interaction fields are required. Each interaction has one registered actor, one existing decision or contribution target, and exactly one type: `agreement`, `disagreement`, `acceptance`, `rejection`, `challenge`, or `request_for_justification`. Record separate independently expressed positions or responses to distinct targets; do not automatically record agreement in addition to acceptance. `target_participant_ids` contains unique, evidenced registered participants and may be empty when unknown; self-directed interactions are permitted and should be distinguished from interpersonal interactions. At least one evidence reference is required. `condition` is null for unconditional positions, otherwise a nonempty description of the condition. Preserve conditional positions; record subsequent explicit unconditional positions separately. For reference agreement metrics count unconditional agreement and disagreement only; disclose excluded conditional records. `linked_contribution_id` is null unless a substantive intellectual contribution arises from the interaction itself; shared evidence alone does not establish a link. When attribution is confirmed, the actor must be compatible with the linked contribution attribution. Do not infer adoption or rejection of a decision from an interaction without evidence of authorized action. Preserve stable interaction IDs through revisions. Derive chronology from evidence; disclose gaps and do not equate evidence time with record creation time. Count each interaction once at project level; do not multiply counts by target participants. See `schemas/interaction.schema.json`.
 
 ### Shared evidence and review fields
 
@@ -185,7 +187,7 @@ For research decision origination and contribution distributions, use disjoint b
 
 ### Proposal and interaction metrics
 
-For proposal metrics, define eligibility, count each decision once at the cutoff, and report the full status distribution. For interaction metrics, define actor and target scope; do not infer unexpressed positions. Exclude unresolved conditional positions from the agreement denominator and disclose their count.
+For proposal metrics, define eligibility, count each decision once at the cutoff, and report the full status distribution. For interaction metrics, define actor and target scope; do not infer unexpressed positions. Exclude conditional positions from the agreement denominator and disclose their count; count subsequent explicit unconditional positions separately.
 
 ### Metric interpretation
 
