@@ -3,9 +3,6 @@ Human–AI Research Contribution Tracking Skill (v0.1.0)
 
 An open, model-agnostic protocol for documenting intellectual contributions in in human–AI collaborative research.
 
-
-# HA-RCTS
-
 ## Human–AI Research Contribution Tracking Skill
 
 *Making intellectual contributions in human–AI collaborative research
