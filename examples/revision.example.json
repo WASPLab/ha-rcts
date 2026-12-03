@@ -1,0 +1,23 @@
+{
+  "revision_id": "REV-001",
+  "prior_values": {
+    "origin_attribution": {
+      "kind": "individual",
+      "participant_ids": ["A1"],
+      "candidate_ids": [],
+      "rationale": null
+    }
+  },
+  "new_values": {
+    "origin_attribution": {
+      "kind": "individual",
+      "participant_ids": ["H1"],
+      "candidate_ids": [],
+      "rationale": null
+    }
+  },
+  "reason": "Newly provided evidence establishes that the researcher originally introduced the decision.",
+  "actor_id": "H1",
+  "evidence_refs": ["E5"],
+  "effective_at": null
+}

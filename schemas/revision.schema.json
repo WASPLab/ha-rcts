@@ -1,0 +1,51 @@
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HA-RCTS Revision",
+  "description": "A traceable modification to an existing research record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "revision_id",
+    "prior_values",
+    "new_values",
+    "reason",
+    "actor_id",
+    "evidence_refs",
+    "effective_at"
+  ],
+  "properties": {
+    "revision_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "prior_values": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "new_values": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "actor_id": {
+      "type": ["string", "null"],
+      "minLength": 1
+    },
+    "evidence_refs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "effective_at": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    }
+  }
+}
