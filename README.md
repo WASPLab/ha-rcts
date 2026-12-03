@@ -203,6 +203,276 @@ collaboration by enabling the systematic investigation of
 intellectual initiative, agreement asymmetry, critical engagement,
 contribution patterns, and decision-making influence.
 
+
+## Design Principles
+
+HA-RCTS is guided by a set of fundamental design principles intended
+to ensure its accessibility, reliability, transparency, and
+applicability across scientific disciplines and AI ecosystems.
+
+### 1. Openness
+
+HA-RCTS is an open, community-driven initiative. Its methodology,
+operational instructions, measurement criteria, and supporting
+resources should be publicly accessible, inspectable, and extensible.
+
+### 2. Platform and Model Independence
+
+The core methodology must remain independent of any specific AI
+model, assistant framework, technology provider, or deployment
+environment. Platform-specific integrations should not alter the
+fundamental contribution tracking and attribution methodology.
+
+### 3. Research Domain Independence
+
+HA-RCTS should be applicable across scientific disciplines and
+research methodologies without imposing domain-specific assumptions
+about how scientific research is conducted.
+
+### 4. Evidence-Based Attribution
+
+Intellectual contribution attribution must be supported by
+observable and traceable research interactions. Contributions
+must not be attributed based on unsupported assumptions,
+speculation, or incomplete recollection.
+
+When sufficient evidence is unavailable, attribution must be
+explicitly classified as uncertain or unknown.
+
+### 5. Attribution Neutrality
+
+The methodology must not inherently favor human or AI participants.
+Contributions should be assessed using consistent attribution
+criteria, regardless of their origin.
+
+Potential attribution bias, including AI self-assessment bias
+and human assessment bias, should be explicitly acknowledged.
+
+### 6. Separation of Contribution and Agreement
+
+Agreement with a research proposal does not constitute origination
+of that proposal. Similarly, accepting, refining, criticizing,
+or validating an idea represents a different form of participation
+from introducing the idea itself.
+
+These activities must be recorded and assessed independently.
+
+### 7. Separation of Quantity and Significance
+
+The number of intellectual contributions does not necessarily
+reflect their scientific importance or influence.
+
+Contribution quantity, nature, significance, and influence
+should be treated as distinct measurement dimensions.
+
+### 8. Auditability and Traceability
+
+Research contribution records should preserve sufficient evidence
+to enable authorized reviewers to examine, verify, challenge,
+and correct attribution decisions.
+
+Corrections should preserve the history of previous attribution
+records rather than silently overwrite them.
+
+### 9. Minimal Intrusiveness
+
+Contribution tracking should not unnecessarily interrupt the
+natural flow of scientific brainstorming, critical discussion,
+or collaborative research.
+
+The skill should operate as a supporting research instrument
+rather than impose a rigid research workflow.
+
+### 10. Human Oversight and Scientific Accountability
+
+Human researchers retain responsibility for scientific claims,
+research integrity, ethical compliance, and published outcomes.
+
+HA-RCTS documents AI intellectual contributions without assigning
+AI systems authorship rights or scientific accountability.
+
+### 11. Privacy and Research Data Sovereignty
+
+Researchers must retain control over their research records,
+intellectual property, and supporting attribution evidence.
+
+The methodology should not require public disclosure of
+confidential research discussions, unpublished findings,
+or sensitive research data.
+
+### 12. Transparency of Measurement
+
+Contribution metrics, attribution rules, assumptions, and
+methodological limitations must be explicitly documented.
+
+Reported contribution measurements should not imply a level
+of accuracy, completeness, or scientific validity beyond
+what the supporting evidence establishes.
+
+### 13. Accessibility and Extensibility
+
+HA-RCTS should be usable with minimal technical knowledge
+and without requiring specialized software for basic operation.
+
+Its architecture should support future extensions, automated
+tooling, additional contribution categories, and integration
+with emerging AI research environments.
+
+## Key Features
+
+HA-RCTS is designed to provide the following capabilities for
+documenting, measuring, and analyzing intellectual contributions
+in human–AI collaborative research.
+
+### 1. Continuous Research Contribution Tracking
+
+Track intellectual contributions throughout research discussions,
+brainstorming sessions, methodological development, and scientific
+problem-solving activities rather than relying exclusively on
+retrospective analysis.
+
+### 2. Structured Research Records
+
+Maintain three complementary research records:
+
+- **Research Decision Log:** Documents research ideas, hypotheses,
+  methodological choices, design decisions, their origins,
+  evolution, rationale, and current status.
+
+- **Contribution Log:** Documents individual intellectual
+  contributions, their contributors, contribution types,
+  associated research decisions, and supporting evidence.
+
+- **Interaction Log:** Documents intellectual interactions among
+  research participants, including agreement, disagreement,
+  acceptance, rejection, and responses to proposed ideas.
+
+Together, these records provide a structured representation
+of the collaborative research process.
+
+### 3. Intellectual Contribution Classification
+
+Classify intellectual contributions according to their nature,
+including:
+
+- Idea and hypothesis origination.
+- Conceptual and methodological refinement.
+- Alternative proposal.
+- Critical analysis and challenge.
+- Scientific reasoning and justification.
+- Validation and verification.
+- Knowledge synthesis.
+
+This classification enables researchers to distinguish between
+different forms of intellectual participation rather than
+treating all contributions as equivalent.
+
+### 4. Multi-Participant Attribution
+
+Support contribution tracking across multiple research
+participants, including:
+
+- Individual human researchers.
+- AI assistants.
+- Large language models.
+- Specialized AI agents.
+
+Each participant can be assigned a unique identifier to enable
+consistent attribution across research sessions and platforms.
+
+The methodology supports individual, joint, and uncertain
+contribution attribution.
+
+### 5. Research Decision Lifecycle Tracking
+
+Track the evolution of research decisions from their initial
+proposal through discussion, refinement, evaluation, adoption,
+rejection, or subsequent revision.
+
+Preserve the relationship between a research decision and the
+intellectual contributions that influenced its development.
+
+### 6. Contribution Metrics and Analytics
+
+Generate quantitative and qualitative measurements of
+human–AI research collaboration, including:
+
+- Contribution origination rates.
+- Contribution distribution by type and participant.
+- Proposal adoption and rejection rates.
+- Agreement and disagreement rates.
+- Critical engagement rates.
+- Refinement contributions.
+- Joint intellectual contributions.
+- Decision-making influence.
+
+Contribution metrics should be accompanied by their definitions,
+calculation methodologies, and interpretation limitations.
+
+### 7. Intellectual Provenance Mapping
+
+Establish traceable relationships between research outcomes
+and the intellectual contributions that influenced them.
+
+Enable researchers to reconstruct the evolution of a research
+idea, methodology, or discovery and identify the participants
+who contributed to its development.
+
+### 8. Evidence-Based Attribution and Verification
+
+Associate contribution and decision records with supporting
+research evidence, such as conversation references, research
+notes, documents, and relevant discussion excerpts.
+
+Distinguish between verified, uncertain, and unknown attribution
+rather than forcing attribution when evidence is insufficient.
+
+Support human review and correction of attribution records.
+
+### 9. Research Checkpoints and Session Continuity
+
+Support periodic research checkpoints to consolidate, review,
+and preserve contribution records.
+
+Enable researchers to resume contribution tracking across
+multiple research sessions without relying exclusively on
+the AI assistant's conversational memory.
+
+### 10. AI Contribution Disclosure Reports
+
+Generate structured reports summarizing the nature, extent,
+and documented influence of AI intellectual contributions
+within a research project.
+
+These reports can support:
+
+- Scientific publications.
+- Research technical reports.
+- Research project documentation.
+- Scientific discovery attribution.
+- Institutional AI disclosure requirements.
+- Research integrity assessments.
+
+### 11. Portable and Extensible Skill Architecture
+
+Provide a reusable core skill that can be adapted to different
+AI platforms and research environments.
+
+Support portable research records and standardized contribution
+categories to facilitate interoperability and continuity across
+AI assistants, models, and research workflows.
+
+### 12. Researcher-Controlled Operation
+
+Allow researchers to activate contribution tracking, request
+contribution summaries, review attribution decisions, correct
+records, and determine when research checkpoints are created.
+
+Researchers retain control over their contribution records
+and the disclosure of supporting research evidence.
+
+
+
 ## Quick start
 1. Load SKILL.md into your assistant as instructions or paste its contents into a new research session.
 2. Initialize HA-RCTS with a project identifier and participant identifiers.
