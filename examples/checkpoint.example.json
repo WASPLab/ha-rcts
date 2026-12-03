@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1.0",
+  "methodology_version": "0.1.0-draft",
+  "checkpoint_id": "CP-001",
+  "previous_checkpoint_id": null,
+  "checkpoint_type": "snapshot",
+  "project_id": "research-project-001",
+  "project_scope": "Experimental evaluation design",
+  "session_id": "S1",
+  "created_at": null,
+  "tracking_mode": "prospective",
+  "review": {
+    "status": "pending",
+    "reviewed_by": [],
+    "reviewed_at": null
+  },
+  "coverage": {
+    "session_ids": [],
+    "start_reference": null,
+    "end_reference": null,
+    "cutoff": null
+  },
+  "participants": [
+    {
+      "participant_id": "H1",
+      "display_label": "Researcher 1",
+      "participant_type": "human",
+      "participation_scope": "internal",
+      "model_version": null,
+      "revision_history": []
+    },
+    {
+      "participant_id": "A1",
+      "display_label": "AI Assistant 1",
+      "participant_type": "AI",
+      "participation_scope": "internal",
+      "model_version": null,
+      "revision_history": []
+    }
+  ],
+  "decisions": [],
+  "contributions": [],
+  "interactions": [],
+  "evidence": [],
+  "coverage_limitations": [
+    "Initial checkpoint; no research activities recorded.",
+    "Checkpoint creation timestamp unavailable."
+  ]
+}

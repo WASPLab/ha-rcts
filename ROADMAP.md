@@ -135,3 +135,19 @@ Investigate explicit links between conditional positions and subsequent resoluti
 - Priority: To be determined
 
 Investigate excessive or unsupported AI agreement using controlled benchmarks and human-reviewed evidence. Distinguish agreement frequency from bias and scientific quality; do not infer bias from agreement rates alone.
+
+### Incremental Checkpoints
+
+- Status: Backlog
+- Target release: Post-v0.1.0
+- Priority: Medium (proposed)
+
+Investigate delta snapshots to reduce storage and context consumption. Define reconstruction, ordering, missing predecessor handling and equivalence to cumulative snapshots before adoption.
+
+### Schema and Methodology Migration Toolkit
+
+- Status: Backlog
+- Target release: Post-v0.1.0
+- Priority: High (proposed)
+
+Support explicit version-aware migrations, preserve original snapshots, document mappings and unresolved fields, and validate migrated records. Distinguish schema changes from methodology changes and disclose effects on metric comparability.

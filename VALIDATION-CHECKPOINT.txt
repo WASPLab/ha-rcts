@@ -1,0 +1,67 @@
+HA-RCTS checkpoint validation
+JSON Schema Draft 2020-12; local references; date-time format checker enabled.
+PASS Schema definition: attribution.schema.json
+PASS Schema definition: interaction.schema.json
+PASS Schema definition: evidence.schema.json
+PASS Schema definition: participant.schema.json
+PASS Schema definition: contribution.schema.json
+PASS Schema definition: revision.schema.json
+PASS Schema definition: decision.schema.json
+PASS Schema definition: checkpoint.schema.json
+PASS Valid populated
+PASS Valid initial
+PASS Reject missing schema_version
+PASS Reject missing methodology_version
+PASS Reject missing checkpoint_id
+PASS Reject missing previous_checkpoint_id
+PASS Reject missing checkpoint_type
+PASS Reject missing project_id
+PASS Reject missing project_scope
+PASS Reject missing session_id
+PASS Reject missing created_at
+PASS Reject missing tracking_mode
+PASS Reject missing review
+PASS Reject missing coverage
+PASS Reject missing participants
+PASS Reject missing decisions
+PASS Reject missing contributions
+PASS Reject missing interactions
+PASS Reject missing evidence
+PASS Reject missing coverage_limitations
+PASS Reject invalid schema_version
+PASS Reject invalid methodology_version
+PASS Reject invalid checkpoint_type
+PASS Reject invalid checkpoint_id
+PASS Reject invalid created_at
+PASS Reject invalid tracking_mode
+PASS Reject invalid coverage_limitations
+PASS Reject invalid previous_checkpoint_id
+PASS Reject malformed nested participants
+PASS Reject malformed nested decisions
+PASS Reject malformed nested contributions
+PASS Reject malformed nested interactions
+PASS Reject malformed nested evidence
+PASS Reject reviewerless approved
+PASS Accept identified approved
+PASS Reject reviewerless changes_requested
+PASS Accept identified changes_requested
+PASS Reject stored metrics
+PASS Reject extra review field
+PASS Reject extra coverage field
+PASS Reject unfilled template
+PASS populated unique collection IDs
+PASS populated reviewer references
+PASS populated evidence sessions
+PASS populated no self predecessor
+PASS populated evidence references
+PASS populated reciprocal decision contribution links
+PASS populated interaction targets
+PASS initial unique collection IDs
+PASS initial reviewer references
+PASS initial evidence sessions
+PASS initial no self predecessor
+PASS initial evidence references
+PASS initial reciprocal decision contribution links
+PASS initial interaction targets
+Total: 63/63 passed.
+Selected contextual checks only; no predecessor chain, authority, semantic or empirical validation.

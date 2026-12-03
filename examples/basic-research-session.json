@@ -264,6 +264,6 @@
   "coverage_limitations": [
     "Illustrative synthetic data; not empirical results.",
     "Internal participation scope is assumed for both synthetic participants.",
-    "All record types in this example have been migrated; checkpoint schema is pending. H1 is assumed to have adoption authority in this synthetic example."
+    "H1 is assumed to have adoption authority in this synthetic example."
   ]
 }

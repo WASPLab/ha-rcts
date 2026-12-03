@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HA-RCTS Research Checkpoint",
+  "description": "A portable snapshot of documented research decisions, intellectual contributions, interactions, participants, and supporting evidence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "methodology_version",
+    "checkpoint_id",
+    "previous_checkpoint_id",
+    "checkpoint_type",
+    "project_id",
+    "project_scope",
+    "session_id",
+    "created_at",
+    "tracking_mode",
+    "review",
+    "coverage",
+    "participants",
+    "decisions",
+    "contributions",
+    "interactions",
+    "evidence",
+    "coverage_limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "methodology_version": {
+      "const": "0.1.0-draft"
+    },
+    "checkpoint_id": {
+      "$ref": "#/$defs/nonempty_string"
+    },
+    "previous_checkpoint_id": {
+      "$ref": "#/$defs/nullable_string"
+    },
+    "checkpoint_type": {
+      "const": "snapshot"
+    },
+    "project_id": {
+      "$ref": "#/$defs/nonempty_string"
+    },
+    "project_scope": {
+      "$ref": "#/$defs/nonempty_string"
+    },
+    "session_id": {
+      "$ref": "#/$defs/nonempty_string"
+    },
+    "created_at": {
+      "$ref": "#/$defs/nullable_timestamp"
+    },
+    "tracking_mode": {
+      "type": "string",
+      "enum": [
+        "prospective",
+        "retrospective",
+        "mixed"
+      ]
+    },
+    "review": {
+      "$ref": "#/$defs/review"
+    },
+    "coverage": {
+      "$ref": "#/$defs/coverage"
+    },
+    "participants": {
+      "type": "array",
+      "items": {
+        "$ref": "participant.schema.json"
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "$ref": "decision.schema.json"
+      }
+    },
+    "contributions": {
+      "type": "array",
+      "items": {
+        "$ref": "contribution.schema.json"
+      }
+    },
+    "interactions": {
+      "type": "array",
+      "items": {
+        "$ref": "interaction.schema.json"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "evidence.schema.json"
+      }
+    },
+    "coverage_limitations": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonempty_string"
+      }
+    }
+  },
+  "$defs": {
+    "nonempty_string": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nullable_string": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "nullable_timestamp": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "id_array": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonempty_string"
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "reviewed_by",
+        "reviewed_at"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "approved",
+            "changes_requested"
+          ]
+        },
+        "reviewed_by": {
+          "$ref": "#/$defs/id_array"
+        },
+        "reviewed_at": {
+          "$ref": "#/$defs/nullable_timestamp"
+        }
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "approved",
+              "changes_requested"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "reviewed_by": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "session_ids",
+        "start_reference",
+        "end_reference",
+        "cutoff"
+      ],
+      "properties": {
+        "session_ids": {
+          "$ref": "#/$defs/id_array"
+        },
+        "start_reference": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "end_reference": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "cutoff": {
+          "$ref": "#/$defs/nullable_string"
+        }
+      }
+    }
+  }
+}
