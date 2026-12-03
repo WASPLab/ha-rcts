@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HA-RCTS Evidence",
+  "description": "Evidence supporting research decisions, intellectual contributions, and research interactions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "evidence_id",
+    "session_id",
+    "source_type",
+    "source_participant_ids",
+    "source_ref",
+    "sequence",
+    "timestamp",
+    "excerpt_or_summary",
+    "representation",
+    "availability",
+    "revision_history"
+  ],
+  "properties": {
+    "evidence_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_type": {
+      "type": "string",
+      "enum": [
+        "conversation",
+        "document",
+        "code",
+        "experiment",
+        "dataset",
+        "other"
+      ]
+    },
+    "source_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "sequence": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "timestamp": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "excerpt_or_summary": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "representation": {
+      "enum": [
+        "exact_quote",
+        "summary",
+        null
+      ]
+    },
+    "availability": {
+      "type": "string",
+      "enum": [
+        "available",
+        "partially_available",
+        "unavailable"
+      ]
+    },
+    "revision_history": {
+      "type": "array",
+      "items": {
+        "$ref": "revision.schema.json"
+      }
+    },
+    "source_participant_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Identifiers of registered participants who produced the original evidence, independently of intellectual contribution attribution."
+    }
+  },
+  "if": {
+    "properties": {
+      "excerpt_or_summary": {
+        "type": "null"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "representation": {
+        "type": "null"
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "representation": {
+        "enum": [
+          "exact_quote",
+          "summary"
+        ]
+      }
+    }
+  }
+}

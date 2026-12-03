@@ -8,6 +8,7 @@
     "evidence_id",
     "session_id",
     "source_type",
+    "source_participant_ids",
     "source_ref",
     "sequence",
     "timestamp",
@@ -84,6 +85,15 @@
       "items": {
         "$ref": "revision.schema.json"
       }
+    },
+    "source_participant_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Identifiers of registered participants who produced the original evidence, independently of intellectual contribution attribution."
     }
   },
   "if": {
