@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HA-RCTS Research Decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "decision_id",
+    "description",
+    "origin_attribution",
+    "origin_contribution_id",
+    "rationale",
+    "status",
+    "related_decisions",
+    "contribution_ids",
+    "evidence_refs",
+    "status_history",
+    "review_status",
+    "revision_history"
+  ],
+  "properties": {
+    "decision_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "origin_attribution": {
+      "$ref": "attribution.schema.json"
+    },
+    "origin_contribution_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "rationale": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "status": {
+      "$ref": "#/$defs/decision_status"
+    },
+    "related_decisions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "decision_id",
+          "relationship_type"
+        ],
+        "properties": {
+          "decision_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "relationship_type": {
+            "enum": [
+              "refines",
+              "alternative_to",
+              "supersedes",
+              "depends_on",
+              "related_to"
+            ]
+          }
+        }
+      }
+    },
+    "contribution_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "status_history": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/status_transition"
+      }
+    },
+    "review_status": {
+      "enum": [
+        "unreviewed",
+        "reviewed",
+        "disputed"
+      ]
+    },
+    "revision_history": {
+      "type": "array",
+      "items": {
+        "$ref": "revision.schema.json"
+      }
+    }
+  },
+  "$defs": {
+    "decision_status": {
+      "type": "string",
+      "enum": [
+        "proposed",
+        "under_review",
+        "adopted",
+        "rejected",
+        "deferred",
+        "superseded"
+      ]
+    },
+    "status_transition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "previous_status",
+        "new_status",
+        "actor_id",
+        "rationale",
+        "evidence_refs",
+        "effective_at"
+      ],
+      "properties": {
+        "previous_status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/decision_status"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "new_status": {
+          "$ref": "#/$defs/decision_status"
+        },
+        "actor_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "rationale": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "evidence_refs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "effective_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}

@@ -116,9 +116,10 @@ Use the following logical fields. JSON is the default portable export format; re
 
 ### Research Decision Log
 
-`decision_id`, `description`, `origin_attribution`, `origin_contribution_id`, `rationale`, `status`, `related_decision_ids`, `contribution_ids`, `evidence_refs`, `status_history`, `review_status`, `revision_history`.
+`decision_id`, `description`, `origin_attribution`, `origin_contribution_id`, `rationale`, `status`, `related_decisions`, `contribution_ids`, `evidence_refs`, `status_history`, `review_status`, `revision_history`.
 
-Origin attribution uses the same structure as contribution attribution. Status history includes previous/new status, actor ID, evidence references, and rationale where available.
+Decision relationships are directional: `related_decisions` contains objects with `decision_id` and `relationship_type` (`refines`, `alternative_to`, `supersedes`, `depends_on`, `related_to`). The source decision bears the relationship to the target. No self-links or duplicate pairs; a superseded decision must have an incoming `supersedes` link from its replacement. Do not infer a relationship or adoption without evidence. The origin contribution may have any appropriate substantive primary type. Every decision has a nonempty status history, starting with the earliest evidenced status and null previous status; subsequent entries must chain and the last new status must equal current status. Each entry includes `previous_status`, `new_status`, `actor_id`, `rationale`, `evidence_refs`, `effective_at`; unknown actor, rationale or time may be null, but adoption requires an identifiable authorized actor and evidence. Lifecycle transitions are flexible and evidence-based; ordinary transitions do not create duplicate revisions. See `schemas/decision.schema.json`.
+
 
 ### Contribution Log
 
@@ -143,6 +144,8 @@ Evidence entries: `evidence_id`, `session_id`, `source_type`, `source_participan
 `representation` MUST be exact_quote or summary when content is present, and null when `excerpt_or_summary` is null. Exact quotes MUST preserve original wording. `availability` MUST be available, partially_available, or unavailable and describes accessibility of the original source, not authenticity, integrity, or scientific validity. Previously captured content MAY be retained when its source becomes unavailable. Mark evidence gaps and minimize sensitive excerpts. Evidence IDs MUST be stable and unique within the project; multiple records MAY reference the same evidence. Preserve revision history.
 
 Review status: unreviewed, reviewed, disputed. Review status is independent of attribution certainty. Revision entries include `revision_id`, `prior_values`, `new_values`, `reason`, `actor_id`, `evidence_refs`, and `effective_at` (when known). Preserve revisions within the affected record; do not maintain a separate top-level corrections array. If timing is unknown, preserve revision order and disclose any inability to reconstruct a historical cutoff.
+
+Revision rules: store only changed top-level attributes, with matching keys in `prior_values` and `new_values` and at least one actual change. Revision IDs are project-unique. Never change record identifiers or edit prior revision entries; append a correction instead. Reason is mandatory; actor and effective time may be null when unknown. Evidence references may be empty for appropriate administrative corrections, but attribution corrections require sufficient evidence. See `schemas/revision.schema.json`.
 
 ## 8. Reference metrics
 

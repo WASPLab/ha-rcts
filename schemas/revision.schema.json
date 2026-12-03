@@ -1,8 +1,6 @@
-
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "HA-RCTS Revision",
-  "description": "A traceable modification to an existing research record.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -32,7 +30,10 @@
       "minLength": 1
     },
     "actor_id": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "minLength": 1
     },
     "evidence_refs": {
@@ -44,7 +45,10 @@
       }
     },
     "effective_at": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "format": "date-time"
     }
   }

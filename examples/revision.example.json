@@ -3,7 +3,9 @@
   "prior_values": {
     "origin_attribution": {
       "kind": "individual",
-      "participant_ids": ["A1"],
+      "participant_ids": [
+        "A1"
+      ],
       "candidate_ids": [],
       "rationale": null
     }
@@ -11,13 +13,17 @@
   "new_values": {
     "origin_attribution": {
       "kind": "individual",
-      "participant_ids": ["H1"],
+      "participant_ids": [
+        "H1"
+      ],
       "candidate_ids": [],
       "rationale": null
     }
   },
-  "reason": "Newly provided evidence establishes that the researcher originally introduced the decision.",
+  "reason": "New evidence establishes human introduction (synthetic example).",
   "actor_id": "H1",
-  "evidence_refs": ["E5"],
+  "evidence_refs": [
+    "E5"
+  ],
   "effective_at": null
 }

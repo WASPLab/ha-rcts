@@ -69,3 +69,45 @@ Candidate categories include attribution correction, classification correction, 
 Design considerations: overlapping categories, classification consistency, backward compatibility, and migration of existing revisions without inventing historical classifications or modifying preserved history.
 
 Acceptance criteria: define and document classification semantics; establish version-aware validation and migration rules; demonstrate useful revision filtering and reporting; preserve existing revision histories. The attribute remains excluded from v0.1.0.
+
+### Research Decision Significance Assessment
+
+- Status: Backlog (proposed)
+- Target release: Post-v0.1.0 (proposed)
+- Priority: To be determined
+
+Investigate evidence-based significance assessment without equating counts with intellectual merit. No significance field is introduced in v0.1.0.
+
+### Deterministic Reference Metrics Engine
+
+- Type: Tooling enhancement
+- Priority: High (proposed)
+- Status: Backlog
+- Target release: Post-v0.1.0
+
+Develop a deterministic, version-aware reference implementation of HA-RCTS metrics, integrated with the optional Contextual Validation Toolkit. Calculate metrics from fixed records using explicit scope, denominator, exclusion, rounding, and unresolved-attribution rules. Report discrepancies with AI-generated metrics.
+
+Acceptance criteria: identical records, methodology versions, and calculation settings produce identical metric results; reference test cases pass; missing or invalid inputs are disclosed. Computational reproducibility does not establish the correctness of the underlying intellectual attribution.
+
+### Reliability and Conformance Benchmark Suite
+
+- Type: Testing and methodological enhancement
+- Priority: High (proposed)
+- Status: Backlog
+- Target release: Post-v0.1.0
+
+Develop standardized research conversations, human-reviewed reference annotations, expected operational behavior, and deterministic expected metrics. Evaluate decision and contribution identification, attribution, classification, instruction compliance, structural and contextual compliance, and metric accuracy. Include ambiguous cases with multiple defensible interpretations and document annotation and record-matching rules.
+
+Acceptance criteria: versioned benchmark cases and scoring procedures support repeatable evaluation; results distinguish semantic interpretation errors from computational and operational errors.
+
+### Cross-Model and Cross-Platform Consistency Evaluation
+
+- Type: Empirical evaluation
+- Priority: High (proposed)
+- Status: Backlog
+- Target release: Post-v0.1.0
+- Dependencies: Reliability and Conformance Benchmark Suite; Deterministic Reference Metrics Engine
+
+Evaluate variability across LLMs, AI assistants, platforms, and repeated executions of the same model. Measure agreement in decision and contribution identification, attribution, classification, and operational behavior. Record model and skill versions, available resources, execution settings when known, and coverage limitations. Distinguish computational reproducibility on fixed records from interpretive reproducibility on identical research evidence.
+
+Acceptance criteria: publish reproducible evaluation protocols and measured variability, including within-model and between-model results. Do not claim identical execution behavior or cross-platform conformance without supporting evidence.

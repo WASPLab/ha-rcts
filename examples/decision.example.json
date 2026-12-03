@@ -1,0 +1,47 @@
+{
+  "decision_id": "RD-001",
+  "description": "Use a baseline comparison",
+  "origin_attribution": {
+    "kind": "individual",
+    "participant_ids": [
+      "H1"
+    ],
+    "candidate_ids": [],
+    "rationale": null
+  },
+  "origin_contribution_id": "C1",
+  "rationale": null,
+  "status": "adopted",
+  "related_decisions": [],
+  "contribution_ids": [
+    "C1"
+  ],
+  "evidence_refs": [
+    "E1",
+    "E3"
+  ],
+  "status_history": [
+    {
+      "previous_status": null,
+      "new_status": "proposed",
+      "actor_id": "H1",
+      "rationale": null,
+      "evidence_refs": [
+        "E1"
+      ],
+      "effective_at": null
+    },
+    {
+      "previous_status": "proposed",
+      "new_status": "adopted",
+      "actor_id": "H1",
+      "rationale": null,
+      "evidence_refs": [
+        "E3"
+      ],
+      "effective_at": null
+    }
+  ],
+  "review_status": "unreviewed",
+  "revision_history": []
+}
