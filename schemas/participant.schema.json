@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HA-RCTS Participant",
+  "description": "A registered participant in a research project.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "participant_id",
+    "display_label",
+    "participant_type",
+    "participation_scope",
+    "model_version",
+    "revision_history"
+  ],
+  "properties": {
+    "participant_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "display_label": {
+      "type": "string",
+      "minLength": 1
+    },
+    "participant_type": {
+      "type": "string",
+      "enum": [
+        "human",
+        "AI"
+      ]
+    },
+    "participation_scope": {
+      "type": "string",
+      "enum": [
+        "internal",
+        "external"
+      ]
+    },
+    "model_version": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "revision_history": {
+      "type": "array",
+      "items": {
+        "$ref": "revision.schema.json"
+      }
+    }
+  }
+}

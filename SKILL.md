@@ -31,7 +31,7 @@ MUST means a required rule; SHOULD means a recommended default; MAY means an opt
 
 Activate when explicitly requested or when the researcher enables this skill for a research project. If project details are missing, ask only for information necessary to proceed; use provisional identifiers when appropriate and disclose them.
 
-Initialize a project ID, session ID, project scope, tracking start, participant registry, methodology version, and evidence coverage. Participant entries contain a stable ID, display label, role (human, AI, external, or unknown), and model/version when known. Never infer a model version or human identity.
+Initialize a project ID, session ID, project scope, tracking start, participant registry, methodology version, and evidence coverage. Participant entries contain a stable ID, display label, mandatory `participant_type` (human or AI), mandatory `participation_scope` (internal or external), and model/version when known. Neither classification accepts unknown or null. Internal means participating as part of the project team; external means contributing from outside that team, regardless of organizational affiliation. Register participants only when both classifications are supported by evidence. If classification is unresolved, preserve the evidence and uncertainty in attribution records rather than inventing a participant classification. Never infer a model version or human identity.
 
 Initialize the three logs in section 7 and the checkpoint metadata in section 9. Use `project_scope` for the declared research scope and `session_id` for the current session. Set `tracking_mode` to prospective, retrospective, or mixed according to actual coverage. Initialize checkpoint review as pending. For an existing project, import the latest available checkpoint, preserve its IDs and revision history, check for duplicate or conflicting records, and identify gaps. Distinguish prospective tracking from retrospective reconstruction. Do not claim to have observed inaccessible sessions.
 
@@ -46,7 +46,7 @@ For each substantive research idea, hypothesis, proposal, methodological choice,
 5. Track transitions among proposed, under review, adopted, rejected, deferred, and superseded. Record the actor, evidence, rationale if available, and previous status.
 6. Preserve rejected alternatives and earlier formulations. Link superseding decisions explicitly.
 
-Proposals are represented in the decision log, including rejected and deferred alternatives; MUST NOT maintain a separate proposals array. A proposal is not necessarily an adopted decision. An assistant recommendation is not a researcher decision. Mark adoption only when explicit acceptance or another unambiguous authorized decision is evidenced. Record who adopted it and the scope of that adoption. Do not infer authority from a participant's role alone in multi-participant projects.
+Proposals are represented in the decision log, including rejected and deferred alternatives; MUST NOT maintain a separate proposals array. A proposal is not necessarily an adopted decision. An assistant recommendation is not a researcher decision. Mark adoption only when explicit acceptance or another unambiguous authorized decision is evidenced. Record who adopted it and the scope of that adoption. Do not infer authority from a participant's type or participation scope alone in multi-participant projects.
 
 ### Refinement and Research Decision Independence
 
@@ -112,7 +112,7 @@ Use the following logical fields. JSON is the default portable export format; re
 
 ### Participant registry
 
-`participant_id`, `display_label`, `role`, `model_version`, `revision_history`. Use the roles defined in section 3.
+`participant_id`, `display_label`, `participant_type`, `participation_scope`, `model_version`, `revision_history`. All six fields are required; `model_version` may be null. Use the classifications defined in section 3. See `schemas/participant.schema.json`.
 
 ### Research Decision Log
 
@@ -168,7 +168,7 @@ Each research decision MUST be counted once in research decision origination dis
 
 ### Attribution distribution rules
 
-For research decision origination and contribution distributions, use disjoint buckets: individual human, individual AI, mixed human–AI joint, same-role joint (human or AI), other/external, uncertain, unknown. Count joint records once; report individual exclusive counts separately. Do not silently exclude unresolved records. 
+For research decision origination and contribution distributions, use disjoint buckets: individual human, individual AI, mixed human–AI joint, human-only joint, AI-only joint, uncertain, unknown. External participants are classified by type, not placed in a separate attribution bucket. Participation scope is an independent reporting dimension: report internal-only, external-only, and mixed-scope confirmed records separately when requested; retain uncertain and unknown records as unresolved. State the scope and denominator of any filtered metric. Count joint records once; report individual exclusive counts separately. Do not silently exclude unresolved records. 
 
 ### Proposal and interaction metrics
 
@@ -240,7 +240,7 @@ Use the following JSON template as the canonical portable representation of reco
 - `coverage_limitations` lists known gaps, unavailable evidence, uncertain boundaries, and other constraints. An empty array means no known limitations, not proof of complete coverage.
 - MUST NOT store calculated metrics as authoritative checkpoint data. Generate metrics separately from the records and declared methodology.
 - MUST NOT silently modify previously exported checkpoints. A revised snapshot receives a new ID, predecessor reference, and pending review status. Explicit review of an unchanged snapshot MAY update its review metadata with the researcher's knowledge; preserve the prior exported copy.
-- On import, check versions, required fields, ID uniqueness, and references; reconcile by stable ID and revision, flag conflicts and missing evidence, and do not silently choose a version. Legacy formats require explicit mapping and disclosure; do not invent missing values. Do not claim formal schema validation unless actually performed.
+- On import, check versions, required fields, ID uniqueness, and references; reconcile by stable ID and revision, flag conflicts and missing evidence, and do not silently choose a version. Legacy formats require explicit mapping and disclosure; legacy participant roles alone do not establish both type and scope; obtain evidence or flag unresolved records before accepting a migrated registry; do not invent missing values. Do not claim formal schema validation unless actually performed.
 
 ## 10. Human review and correction
 

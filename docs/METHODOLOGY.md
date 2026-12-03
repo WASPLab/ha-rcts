@@ -33,28 +33,34 @@ Use one primary type per contribution for mutually exclusive counts; optional se
 - Preserve external sources and prior work references; do not credit a participant with originating an externally sourced idea merely because they introduced it into the conversation.
 - Treat attribution review and scientific validation as separate processes.
 
+### Participant classification
+
+Each registered participant MUST have a known `participant_type` (`human` or `AI`) and `participation_scope` (`internal` or `external`). Internal participants are part of the research project team; external participants contribute from outside that team, irrespective of organizational affiliation. Neither field permits unknown or null. Do not infer classification or decision authority. If evidence is insufficient, retain the evidence and unresolved attribution rather than inventing a participant record. Attribution uncertainty remains distinct from participant classification.
+
 ## 4. Proposed research records
 
 The following are preliminary logical fields, not finalized machine-readable schemas.
 
 | Record | Suggested fields |
 |---|---|
+| Participant registry | Participant ID, display label, participant type, participation scope, model version (nullable), revision history |
 | Research Decision Log | Decision ID, description, origin attribution, origin contribution ID, rationale, status, linked contributions, evidence references, revision history |
 | Contribution Log | Contribution ID, participant IDs, attribution status, primary type, description, decision IDs (optional), evidence references, review status |
 | Interaction Log | Interaction ID, actor ID, target decision or contribution ID, interaction type, evidence references, linked contribution ID (optional) |
 
-Maintain project and session IDs, participant IDs and roles, reporting scope, methodology version, and available timestamps or sequence numbers. Use stable evidence references such as session/message IDs, document versions, or researcher-supplied excerpts. Never fabricate missing references or timestamps.
+Maintain project and session IDs, participant IDs, types, and participation scopes, reporting scope, methodology version, and available timestamps or sequence numbers. Use stable evidence references such as session/message IDs, document versions, or researcher-supplied excerpts. Never fabricate missing references or timestamps.
 
 Suggested decision statuses: proposed, under review, adopted, rejected, deferred, superseded. Preserve status transitions and evidence. Suggested interaction types: agreement, disagreement, acceptance, rejection, challenge, request for justification. Review status (e.g., unreviewed, reviewed, disputed) is independent of attribution certainty.
 
 ## 5. Proposed reference metrics
 
-Compute metrics on deduplicated records within a declared scope and checkpoint. Report counts and denominators alongside percentages. A zero denominator produces N/A, not zero percent. Do not silently exclude uncertain or unknown records.
+Compute metrics on deduplicated records within `project_id`, `project_scope`, and `coverage.cutoff`, using the latest effective revision at that cutoff. Disclose unknown coverage or cutoff and any exclusions. Report counts and denominators alongside percentages. A zero denominator produces N/A, not zero percent. Do not silently exclude uncertain or unknown records.
 
 | Metric | Proposed calculation |
 |---|---|
 | Contribution distribution | Exclusively attributed contributions for participant/group divided by all contributions |
-| Origination distribution | Exclusively attributed origination contributions for participant/group divided by all origination contributions |
+| Research decision origination distribution | Research decisions exclusively originated by participant/group divided by all recorded research decisions |
+| Origination contribution distribution | Exclusively attributed contributions classified as origination for participant/group divided by all contributions classified as origination |
 | Contribution type distribution | Contributions of a primary type divided by all contributions |
 | Participant refinement rate | Refinement contributions exclusively attributed to participant divided by all contributions exclusively attributed to that participant |
 | Joint contribution rate | Jointly attributed contributions divided by all contributions |
@@ -64,9 +70,26 @@ Compute metrics on deduplicated records within a declared scope and checkpoint. 
 | Agreement rate | Explicit agreement interactions divided by explicit agreement plus disagreement interactions for the specified actor and target group |
 | Critical engagement rate | Challenge interactions divided by all recorded substantive interactions for the specified actor and target group |
 
-Multiply ratios by 100 for percentages. For proposal metrics, report the status distribution including unresolved proposals; define the eligible proposal cohort and count each decision once using its status at the reporting cutoff. For interaction metrics, count distinct recorded responses, not repeated paraphrases; report the response counts and scope. Agreement rates describe observed expressed positions, not unexpressed attitudes.
+Multiply ratios by 100 for percentages. For proposal metrics, report the status distribution including unresolved proposals; define the eligible proposal cohort and count each decision once using its status at the reporting cutoff. For interaction metrics, count distinct recorded responses, not repeated paraphrases; report the response counts and scope. Agreement rates describe observed expressed positions, not unexpressed attitudes. Exclude unresolved conditional positions from the agreement denominator and disclose their count.
 
-For exclusive contribution distributions, use disjoint buckets: human-only, AI-only, mixed human–AI joint, same-role joint (human or AI), other/external, uncertain, and unknown. Report individual exclusive counts separately. Joint records count once in the overall total; do not assign fractional credit by default. Any alternative weighting must be disclosed.
+For research decision origination and contribution distributions, use disjoint buckets: individual human, individual AI, mixed human–AI joint, human-only joint, AI-only joint, uncertain, and unknown. External participants remain eligible for human–AI metrics and are classified by type. Participation scope is independent: confirmed records may be reported as internal-only, external-only, or mixed-scope; unresolved records remain separately visible. Declare the denominator and exclusions for any scope-filtered metric. Report individual exclusive counts separately. Joint records count once in the overall total; do not assign fractional credit by default. Any alternative weighting must be disclosed.
+
+### Research decision origination versus contribution origination
+
+Calculate research decision origination distribution from `origin_attribution` in decision records, including all statuses within the declared scope and cutoff. Calculate origination contribution distribution from contribution records whose `primary_type` is `origination`. Apply the same disjoint attribution buckets to both distributions, counting each decision or contribution once in its respective population, including uncertain and unknown records.
+
+A substantive refinement, alternative, validation proposal, or other contribution can originate a new decision when it introduces an independently actionable research choice. Preserve its primary contribution type; do not reclassify it solely because it originates a decision. The two distributions measure different properties and must not be combined into a single origination score. See Section 4 and Section 8 of [SKILL.md](../SKILL.md).
+
+### Illustrative decision origination example (synthetic)
+
+A human proposes baseline comparison (primary type: origination). An AI suggests repeated trials (primary type: refinement), an independently actionable research choice. The human adopts baseline comparison; repeated trials remain proposed.
+
+| Metric | Human | AI |
+|---|---:|---:|
+| Research decision origination distribution | 1/2 (50%) | 1/2 (50%) |
+| Origination contribution distribution | 1/1 (100%) | 0/1 (0%) |
+
+These counts describe recorded initiative, not scientific merit or adoption of the AI refinement.
 
 ### Illustrative example (synthetic)
 
