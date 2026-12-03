@@ -48,6 +48,34 @@ For each substantive research idea, hypothesis, proposal, methodological choice,
 
 Proposals are represented in the decision log, including rejected and deferred alternatives; MUST NOT maintain a separate proposals array. A proposal is not necessarily an adopted decision. An assistant recommendation is not a researcher decision. Mark adoption only when explicit acceptance or another unambiguous authorized decision is evidenced. Record who adopted it and the scope of that adoption. Do not infer authority from a participant's role alone in multi-participant projects.
 
+### Refinement and Research Decision Independence
+
+A refinement of an existing research decision MUST be evaluated
+to determine whether it introduces a distinct, substantive,
+and independently actionable research choice.
+
+- If the refinement introduces an independently actionable
+  research choice, it MUST receive a new research decision
+  identifier and reference the original research decision.
+
+- If the refinement improves or clarifies an existing research
+  decision without introducing an independently actionable
+  choice, it MUST be recorded as a contribution associated
+  with the existing research decision.
+
+- The original decision's intellectual attribution MUST
+  be preserved.
+
+- The origin of the new research decision MUST be attributed
+  to the participant or participants who introduced it.
+
+- The adoption of the original research decision MUST NOT
+  imply the adoption of its associated refinements.
+
+- A single intellectual contribution MUST NOT be counted
+  multiple times merely because it relates to multiple
+  research decisions.
+  
 ## 5. Intellectual contribution tracking
 
 Inspect each available research turn for distinct substantive intellectual inputs, including the assistant's own response. A message may contain zero, one, or several contributions. Split independently meaningful inputs; do not split one idea merely because it is verbose.
@@ -115,7 +143,8 @@ Compute only from deduplicated records within `project_id`, `project_scope`, and
 | Metric | Numerator / denominator |
 |---|---|
 | Contribution distribution | Exclusively attributed contributions for participant/group / all contributions |
-| Origination distribution | Exclusively attributed origination contributions for participant/group / all origination contributions |
+| Research decision origination distribution | Research decisions exclusively originated by participant/group / all recorded research decisions |
+| Origination contribution distribution | Exclusively attributed contributions classified as origination for participant/group / all contributions classified as origination |
 | Contribution type distribution | Contributions of a primary type / all contributions |
 | Participant refinement rate | Exclusively attributed refinements for participant / all exclusively attributed contributions for participant |
 | Joint contribution rate | Joint contributions / all contributions |
@@ -125,7 +154,27 @@ Compute only from deduplicated records within `project_id`, `project_scope`, and
 | Agreement rate | Explicit agreement interactions / explicit agreement plus disagreement interactions for specified actor and target group |
 | Critical engagement rate | Challenge interactions / all recorded substantive interactions for specified actor and target group |
 
-For contribution distributions, use disjoint buckets: individual human, individual AI, mixed human–AI joint, same-role joint (human or AI), other/external, uncertain, unknown. Count joint records once; report individual exclusive counts separately. Do not silently exclude unresolved records. For proposal metrics, define eligibility, count each decision once at the cutoff, and report the full status distribution. For interaction metrics, define actor and target scope; do not infer unexpressed positions. Exclude unresolved conditional positions from the agreement denominator and disclose their count.
+### Research decision origination and contribution origination
+
+Research decision origination and origination contribution distribution measure distinct aspects of intellectual participation and MUST be calculated independently.
+
+Research decision origination distribution MUST use the `origin_attribution` field of research decision records, regardless of the primary contribution type associated with the origin of each decision. Include all recorded decisions within the declared reporting scope, regardless of adoption status.
+
+Origination contribution distribution MUST use contribution records whose `primary_type` is `origination`.
+
+A contribution classified as refinement, alternative, validation, or another contribution type may originate a new research decision if it introduces a distinct, substantive, and independently actionable research choice, as defined in Section 4. Its primary classification MUST NOT be changed to origination solely because it originates a new decision.
+
+Each research decision MUST be counted once in research decision origination distribution. Each intellectual contribution MUST be counted once in contribution distribution. These distributions MUST NOT be interpreted as equivalent measurements or combined into a single origination score.
+
+### Attribution distribution rules
+
+For research decision origination and contribution distributions, use disjoint buckets: individual human, individual AI, mixed human–AI joint, same-role joint (human or AI), other/external, uncertain, unknown. Count joint records once; report individual exclusive counts separately. Do not silently exclude unresolved records. 
+
+### Proposal and interaction metrics
+
+For proposal metrics, define eligibility, count each decision once at the cutoff, and report the full status distribution. For interaction metrics, define actor and target scope; do not infer unexpressed positions. Exclude unresolved conditional positions from the agreement denominator and disclose their count.
+
+### Metric interpretation
 
 Describe influence qualitatively through evidence-linked contributions, revisions, and outcomes. Do not invent a universal significance score or causal metric. If the researcher requests alternative metrics, label them separately and document formulas and assumptions. See `docs/METHODOLOGY.md` for the reference methodology when available.
 
