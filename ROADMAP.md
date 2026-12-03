@@ -21,3 +21,12 @@ Proposed capabilities:
 Design considerations: canonical representation, trusted reference hashes, original-source versus stored-representation integrity, unavailable sources, privacy, platform independence, and backward compatibility. Integrity does not establish authenticity or scientific validity.
 
 Acceptance criteria: modifications can be detected against trusted reference hashes; verification is reproducible; failures are reported; attribution rules remain unchanged; existing checkpoints remain importable.
+
+### Partially Established Intellectual Attribution
+
+- Type: Methodological enhancement
+- Priority: Low
+- Status: Backlog
+- Target release: Post-v0.1.0
+
+Investigate representations of confirmed contributors alongside uncertain additional contributors without compromising mutually exclusive metric categories or introducing double counting. Preserve compatibility with existing records and require evidence-based auditing.

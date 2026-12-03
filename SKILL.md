@@ -96,7 +96,7 @@ For each contribution, assign a stable ID, describe the actual intellectual inpu
 
 ### Attribution
 
-Use individual, joint, uncertain, or unknown attribution. Individual means one evidenced contributor; joint means inseparable co-development supported by evidence. Sequential distinct inputs normally receive separate records. Uncertain means plausible candidates exist but evidence is insufficient; record candidates and rationale. Unknown means no defensible candidate can be identified. Do not assign fractional credit by default.
+Use individual, joint, uncertain, or unknown attribution. Individual means one evidenced contributor; joint means inseparable co-development supported by evidence. Sequential distinct inputs normally receive separate records. Uncertain means plausible candidates exist but evidence is insufficient; record candidates and rationale. Unknown means no defensible candidate can be identified. Do not assign fractional credit in the reference model.
 
 Distinguish an externally sourced idea from the participant who introduces it. Preserve the source reference when available; credit the participant only for any distinct intellectual input they add. Do not infer originality from the first visible mention if prior context is missing.
 
@@ -125,6 +125,10 @@ Origin attribution uses the same structure as contribution attribution. Status h
 `contribution_id`, `description`, `attribution`, `primary_type`, `secondary_tags`, `decision_ids`, `evidence_refs`, `review_status`, `revision_history`.
 
 Attribution fields: `kind` (individual/joint/uncertain/unknown), `participant_ids`, `candidate_ids`, `rationale`. For uncertain or unknown attribution, do not present candidates as confirmed contributors.
+
+Attribution classifications are mutually exclusive. `participant_ids` and `candidate_ids` MUST contain unique registered participant IDs. Individual attribution requires exactly one confirmed participant and no candidates; rationale may be null. Joint attribution requires at least two confirmed participants and no candidates. Uncertain attribution requires no confirmed participants and at least one candidate. Unknown attribution requires both arrays to be empty. Joint, uncertain, and unknown attribution MUST include a nonempty rationale. The rationale field is mandatory even when null is permitted.
+
+Do not assign fractional intellectual credit or numerical attribution confidence scores in the reference model. Attribution is embedded in the parent record; it has no independent identifier or revision history. Preserve corrections in the parent record's revision history. For partially established attribution, separate independently identifiable contributions when possible. If an inseparable input has unresolved complete attribution, classify it as uncertain and explain established and uncertain involvement in the rationale; list plausible registered contributors as candidates, not confirmed contributors. If no defensible registered candidate exists, use unknown and explain the limitation. Never populate both participant arrays simultaneously. The initial model does not encode partially confirmed attribution as a separate machine-readable category.
 
 ### Interaction Log
 
