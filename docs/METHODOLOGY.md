@@ -50,6 +50,16 @@ The following are preliminary logical fields, not finalized machine-readable sch
 
 Maintain project and session IDs, participant IDs, types, and participation scopes, reporting scope, methodology version, and available timestamps or sequence numbers. Use stable evidence references such as session/message IDs, document versions, or researcher-supplied excerpts. Never fabricate missing references or timestamps.
 
+### Evidence classification and chronology
+
+Evidence records use stable project-unique IDs and may support multiple decisions, contributions, or interactions. The source type is one of `conversation`, `document`, `code`, `experiment`, `dataset`, or `other`. The source reference identifies the original source using an available reference or a clearly marked local reference; use null when unavailable.
+
+Record `sequence` (nonnegative integer) and `timestamp` (ISO 8601 date-time with offset) independently. Either or both may be null. Sequence values are interpreted within their source/session context; do not infer a global chronology from unrelated sequences. Disclose chronology gaps affecting cutoff-based metrics.
+
+Record an exact quotation (`exact_quote`) or a summary (`summary`) when content is retained. If no content is retained, both `excerpt_or_summary` and `representation` are null. Original-source accessibility is classified as `available`, `partially_available`, or `unavailable`; this is independent of whether a previously captured excerpt remains accessible. Accessibility does not establish authenticity, integrity, or scientific validity. Preserve evidence revision history and minimize sensitive content.
+
+Legacy `sequence_or_timestamp` values are migrated only when their meaning and format are established. Preserve the original snapshot, document mappings and gaps, and flag unresolved required source classifications. Cryptographic evidence integrity is deferred to the project backlog.
+
 Suggested decision statuses: proposed, under review, adopted, rejected, deferred, superseded. Preserve status transitions and evidence. Suggested interaction types: agreement, disagreement, acceptance, rejection, challenge, request for justification. Review status (e.g., unreviewed, reviewed, disputed) is independent of attribution certainty.
 
 ## 5. Proposed reference metrics
