@@ -1,1 +1,29 @@
-{"methodology_version":"0.1.0-draft","project_id":"","session_id":"","tracking_mode":"prospective","participants":[],"decisions":[],"proposals":[],"contributions":[],"interactions":[],"corrections":[],"coverage_limitations":[]}
+{
+  "schema_version": "0.1.0",
+  "methodology_version": "0.1.0-draft",
+  "checkpoint_id": "",
+  "previous_checkpoint_id": null,
+  "checkpoint_type": "snapshot",
+  "project_id": "",
+  "project_scope": "",
+  "session_id": "",
+  "created_at": null,
+  "tracking_mode": "prospective",
+  "review": {
+    "status": "pending",
+    "reviewed_by": [],
+    "reviewed_at": null
+  },
+  "coverage": {
+    "session_ids": [],
+    "start_reference": null,
+    "end_reference": null,
+    "cutoff": null
+  },
+  "participants": [],
+  "decisions": [],
+  "contributions": [],
+  "interactions": [],
+  "evidence": [],
+  "coverage_limitations": []
+}

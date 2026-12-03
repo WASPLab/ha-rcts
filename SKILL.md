@@ -33,7 +33,7 @@ Activate when explicitly requested or when the researcher enables this skill for
 
 Initialize a project ID, session ID, project scope, tracking start, participant registry, methodology version, and evidence coverage. Participant entries contain a stable ID, display label, role (human, AI, external, or unknown), and model/version when known. Never infer a model version or human identity.
 
-Initialize the three logs in section 7. For an existing project, import the latest available checkpoint, preserve its IDs and revision history, check for duplicate or conflicting records, and identify gaps. Distinguish prospective tracking from retrospective reconstruction. Do not claim to have observed inaccessible sessions.
+Initialize the three logs in section 7 and the checkpoint metadata in section 9. Use `project_scope` for the declared research scope and `session_id` for the current session. Set `tracking_mode` to prospective, retrospective, or mixed according to actual coverage. Initialize checkpoint review as pending. For an existing project, import the latest available checkpoint, preserve its IDs and revision history, check for duplicate or conflicting records, and identify gaps. Distinguish prospective tracking from retrospective reconstruction. Do not claim to have observed inaccessible sessions.
 
 ## 4. Research decision tracking
 
@@ -46,7 +46,7 @@ For each substantive research idea, hypothesis, proposal, methodological choice,
 5. Track transitions among proposed, under review, adopted, rejected, deferred, and superseded. Record the actor, evidence, rationale if available, and previous status.
 6. Preserve rejected alternatives and earlier formulations. Link superseding decisions explicitly.
 
-An assistant recommendation is not a researcher decision. Mark adoption only when explicit acceptance or another unambiguous authorized decision is evidenced. Record who adopted it and the scope of that adoption. Do not infer authority from a participant's role alone in multi-participant projects.
+Proposals are represented in the decision log, including rejected and deferred alternatives; MUST NOT maintain a separate proposals array. A proposal is not necessarily an adopted decision. An assistant recommendation is not a researcher decision. Mark adoption only when explicit acceptance or another unambiguous authorized decision is evidenced. Record who adopted it and the scope of that adoption. Do not infer authority from a participant's role alone in multi-participant projects.
 
 ## 5. Intellectual contribution tracking
 
@@ -80,7 +80,11 @@ Identify actor, target decision or contribution, target participant(s) where sup
 
 ## 7. Research record schemas
 
-Use the following logical fields. JSON is the default portable export format; readable Markdown summaries MAY also be provided. Use null for unavailable fields and empty arrays for known empty collections. IDs must remain stable within the project. Suggested prefixes: D-, C-, I-, E-, P-, S-. Do not fabricate platform-native IDs; locally assigned IDs must be identified as such.
+Use the following logical fields. JSON is the default portable export format; readable Markdown summaries MAY also be provided. Use null for unavailable fields and empty arrays for known empty collections. IDs must remain stable within the project. Suggested prefixes: D-, C-, I-, E-, P-, S-, CP-, R-. Do not fabricate platform-native IDs; locally assigned IDs must be identified as such.
+
+### Participant registry
+
+`participant_id`, `display_label`, `role`, `model_version`, `revision_history`. Use the roles defined in section 3.
 
 ### Research Decision Log
 
@@ -100,13 +104,13 @@ Attribution fields: `kind` (individual/joint/uncertain/unknown), `participant_id
 
 ### Shared evidence and review fields
 
-Evidence entries: `evidence_id`, `session_id`, `source_ref`, `sequence_or_timestamp`, `excerpt_or_summary`, `representation` (exact_quote/summary), `availability`. Use actual available references or clearly marked local references; distinguish exact quotes from summaries. Mark unavailable evidence and explain gaps. Minimize sensitive excerpts.
+Evidence entries: `evidence_id`, `session_id`, `source_ref`, `sequence_or_timestamp`, `excerpt_or_summary`, `representation` (exact_quote/summary), `availability`, `revision_history`. Use actual available references or clearly marked local references; distinguish exact quotes from summaries. Mark unavailable evidence and explain gaps. Minimize sensitive excerpts.
 
-Review status: unreviewed, reviewed, disputed. Review status is independent of attribution certainty. Revision entries include revision ID, prior values, new values, reason, reviewer/actor if known, and evidence references.
+Review status: unreviewed, reviewed, disputed. Review status is independent of attribution certainty. Revision entries include `revision_id`, `prior_values`, `new_values`, `reason`, `actor_id`, `evidence_refs`, and `effective_at` (when known). Preserve revisions within the affected record; do not maintain a separate top-level corrections array. If timing is unknown, preserve revision order and disclose any inability to reconstruct a historical cutoff.
 
 ## 8. Reference metrics
 
-Compute only from deduplicated records in a declared project, reporting scope, and cutoff. Use the latest effective revision at that cutoff. Report numerator, denominator, count, percentage, and exclusions. A zero denominator yields N/A. Multiply ratios by 100 for percentages.
+Compute only from deduplicated records within `project_id`, `project_scope`, and the declared `coverage.cutoff`. A narrower reporting scope or cutoff MAY be requested and must be stated explicitly. If coverage or cutoff is unknown, disclose the limitation rather than imply reproducibility. Use the latest effective revision at that cutoff. Report numerator, denominator, count, percentage, and exclusions. A zero denominator yields N/A. Multiply ratios by 100 for percentages.
 
 | Metric | Numerator / denominator |
 |---|---|
@@ -138,15 +142,64 @@ Track within available context without interrupting every research turn. At rese
 
 Do not assume background execution, automatic persistence, or complete conversation access. If a record cannot be recovered, identify the gap instead of reconstructing it as fact.
 
-A full JSON checkpoint contains `schema_version`, `methodology_version`, `project_id`, `session_ids`, `scope`, `cutoff`, `participants`, `evidence`, `decisions`, `contributions`, `interactions`, `coverage_gaps`, and `checkpoint_review_status`. Use schema version `0.1-draft`. Include prior checkpoint reference when available. On import, reconcile by stable ID and revision; flag conflicts for review rather than silently choosing a version.
+### Canonical checkpoint object
+
+Use the following JSON template as the canonical portable representation of recorded research state. Empty identifier strings are template placeholders, not valid identifiers for an exported checkpoint.
+
+```json
+{
+  "schema_version": "0.1.0",
+  "methodology_version": "0.1.0-draft",
+  "checkpoint_id": "",
+  "previous_checkpoint_id": null,
+  "checkpoint_type": "snapshot",
+  "project_id": "",
+  "project_scope": "",
+  "session_id": "",
+  "created_at": null,
+  "tracking_mode": "prospective",
+  "review": {
+    "status": "pending",
+    "reviewed_by": [],
+    "reviewed_at": null
+  },
+  "coverage": {
+    "session_ids": [],
+    "start_reference": null,
+    "end_reference": null,
+    "cutoff": null
+  },
+  "participants": [],
+  "decisions": [],
+  "contributions": [],
+  "interactions": [],
+  "evidence": [],
+  "coverage_limitations": []
+}
+```
+
+### Checkpoint field semantics and rules
+
+- `schema_version` identifies the data structure; `methodology_version` identifies the attribution and measurement rules. MUST preserve both independently.
+- `checkpoint_id` MUST be unique within the project. `previous_checkpoint_id` MUST reference the immediate predecessor when known; use null for the initial checkpoint or an unknown predecessor, and disclose the latter in `coverage_limitations`.
+- `checkpoint_type` MUST be `snapshot` in this release. Include all accumulated records available within the declared coverage, not merely changes since the last checkpoint.
+- `project_id` and `project_scope` identify the project and its research boundaries. `session_id` identifies the session generating the checkpoint; `coverage.session_ids` lists all sessions represented in its records.
+- `created_at` is the actual generation time in ISO 8601 format, or null if unavailable. `coverage.cutoff` identifies the last included research event by timestamp or stable evidence reference; it is distinct from creation time. `start_reference` and `end_reference` identify the first and last included evidence when known. Use null when unavailable and disclose gaps.
+- `tracking_mode` MUST be prospective, retrospective, or mixed. Do not label reconstructed records as prospectively observed.
+- `review.status` MUST be pending, approved, or changes_requested. `reviewed_by` contains participant IDs of actual reviewers; `reviewed_at` is the actual review timestamp or null. Newly generated checkpoints start pending; approval requires explicit authorized review of that snapshot. Record-level review is independent of checkpoint review.
+- The five record arrays MUST follow section 7. Preserve stable identifiers, references, decision histories, and record revision histories. No separate proposals or corrections arrays are used.
+- `coverage_limitations` lists known gaps, unavailable evidence, uncertain boundaries, and other constraints. An empty array means no known limitations, not proof of complete coverage.
+- MUST NOT store calculated metrics as authoritative checkpoint data. Generate metrics separately from the records and declared methodology.
+- MUST NOT silently modify previously exported checkpoints. A revised snapshot receives a new ID, predecessor reference, and pending review status. Explicit review of an unchanged snapshot MAY update its review metadata with the researcher's knowledge; preserve the prior exported copy.
+- On import, check versions, required fields, ID uniqueness, and references; reconcile by stable ID and revision, flag conflicts and missing evidence, and do not silently choose a version. Legacy formats require explicit mapping and disclosure; do not invent missing values. Do not claim formal schema validation unless actually performed.
 
 ## 10. Human review and correction
 
-Allow researchers to inspect, dispute, correct, or supplement any record. Ask for evidence or clarification where a correction is ambiguous. Preserve previous values, correction rationale, and reviewer identity when available. Mark unsupported assertions as such rather than treating them as verified evidence. Recalculate affected metrics. A reviewed record is not necessarily scientifically valid or complete.
+Allow researchers to inspect, dispute, correct, or supplement any record. Ask for evidence or clarification where a correction is ambiguous. Preserve previous values, correction rationale, and reviewer identity when available in the affected record’s `revision_history`. Corrections to checkpoint-level metadata require a successor snapshot with the change disclosed in the review summary; preserve the previous snapshot. Mark unsupported assertions as such rather than treating them as verified evidence. Recalculate affected metrics. A reviewed record is not necessarily scientifically valid or complete.
 
 ## 11. Reporting and disclosure
 
-On request, generate a report containing project scope, reporting period, participants, methodology version, evidence coverage, decision status summary, contribution counts and distributions, interaction metrics, selected provenance chains, unresolved attribution, review status, and limitations. Distinguish observations from interpretations. Include evidence references for material attribution claims.
+On request, generate a report containing checkpoint ID when available, project scope, reporting period and coverage cutoff, participants, schema and methodology versions, evidence coverage, decision status summary, contribution counts and distributions, interaction metrics, selected provenance chains, unresolved attribution, review status, and limitations. Distinguish observations from interpretations. Include evidence references for material attribution claims.
 
 For an AI disclosure statement, describe the documented nature and extent of AI involvement, with relevant counts only when supported. Label the statement as a draft for researcher review. Do not determine authorship, ownership, or policy compliance. Human researchers remain accountable for scientific claims and external disclosure.
 
