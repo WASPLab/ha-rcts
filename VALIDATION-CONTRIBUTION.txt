@@ -1,0 +1,42 @@
+38 contribution instance tests passed; 27 negative tests.
+Six schema definitions checked. Integrated participant, evidence, decision and contribution records validated.
+Selected contextual checks passed: unique contribution IDs, participant/evidence references, reciprocal links, origin contribution and attribution consistency.
+Interaction and checkpoint schemas pending; semantic evidence sufficiency and full contextual validation not tested.
+C1 PASS
+C2 PASS
+unlinked contribution PASS
+secondary classification PASS
+primary origination PASS
+duplicate primary origination PASS
+primary refinement PASS
+duplicate primary refinement PASS
+primary alternative PASS
+duplicate primary alternative PASS
+primary critique PASS
+duplicate primary critique PASS
+primary justification PASS
+duplicate primary justification PASS
+primary validation PASS
+duplicate primary validation PASS
+primary synthesis PASS
+duplicate primary synthesis PASS
+invalid evidence_refs [] PASS
+invalid evidence_refs ['E2', 'E2'] PASS
+invalid decision_ids ['RD-001', 'RD-001'] PASS
+invalid secondary_tags ['critique', 'critique'] PASS
+invalid secondary_tags ['invalid'] PASS
+invalid primary_type invalid PASS
+invalid review_status invalid PASS
+invalid description  PASS
+invalid attribution {} PASS
+invalid revision_history [{}] PASS
+invalid status accepted PASS
+missing contribution_id PASS
+missing description PASS
+missing attribution PASS
+missing primary_type PASS
+missing secondary_tags PASS
+missing decision_ids PASS
+missing evidence_refs PASS
+missing review_status PASS
+missing revision_history PASS

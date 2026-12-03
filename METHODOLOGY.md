@@ -33,17 +33,40 @@ Use one primary type per contribution for mutually exclusive counts; optional se
 - Preserve external sources and prior work references; do not credit a participant with originating an externally sourced idea merely because they introduced it into the conversation.
 - Treat attribution review and scientific validation as separate processes.
 
+### Participant classification
+
+Each registered participant MUST have a known `participant_type` (`human` or `AI`) and `participation_scope` (`internal` or `external`). Internal participants are part of the research project team; external participants contribute from outside that team, irrespective of organizational affiliation. Neither field permits unknown or null. Do not infer classification or decision authority. If evidence is insufficient, retain the evidence and unresolved attribution rather than inventing a participant record. Attribution uncertainty remains distinct from participant classification.
+
+### Attribution object constraints
+
+Attribution classifications are mutually exclusive. `participant_ids` and `candidate_ids` MUST contain unique registered participant IDs. Individual attribution requires exactly one confirmed participant and no candidates; rationale may be null. Joint attribution requires at least two confirmed participants and no candidates. Uncertain attribution requires no confirmed participants and at least one candidate. Unknown attribution requires both arrays to be empty. Joint, uncertain, and unknown attribution MUST include a nonempty rationale. The rationale field is mandatory even when null is permitted.
+
+Do not assign fractional intellectual credit or numerical attribution confidence scores in the reference model. Attribution is embedded in the parent record; it has no independent identifier or revision history. Preserve corrections in the parent record's revision history. For partially established attribution, separate independently identifiable contributions when possible. If an inseparable input has unresolved complete attribution, classify it as uncertain and explain established and uncertain involvement in the rationale; list plausible registered contributors as candidates, not confirmed contributors. If no defensible registered candidate exists, use unknown and explain the limitation. Never populate both participant arrays simultaneously. The initial model does not encode partially confirmed attribution as a separate machine-readable category.
+
 ## 4. Proposed research records
 
 The following are preliminary logical fields, not finalized machine-readable schemas.
 
 | Record | Suggested fields |
 |---|---|
+| Participant registry | Participant ID, display label, participant type, participation scope, model version (nullable), revision history |
 | Research Decision Log | Decision ID, description, origin attribution, origin contribution ID, rationale, status, linked contributions, evidence references, revision history |
-| Contribution Log | Contribution ID, participant IDs, attribution status, primary type, description, decision IDs (optional), evidence references, review status |
+| Contribution Log | Contribution ID, description, attribution, primary type, secondary tags, decision IDs (array may be empty), evidence references, review status, revision history |
 | Interaction Log | Interaction ID, actor ID, target decision or contribution ID, interaction type, evidence references, linked contribution ID (optional) |
 
-Maintain project and session IDs, participant IDs and roles, reporting scope, methodology version, and available timestamps or sequence numbers. Use stable evidence references such as session/message IDs, document versions, or researcher-supplied excerpts. Never fabricate missing references or timestamps.
+Maintain project and session IDs, participant IDs, types, and participation scopes, reporting scope, methodology version, and available timestamps or sequence numbers. Use stable evidence references such as session/message IDs, document versions, or researcher-supplied excerpts. Never fabricate missing references or timestamps.
+
+### Evidence classification and chronology
+
+Evidence records use stable project-unique IDs and may support multiple decisions, contributions, or interactions. The source type is one of `conversation`, `document`, `code`, `experiment`, `dataset`, or `other`. The source reference identifies the original source using an available reference or a clearly marked local reference; use null when unavailable.
+
+Evidence provenance is recorded independently of intellectual attribution. The mandatory `source_participant_ids` array identifies registered participants who produced the original evidence. IDs must be unique within the array and resolve to the participant registry. Multiple producers may be recorded; use an empty array when producers cannot be established or are not applicable. Producing evidence does not by itself establish intellectual contribution, origination, agreement, adoption, or authority. During legacy migration, map known source actors only to registered participants and disclose unresolved provenance where applicable.
+
+Record `sequence` (nonnegative integer) and `timestamp` (ISO 8601 date-time with offset) independently. Either or both may be null. Sequence values are interpreted within their source/session context; do not infer a global chronology from unrelated sequences. Disclose chronology gaps affecting cutoff-based metrics.
+
+Record an exact quotation (`exact_quote`) or a summary (`summary`) when content is retained. If no content is retained, both `excerpt_or_summary` and `representation` are null. Original-source accessibility is classified as `available`, `partially_available`, or `unavailable`; this is independent of whether a previously captured excerpt remains accessible. Accessibility does not establish authenticity, integrity, or scientific validity. Preserve evidence revision history and minimize sensitive content.
+
+Legacy `sequence_or_timestamp` values are migrated only when their meaning and format are established. Preserve the original snapshot, document mappings and gaps, and flag unresolved required source classifications. Cryptographic evidence integrity is deferred to the project backlog.
 
 Suggested decision statuses: proposed, under review, adopted, rejected, deferred, superseded. Preserve status transitions and evidence. Suggested interaction types: agreement, disagreement, acceptance, rejection, challenge, request for justification. Review status (e.g., unreviewed, reviewed, disputed) is independent of attribution certainty.
 
@@ -67,7 +90,7 @@ Compute metrics on deduplicated records within `project_id`, `project_scope`, an
 
 Multiply ratios by 100 for percentages. For proposal metrics, report the status distribution including unresolved proposals; define the eligible proposal cohort and count each decision once using its status at the reporting cutoff. For interaction metrics, count distinct recorded responses, not repeated paraphrases; report the response counts and scope. Agreement rates describe observed expressed positions, not unexpressed attitudes. Exclude unresolved conditional positions from the agreement denominator and disclose their count.
 
-For research decision origination and contribution distributions, use disjoint buckets: individual human, individual AI, mixed human–AI joint, same-role joint (human or AI), other/external, uncertain, and unknown. Report individual exclusive counts separately. Joint records count once in the overall total; do not assign fractional credit by default. Any alternative weighting must be disclosed.
+For research decision origination and contribution distributions, use disjoint buckets: individual human, individual AI, mixed human–AI joint, human-only joint, AI-only joint, uncertain, and unknown. External participants remain eligible for human–AI metrics and are classified by type. Participation scope is independent: confirmed records may be reported as internal-only, external-only, or mixed-scope; unresolved records remain separately visible. Declare the denominator and exclusions for any scope-filtered metric. Report individual exclusive counts separately. Joint records count once in the overall total; do not assign fractional intellectual credit in the reference model. Any separately requested alternative metric must be disclosed and must not modify attribution records.
 
 ### Research decision origination versus contribution origination
 
@@ -99,3 +122,13 @@ Document influence through evidence-linked relationships between contributions, 
 At checkpoints, review evidence, classification, attribution, duplicate records, and decision status. Preserve the prior record, correction rationale, reviewer identity when available, and revision identifier. Recompute affected metrics after corrections. Reports should state scope, participants, methodology version, counts, denominators, uncertainty, evidence coverage, and limitations. Clearly distinguish observed contribution from scientific validity, authorship, and accountability.
 
 See [Workflow](WORKFLOW.md), [Design Principles](DESIGN_PRINCIPLES.md), and [Limitations](LIMITATIONS.md).
+
+## 8. Decision relationships and revision semantics
+
+Decision relationships are directional: `related_decisions` contains objects with `decision_id` and `relationship_type` (`refines`, `alternative_to`, `supersedes`, `depends_on`, `related_to`). The source decision bears the relationship to the target. No self-links or duplicate pairs; a superseded decision must have an incoming `supersedes` link from its replacement. Do not infer a relationship or adoption without evidence. The origin contribution may have any appropriate substantive primary type. Every decision has a nonempty status history, starting with the earliest evidenced status and null previous status; subsequent entries must chain and the last new status must equal current status. Each entry includes `previous_status`, `new_status`, `actor_id`, `rationale`, `evidence_refs`, `effective_at`; unknown actor, rationale or time may be null, but adoption requires an identifiable authorized actor and evidence. Lifecycle transitions are flexible and evidence-based; ordinary transitions do not create duplicate revisions. See `schemas/decision.schema.json`.
+
+Revision rules: store only changed top-level attributes, with matching keys in `prior_values` and `new_values` and at least one actual change. Revision IDs are project-unique. Never change record identifiers or edit prior revision entries; append a correction instead. Reason is mandatory; actor and effective time may be null when unknown. Evidence references may be empty for appropriate administrative corrections, but attribution corrections require sufficient evidence. See `schemas/revision.schema.json`.
+
+## 9. Contribution record constraints
+
+All nine contribution fields are required. Use exactly one primary type from the seven defined classifications. Secondary tags use the same enumeration, are unique, and MUST NOT repeat the primary type; they do not affect reference counts. Decision IDs may be empty; otherwise maintain reciprocal decision–contribution links. Each contribution MUST reference at least one evidence record; existence of a reference does not establish evidence sufficiency. Preserve stable contribution IDs through revisions. Count each distinct contribution once at project level regardless of decision links, with equal counting weight (not equal intellectual value). Do not add an acceptance status, significance weight, or independent timestamp/session field. Capture acceptance and rejection through interactions, and adoption through decision status. Derive original chronology from evidence where available; disclose gaps and do not equate evidence time with record creation time. See `schemas/contribution.schema.json`.

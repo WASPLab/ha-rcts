@@ -70,13 +70,13 @@ Design considerations: overlapping categories, classification consistency, backw
 
 Acceptance criteria: define and document classification semantics; establish version-aware validation and migration rules; demonstrate useful revision filtering and reporting; preserve existing revision histories. The attribute remains excluded from v0.1.0.
 
-### Research Decision Significance Assessment
+### Research Decision and Intellectual Contribution Significance Assessment
 
 - Status: Backlog (proposed)
 - Target release: Post-v0.1.0 (proposed)
 - Priority: To be determined
 
-Investigate evidence-based significance assessment without equating counts with intellectual merit. No significance field is introduced in v0.1.0.
+Investigate evidence-based significance assessment for research decisions and intellectual contributions, distinguishing frequency, significance, and impact without equating counts with intellectual merit. No significance field is introduced in v0.1.0.
 
 ### Deterministic Reference Metrics Engine
 

@@ -42,60 +42,139 @@
   ],
   "decisions": [
     {
-      "id": "RD-001",
-      "problem": "Evaluation design",
+      "decision_id": "RD-001",
       "description": "Use a baseline comparison",
-      "originators": [
-        "H1"
-      ],
-      "origin": "human",
+      "origin_attribution": {
+        "kind": "individual",
+        "participant_ids": [
+          "H1"
+        ],
+        "candidate_ids": [],
+        "rationale": null
+      },
+      "origin_contribution_id": "C1",
+      "rationale": null,
       "status": "adopted",
-      "authority": "H1",
-      "evidence_ids": [
+      "related_decisions": [],
+      "contribution_ids": [
+        "C1",
+        "C2"
+      ],
+      "evidence_refs": [
         "E1",
         "E3"
       ],
+      "status_history": [
+        {
+          "previous_status": null,
+          "new_status": "proposed",
+          "actor_id": "H1",
+          "rationale": null,
+          "evidence_refs": [
+            "E1"
+          ],
+          "effective_at": null
+        },
+        {
+          "previous_status": "proposed",
+          "new_status": "adopted",
+          "actor_id": "H1",
+          "rationale": null,
+          "evidence_refs": [
+            "E3"
+          ],
+          "effective_at": null
+        }
+      ],
+      "review_status": "unreviewed",
       "revision_history": []
     },
     {
-      "id": "RD-002",
-      "problem": "Evaluation reliability",
+      "decision_id": "RD-002",
       "description": "Conduct repeated trials",
-      "originators": [
-        "A1"
-      ],
-      "origin": "AI",
+      "origin_attribution": {
+        "kind": "individual",
+        "participant_ids": [
+          "A1"
+        ],
+        "candidate_ids": [],
+        "rationale": null
+      },
+      "origin_contribution_id": "C2",
+      "rationale": null,
       "status": "proposed",
-      "related_decision_ids": [
-        "RD-001"
+      "related_decisions": [
+        {
+          "decision_id": "RD-001",
+          "relationship_type": "refines"
+        }
       ],
-      "evidence_ids": [
+      "contribution_ids": [
+        "C2"
+      ],
+      "evidence_refs": [
         "E2"
       ],
+      "status_history": [
+        {
+          "previous_status": null,
+          "new_status": "proposed",
+          "actor_id": "A1",
+          "rationale": null,
+          "evidence_refs": [
+            "E2"
+          ],
+          "effective_at": null
+        }
+      ],
+      "review_status": "unreviewed",
       "revision_history": []
     }
   ],
   "contributions": [
     {
-      "id": "C1",
-      "decision_id": "RD-001",
-      "actor": "H1",
-      "type": "origination",
+      "contribution_id": "C1",
       "description": "Propose baseline comparison",
-      "evidence_ids": [
+      "attribution": {
+        "kind": "individual",
+        "participant_ids": [
+          "H1"
+        ],
+        "candidate_ids": [],
+        "rationale": null
+      },
+      "primary_type": "origination",
+      "secondary_tags": [],
+      "decision_ids": [
+        "RD-001"
+      ],
+      "evidence_refs": [
         "E1"
       ],
+      "review_status": "unreviewed",
       "revision_history": []
     },
     {
-      "id": "C2",
-      "decision_id": "RD-002",
-      "actor": "A1",
-      "type": "refinement",
-      "description": "Add repeated trials",
-      "evidence_ids": [
+      "contribution_id": "C2",
+      "description": "Conduct repeated trials to improve the statistical reliability of the experimental evaluation.",
+      "attribution": {
+        "kind": "individual",
+        "participant_ids": [
+          "A1"
+        ],
+        "candidate_ids": [],
+        "rationale": null
+      },
+      "primary_type": "refinement",
+      "secondary_tags": [],
+      "decision_ids": [
+        "RD-001",
+        "RD-002"
+      ],
+      "evidence_refs": [
         "E2"
       ],
+      "review_status": "unreviewed",
       "revision_history": []
     }
   ],
@@ -171,6 +250,6 @@
   "coverage_limitations": [
     "Illustrative synthetic data; not empirical results.",
     "Internal participation scope is assumed for both synthetic participants.",
-    "Decision, contribution, and interaction records retain the earlier example format pending schema migration."
+    "Interaction records retain the earlier example format pending schema migration; checkpoint schema is pending."
   ]
 }

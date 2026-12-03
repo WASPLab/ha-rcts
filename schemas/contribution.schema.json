@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HA-RCTS Intellectual Contribution",
+  "description": "A distinct substantive intellectual input to the research process.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contribution_id",
+    "description",
+    "attribution",
+    "primary_type",
+    "secondary_tags",
+    "decision_ids",
+    "evidence_refs",
+    "review_status",
+    "revision_history"
+  ],
+  "properties": {
+    "contribution_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "attribution": {
+      "$ref": "attribution.schema.json"
+    },
+    "primary_type": {
+      "$ref": "#/$defs/contribution_type"
+    },
+    "secondary_tags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/contribution_type"
+      }
+    },
+    "decision_ids": {
+      "$ref": "#/$defs/id_array"
+    },
+    "evidence_refs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "review_status": {
+      "enum": [
+        "unreviewed",
+        "reviewed",
+        "disputed"
+      ]
+    },
+    "revision_history": {
+      "type": "array",
+      "items": {
+        "$ref": "revision.schema.json"
+      }
+    }
+  },
+  "$defs": {
+    "contribution_type": {
+      "type": "string",
+      "enum": [
+        "origination",
+        "refinement",
+        "alternative",
+        "critique",
+        "justification",
+        "validation",
+        "synthesis"
+      ]
+    },
+    "id_array": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "primary_type": {
+            "const": "origination"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "secondary_tags": {
+            "not": {
+              "contains": {
+                "const": "origination"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "primary_type": {
+            "const": "refinement"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "secondary_tags": {
+            "not": {
+              "contains": {
+                "const": "refinement"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "primary_type": {
+            "const": "alternative"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "secondary_tags": {
+            "not": {
+              "contains": {
+                "const": "alternative"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "primary_type": {
+            "const": "critique"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "secondary_tags": {
+            "not": {
+              "contains": {
+                "const": "critique"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "primary_type": {
+            "const": "justification"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "secondary_tags": {
+            "not": {
+              "contains": {
+                "const": "justification"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "primary_type": {
+            "const": "validation"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "secondary_tags": {
+            "not": {
+              "contains": {
+                "const": "validation"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "primary_type": {
+            "const": "synthesis"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "secondary_tags": {
+            "not": {
+              "contains": {
+                "const": "synthesis"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

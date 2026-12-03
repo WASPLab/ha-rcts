@@ -1,0 +1,23 @@
+{
+  "contribution_id": "C2",
+  "description": "Conduct repeated trials to improve the statistical reliability of the experimental evaluation.",
+  "attribution": {
+    "kind": "individual",
+    "participant_ids": [
+      "A1"
+    ],
+    "candidate_ids": [],
+    "rationale": null
+  },
+  "primary_type": "refinement",
+  "secondary_tags": [],
+  "decision_ids": [
+    "RD-001",
+    "RD-002"
+  ],
+  "evidence_refs": [
+    "E2"
+  ],
+  "review_status": "unreviewed",
+  "revision_history": []
+}
