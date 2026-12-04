@@ -41,4 +41,15 @@ Contribution metrics, attribution rules, assumptions, and methodological limitat
 ## 13. Accessibility and Extensibility
 HA-RCTS should be usable with minimal technical knowledge and without requiring specialized software for basic operation. Its architecture should support future extensions, automated tooling, additional contribution categories, and integration with emerging AI research environments.
 
+## 14. Progressive Disclosure and Modular Knowledge Architecture
+HA-RCTS adopts a modular knowledge architecture in which core behavioral instructions are separated from detailed methodology, data schemas, operational procedures, templates, and illustrative examples.
+
+Supporting knowledge should be accessed on demand, according to the requirements of the current research operation, rather than requiring all knowledge to be loaded simultaneously.
+
+Each knowledge resource should have a clearly defined authoritative responsibility, minimizing unnecessary duplication and potential inconsistencies.
+
+Progressive disclosure should improve context efficiency, maintainability, and extensibility without compromising methodological consistency or compliance with mandatory requirements.
+
+When required knowledge is unavailable, HA-RCTS should support graceful degradation while explicitly disclosing the resulting limitations.
+
 See [Methodology](METHODOLOGY.md) and [Limitations](LIMITATIONS.md).

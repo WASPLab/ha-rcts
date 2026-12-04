@@ -1,6 +1,12 @@
 # Contribution Attribution and Measurement Methodology
 
-**Status: Initial draft — proposed rules and metrics require review and empirical evaluation.**
+**Methodology Version:** 0.1.0-draft
+
+**Status:** Reference methodology for HA-RCTS v0.1.0. The approved attribution, classification, counting and measurement rules remain subject to empirical evaluation and cross-model reliability assessment.
+
+## Methodological Authority
+
+This document is authoritative for intellectual attribution, contribution classification, research decision identification, interaction semantics, counting and reference metrics. Assistants MUST consult applicable rules. Machine-readable structures and constraints are defined by the JSON schemas in `schemas/`.
 
 ## 1. Scope and unit of analysis
 
@@ -43,11 +49,11 @@ Attribution classifications are mutually exclusive. `participant_ids` and `candi
 
 Do not assign fractional intellectual credit or numerical attribution confidence scores in the reference model. Attribution is embedded in the parent record; it has no independent identifier or revision history. Preserve corrections in the parent record's revision history. For partially established attribution, separate independently identifiable contributions when possible. If an inseparable input has unresolved complete attribution, classify it as uncertain and explain established and uncertain involvement in the rationale; list plausible registered contributors as candidates, not confirmed contributors. If no defensible registered candidate exists, use unknown and explain the limitation. Never populate both participant arrays simultaneously. The initial model does not encode partially confirmed attribution as a separate machine-readable category.
 
-## 4. Proposed research records
+## 4. Research record model
 
-The following are preliminary logical fields, not finalized machine-readable schemas.
+The following logical descriptions summarize the reference model; the eight JSON schemas are authoritative for exact fields and constraints.
 
-| Record | Suggested fields |
+| Record | Logical record description |
 |---|---|
 | Participant registry | Participant ID, display label, participant type, participation scope, model version (nullable), revision history |
 | Research Decision Log | Decision ID, description, origin attribution, origin contribution ID, rationale, status, linked contributions, evidence references, revision history |
@@ -64,17 +70,17 @@ Evidence provenance is recorded independently of intellectual attribution. The m
 
 Record `sequence` (nonnegative integer) and `timestamp` (ISO 8601 date-time with offset) independently. Either or both may be null. Sequence values are interpreted within their source/session context; do not infer a global chronology from unrelated sequences. Disclose chronology gaps affecting cutoff-based metrics.
 
-Record an exact quotation (`exact_quote`) or a summary (`summary`) when content is retained. If no content is retained, both `excerpt_or_summary` and `representation` are null. Original-source accessibility is classified as `available`, `partially_available`, or `unavailable`; this is independent of whether a previously captured excerpt remains accessible. Accessibility does not establish authenticity, integrity, or scientific validity. Preserve evidence revision history and minimize sensitive content.
+Preserve original wording in exact quotations. Record an exact quotation (`exact_quote`) or a summary (`summary`) when content is retained. If no content is retained, both `excerpt_or_summary` and `representation` are null. Original-source accessibility is classified as `available`, `partially_available`, or `unavailable`; this is independent of whether a previously captured excerpt remains accessible. Accessibility does not establish authenticity, integrity, or scientific validity. Preserve evidence revision history and minimize sensitive content.
 
 Legacy `sequence_or_timestamp` values are migrated only when their meaning and format are established. Preserve the original snapshot, document mappings and gaps, and flag unresolved required source classifications. Cryptographic evidence integrity is deferred to the project backlog.
 
-Suggested decision statuses: proposed, under review, adopted, rejected, deferred, superseded. Preserve status transitions and evidence. Suggested interaction types: agreement, disagreement, acceptance, rejection, challenge, request for justification. Review status (e.g., unreviewed, reviewed, disputed) is independent of attribution certainty.
+Supported decision statuses: proposed, under review, adopted, rejected, deferred, superseded. Preserve status transitions and evidence. Supported interaction types: agreement, disagreement, acceptance, rejection, challenge, request for justification. Review status (e.g., unreviewed, reviewed, disputed) is independent of attribution certainty.
 
-## 5. Proposed reference metrics
+## 5. Reference metrics
 
-Compute metrics on deduplicated records within `project_id`, `project_scope`, and `coverage.cutoff`, using the latest effective revision at that cutoff. Disclose unknown coverage or cutoff and any exclusions. Report counts and denominators alongside percentages. A zero denominator produces N/A, not zero percent. Do not silently exclude uncertain or unknown records.
+A narrower reporting scope or cutoff may be requested and must be stated explicitly. Compute metrics on deduplicated records within `project_id`, `project_scope`, and `coverage.cutoff`, using the latest effective revision at that cutoff. Disclose unknown coverage or cutoff and any exclusions. Report counts and denominators alongside percentages. A zero denominator produces N/A, not zero percent. Do not silently exclude uncertain or unknown records.
 
-| Metric | Proposed calculation |
+| Metric | Reference calculation |
 |---|---|
 | Contribution distribution | Exclusively attributed contributions for participant/group divided by all contributions |
 | Research decision origination distribution | Research decisions exclusively originated by participant/group divided by all recorded research decisions |
@@ -96,7 +102,7 @@ For research decision origination and contribution distributions, use disjoint b
 
 Calculate research decision origination distribution from `origin_attribution` in decision records, including all statuses within the declared scope and cutoff. Calculate origination contribution distribution from contribution records whose `primary_type` is `origination`. Apply the same disjoint attribution buckets to both distributions, counting each decision or contribution once in its respective population, including uncertain and unknown records.
 
-A substantive refinement, alternative, validation proposal, or other contribution can originate a new decision when it introduces an independently actionable research choice. Preserve its primary contribution type; do not reclassify it solely because it originates a decision. The two distributions measure different properties and must not be combined into a single origination score. See Section 4 and Section 8 of [SKILL.md](../SKILL.md).
+A substantive refinement, alternative, validation proposal, or other contribution can originate a new decision when it introduces an independently actionable research choice. Preserve its primary contribution type; do not reclassify it solely because it originates a decision. The two distributions measure different properties and must not be combined into a single origination score. See [SKILL.md](../SKILL.md), Research decision tracking and Reference metrics.
 
 ### Illustrative decision origination example (synthetic)
 
@@ -125,24 +131,26 @@ See [Workflow](WORKFLOW.md), [Design Principles](DESIGN_PRINCIPLES.md), and [Lim
 
 ## 8. Decision relationships and revision semantics
 
-Decision relationships are directional: `related_decisions` contains objects with `decision_id` and `relationship_type` (`refines`, `alternative_to`, `supersedes`, `depends_on`, `related_to`). The source decision bears the relationship to the target. No self-links or duplicate pairs; a superseded decision must have an incoming `supersedes` link from its replacement. Do not infer a relationship or adoption without evidence. The origin contribution may have any appropriate substantive primary type. Every decision has a nonempty status history, starting with the earliest evidenced status and null previous status; subsequent entries must chain and the last new status must equal current status. Each entry includes `previous_status`, `new_status`, `actor_id`, `rationale`, `evidence_refs`, `effective_at`; unknown actor, rationale or time may be null, but adoption requires an identifiable authorized actor and evidence. Lifecycle transitions are flexible and evidence-based; ordinary transitions do not create duplicate revisions. See `schemas/decision.schema.json`.
+Decision relationships are directional: `related_decisions` contains objects with `decision_id` and `relationship_type` (`refines`, `alternative_to`, `supersedes`, `depends_on`, `related_to`). The source decision bears the relationship to the target. No self-links or duplicate pairs; a superseded decision must have an incoming `supersedes` link from its replacement. Do not infer a relationship or adoption without evidence. The origin contribution may have any appropriate substantive primary type. Every decision has a nonempty status history, starting with the earliest evidenced status and null previous status; subsequent entries must chain and the last new status must equal current status. Each entry includes `previous_status`, `new_status`, `actor_id`, `rationale`, `evidence_refs`, `effective_at`; unknown actor, rationale or time may be null, but adoption requires an identifiable authorized actor and evidence. Lifecycle transitions are flexible and evidence-based; ordinary transitions do not create duplicate revisions. See [decision schema](../schemas/decision.schema.json).
 
-Revision rules: store only changed top-level attributes, with matching keys in `prior_values` and `new_values` and at least one actual change. Revision IDs are project-unique. Never change record identifiers or edit prior revision entries; append a correction instead. Reason is mandatory; actor and effective time may be null when unknown. Evidence references may be empty for appropriate administrative corrections, but attribution corrections require sufficient evidence. See `schemas/revision.schema.json`.
+Preserve revision order when timing is unknown and disclose inability to reconstruct historical cutoffs. Revision rules: store only changed top-level attributes, with matching keys in `prior_values` and `new_values` and at least one actual change. Revision IDs are project-unique. Never change record identifiers or edit prior revision entries; append a correction instead. Reason is mandatory; actor and effective time may be null when unknown. Evidence references may be empty for appropriate administrative corrections, but attribution corrections require sufficient evidence. See [revision schema](../schemas/revision.schema.json).
 
 ## 9. Contribution record constraints
 
-All nine contribution fields are required. Use exactly one primary type from the seven defined classifications. Secondary tags use the same enumeration, are unique, and MUST NOT repeat the primary type; they do not affect reference counts. Decision IDs may be empty; otherwise maintain reciprocal decision–contribution links. Each contribution MUST reference at least one evidence record; existence of a reference does not establish evidence sufficiency. Preserve stable contribution IDs through revisions. Count each distinct contribution once at project level regardless of decision links, with equal counting weight (not equal intellectual value). Do not add an acceptance status, significance weight, or independent timestamp/session field. Capture acceptance and rejection through interactions, and adoption through decision status. Derive original chronology from evidence where available; disclose gaps and do not equate evidence time with record creation time. See `schemas/contribution.schema.json`.
+All nine contribution fields are required. Use exactly one primary type from the seven defined classifications. Secondary tags use the same enumeration, are unique, and MUST NOT repeat the primary type; they do not affect reference counts. Decision IDs may be empty; otherwise maintain reciprocal decision–contribution links. Each contribution MUST reference at least one evidence record; existence of a reference does not establish evidence sufficiency. Preserve stable contribution IDs through revisions. Count each distinct contribution once at project level regardless of decision links, with equal counting weight (not equal intellectual value). Do not add an acceptance status, significance weight, or independent timestamp/session field. Capture acceptance and rejection through interactions, and adoption through decision status. Derive original chronology from evidence where available; disclose gaps and do not equate evidence time with record creation time. See [contribution schema](../schemas/contribution.schema.json).
 
-## Research interaction semantics
+## 10. Research interaction semantics
 
 All eleven interaction fields are required. Each interaction has one registered actor, one existing decision or contribution target, and exactly one type: `agreement`, `disagreement`, `acceptance`, `rejection`, `challenge`, or `request_for_justification`. Record separate independently expressed positions or responses to distinct targets; do not automatically record agreement in addition to acceptance. `target_participant_ids` contains unique, evidenced registered participants and may be empty when unknown; self-directed interactions are permitted and should be distinguished from interpersonal interactions. At least one evidence reference is required. `condition` is null for unconditional positions, otherwise a nonempty description of the condition. Preserve conditional positions; record subsequent explicit unconditional positions separately. For reference agreement metrics count unconditional agreement and disagreement only; disclose excluded conditional records. `linked_contribution_id` is null unless a substantive intellectual contribution arises from the interaction itself; shared evidence alone does not establish a link. When attribution is confirmed, the actor must be compatible with the linked contribution attribution. Do not infer adoption or rejection of a decision from an interaction without evidence of authorized action. Preserve stable interaction IDs through revisions. Derive chronology from evidence; disclose gaps and do not equate evidence time with record creation time. Count each interaction once at project level; do not multiply counts by target participants. See [interaction schema](../schemas/interaction.schema.json).
 
 Additional interaction metrics and directional target-group rules remain deferred. A high agreement rate alone does not establish bias or scientific quality.
 
-## Checkpoint structure and validation
+## 11. Checkpoint structure and validation
 
 The reference [checkpoint schema](../schemas/checkpoint.schema.json) integrates the five record collections, with embedded attribution and revision objects. All 18 root fields are required; empty collections are permitted. Schema and methodology versions are independently recorded and fixed to `0.1.0` and `0.1.0-draft` for this reference schema. Only cumulative snapshots are supported. Predecessor links are logical, not cryptographic. Preserve earlier exports; record corrections in successor snapshots and parent record revision histories. No separate checkpoint revision history or stored metrics is included.
 
 Coverage boundaries are independent of creation time; disclose missing boundaries, predecessors and historical records when relevant. Evidence sessions must appear in coverage sessions. Review is mandatory metadata; approved and changes_requested require at least one registered reviewer. Authority and evidence sufficiency require review beyond schema validation. Empty coverage limitations do not prove completeness.
 
 Structural validation checks nested schemas and required fields. Contextual validation checks unique IDs, reference resolution, predecessor project and chain consistency, coverage, version compatibility, and preservation of histories; some checks require earlier snapshots. Intellectual validation assesses attribution, substance and evidence. Passing structural checks does not establish intellectual correctness. Metrics are derived separately from fixed records and the declared methodology.
+
+Alternative metrics must be labeled separately with formulas and assumptions; they must not change attribution records.

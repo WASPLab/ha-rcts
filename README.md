@@ -1,7 +1,7 @@
 #  HA-RCTS
 Human–AI Research Contribution Tracking Skill (v0.1.0)
 
-An open, model-agnostic protocol for documenting intellectual contributions in in human–AI collaborative research.
+An open, model-agnostic protocol for documenting intellectual contributions in human–AI collaborative research.
 
 ## Human–AI Research Contribution Tracking Skill
 
@@ -82,45 +82,106 @@ intellectual contribution tracking.
 
 ## Getting Started
 
-HA-RCTS is designed to be used with AI assistants that support
-custom instructions or reusable skills.
+HA-RCTS is designed to work with AI assistants that support custom instructions,
+reusable skills, uploaded files, or project-level knowledge.
 
-1. Download or copy the [HA-RCTS skill instructions](SKILL.md).
-2. Provide the skill instructions to your AI assistant.
-3. Activate the skill and identify your research project.
-4. Conduct your research collaboration as usual.
-5. Request research checkpoints or contribution reports when needed.
+### Installation
 
-Researchers should review and preserve contribution records
-independently of the AI assistant's conversational memory.
+1. Download or clone the HA-RCTS repository.
+2. Make [SKILL.md](SKILL.md) and its supporting knowledge files accessible to your AI assistant.
+3. Instruct the AI assistant to follow `SKILL.md` as the primary operational instructions.
+
+The complete skill package should be accessible to the AI assistant, but its
+supporting resources do not need to be loaded simultaneously.
+
+### Using HA-RCTS
+
+1. Activate the skill using `Initialize HA-RCTS`.
+2. Identify your research project, scope, and participants.
+3. Conduct your research collaboration as usual.
+4. Request research checkpoints, contribution reports, or attribution reviews when needed.
+5. Review and preserve exported research records independently of the AI assistant's conversational memory.
+
+To continue an existing research project, provide the latest available checkpoint
+and use `Resume HA-RCTS`.
+
+### Example Commands
+
+| Command | Purpose |
+|---|---|
+| `Initialize HA-RCTS` | Initialize contribution tracking |
+| `Resume HA-RCTS` | Continue an existing research project |
+| `Research status` | Review recorded research decisions |
+| `Contribution status` | Review intellectual contributions |
+| `Checkpoint session` | Generate a research checkpoint |
+| `Generate contribution report` | Report recorded intellectual contributions |
+| `Generate AI disclosure` | Draft an evidence-based AI contribution disclosure |
+
+No specialized software is required for basic AI-assisted operation. Resource
+access, persistence, and automated validation capabilities may vary across AI platforms.
+
+## Skill Architecture
+
+HA-RCTS adopts a modular knowledge architecture based on progressive disclosure.
+The `SKILL.md` file provides the core behavioral and operational instructions,
+while supporting resources provide detailed methodology, data structures,
+procedures, templates, and illustrative examples.
+
+```text
+ha-rcts/
+├── SKILL.md
+├── docs/
+├── schemas/
+├── templates/
+└── examples/
+```
+
+The AI assistant consults relevant supporting resources according to the requirements
+of the current research operation. This architecture is intended to improve context
+efficiency, maintainability, extensibility, and platform independence without
+compromising methodological consistency.
+
+Full HA-RCTS operation requires access to the applicable supporting resources.
+When required resources are unavailable, the assistant must disclose the resulting limitations.
 
 ## Documentation
 
-Detailed documentation is organized into the following resources:
-
-| Document | Description |
+| Resource | Description |
 |---|---|
+| [Skill instructions](SKILL.md) | Core behavioral and operational instructions |
 | [Objectives](docs/OBJECTIVES.md) | Project objectives |
 | [Design Principles](docs/DESIGN_PRINCIPLES.md) | Fundamental design principles |
-| [Methodology](docs/METHODOLOGY.md) | Attribution and measurement methodology |
-| [Operational Workflow](docs/WORKFLOW.md) | Contribution tracking workflow |
+| [Methodology](docs/METHODOLOGY.md) | Authoritative attribution and measurement methodology |
+| [Operational Workflow](docs/WORKFLOW.md) | Detailed operational procedures |
 | [Limitations](docs/LIMITATIONS.md) | Known limitations and assumptions |
-| [Templates](templates/) | Standardized research records |
-| [Examples](examples/) | Practical research collaboration examples |
+| [Schemas](schemas/) | Eight reference JSON schemas |
+| [Templates](templates/) | Standardized research record templates |
+| [Examples](examples/) | Illustrative research records and sessions |
 | [Roadmap](ROADMAP.md) | Planned development and future extensions |
 
 ## Project Status
 
-HA-RCTS is under active development.
+HA-RCTS v0.1.0 is under active development.
 
-The methodology, contribution classification, measurement metrics,
-and operational instructions are subject to continuous refinement,
-community feedback, and empirical evaluation.
+The current skill package includes:
 
-Contribution measurements should not be interpreted as direct
-measurements of scientific significance or intellectual value.
-Human researchers retain responsibility for scientific validity,
-research integrity, and published outcomes.
+- Core research skill instructions.
+- Modular knowledge architecture based on progressive disclosure.
+- Reference contribution attribution and measurement methodology.
+- Eight machine-readable JSON schemas.
+- A research checkpoint template and illustrative examples.
+- Research continuity, review, and correction procedures.
+
+Future development will focus on contextual validation, deterministic metric
+calculation, automated reporting, reliability assessment, and cross-model
+consistency evaluation.
+
+The methodology and operational instructions remain subject to community feedback
+and empirical evaluation.
+
+Contribution measurements should not be interpreted as direct measurements of
+scientific significance or intellectual value. Human researchers retain
+responsibility for scientific validity, research integrity, and published outcomes.
 
 ## Contributing
 
@@ -137,4 +198,9 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines.
 
 ## License
 
-The project license is pending final selection.
+HA-RCTS is licensed under the Apache License, Version 2.0.
+
+The project may be used, modified, extended, and redistributed for academic,
+research, and commercial purposes, subject to the terms of the license.
+
+See the [LICENSE](LICENSE) file for details.
