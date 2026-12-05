@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HA-RCTS Record Reconciliation",
+  "description": "An evidenced duplicate reconciliation proposal and its auditable lifecycle. Human approval and reference integrity require contextual validation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reconciliation_id",
+    "record_kind",
+    "reconciliation_type",
+    "source_record_id",
+    "canonical_record_id",
+    "reason",
+    "actor_id",
+    "evidence_refs",
+    "effective_at",
+    "status",
+    "review_status",
+    "revision_history"
+  ],
+  "properties": {
+    "reconciliation_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "record_kind": {
+      "enum": [
+        "participant",
+        "decision",
+        "contribution",
+        "interaction",
+        "evidence"
+      ]
+    },
+    "reconciliation_type": {
+      "const": "duplicate"
+    },
+    "source_record_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "canonical_record_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "actor_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "evidence_refs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    },
+    "effective_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "status": {
+      "enum": [
+        "proposed",
+        "approved",
+        "rejected",
+        "revoked"
+      ]
+    },
+    "review_status": {
+      "enum": [
+        "unreviewed",
+        "reviewed",
+        "disputed"
+      ]
+    },
+    "revision_history": {
+      "type": "array",
+      "items": {
+        "$ref": "revision.schema.json"
+      }
+    }
+  }
+}

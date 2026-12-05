@@ -15,7 +15,8 @@
   "properties": {
     "participant_id": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "display_label": {
       "type": "string",
@@ -46,6 +47,20 @@
       "type": "array",
       "items": {
         "$ref": "revision.schema.json"
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "participant_type": {
+        "const": "human"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "model_version": {
+        "type": "null"
       }
     }
   }

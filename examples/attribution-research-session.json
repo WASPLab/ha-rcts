@@ -1,0 +1,315 @@
+{
+  "schema_version": "0.1.0",
+  "methodology_version": "0.1.0-draft",
+  "checkpoint_id": "synthetic-attribution-CP1",
+  "previous_checkpoint_id": null,
+  "checkpoint_type": "snapshot",
+  "project_id": "synthetic-attribution",
+  "project_scope": "Experimental evaluation design",
+  "session_id": "S1",
+  "created_at": null,
+  "tracking_mode": "prospective",
+  "review": {
+    "status": "pending",
+    "reviewed_by": [],
+    "reviewed_at": null
+  },
+  "coverage": {
+    "session_ids": [
+      "S1"
+    ],
+    "start_reference": "E1",
+    "end_reference": "E7",
+    "cutoff": "E7"
+  },
+  "participants": [
+    {
+      "participant_id": "H1",
+      "display_label": "Researcher 1",
+      "participant_type": "human",
+      "participation_scope": "internal",
+      "model_version": null,
+      "revision_history": []
+    },
+    {
+      "participant_id": "A1",
+      "display_label": "AI Assistant 1",
+      "participant_type": "AI",
+      "participation_scope": "internal",
+      "model_version": null,
+      "revision_history": []
+    },
+    {
+      "participant_id": "H2",
+      "display_label": "H2",
+      "participant_type": "human",
+      "participation_scope": "external",
+      "model_version": null,
+      "revision_history": []
+    },
+    {
+      "participant_id": "A2",
+      "display_label": "A2",
+      "participant_type": "AI",
+      "participation_scope": "external",
+      "model_version": null,
+      "revision_history": []
+    }
+  ],
+  "decisions": [],
+  "contributions": [
+    {
+      "contribution_id": "C1",
+      "description": "H1 proposes baseline comparison.",
+      "attribution": {
+        "kind": "individual",
+        "participant_ids": [
+          "H1"
+        ],
+        "candidate_ids": [],
+        "rationale": null
+      },
+      "primary_type": "origination",
+      "secondary_tags": [],
+      "decision_ids": [],
+      "evidence_refs": [
+        "E1"
+      ],
+      "review_status": "unreviewed",
+      "revision_history": []
+    },
+    {
+      "contribution_id": "C2",
+      "description": "A1 proposes repeated trials.",
+      "attribution": {
+        "kind": "individual",
+        "participant_ids": [
+          "A1"
+        ],
+        "candidate_ids": [],
+        "rationale": null
+      },
+      "primary_type": "origination",
+      "secondary_tags": [],
+      "decision_ids": [],
+      "evidence_refs": [
+        "E2"
+      ],
+      "review_status": "unreviewed",
+      "revision_history": []
+    },
+    {
+      "contribution_id": "C3",
+      "description": "H1 and A1 jointly develop an inseparable paired sampling design.",
+      "attribution": {
+        "kind": "joint",
+        "participant_ids": [
+          "H1",
+          "A1"
+        ],
+        "candidate_ids": [],
+        "rationale": "H1 and A1 jointly develop an inseparable paired sampling design."
+      },
+      "primary_type": "origination",
+      "secondary_tags": [],
+      "decision_ids": [],
+      "evidence_refs": [
+        "E3"
+      ],
+      "review_status": "unreviewed",
+      "revision_history": []
+    },
+    {
+      "contribution_id": "C4",
+      "description": "H1 and H2 jointly develop an inseparable stratification scheme.",
+      "attribution": {
+        "kind": "joint",
+        "participant_ids": [
+          "H1",
+          "H2"
+        ],
+        "candidate_ids": [],
+        "rationale": "H1 and H2 jointly develop an inseparable stratification scheme."
+      },
+      "primary_type": "origination",
+      "secondary_tags": [],
+      "decision_ids": [],
+      "evidence_refs": [
+        "E4"
+      ],
+      "review_status": "unreviewed",
+      "revision_history": []
+    },
+    {
+      "contribution_id": "C5",
+      "description": "A1 and A2 jointly develop an inseparable calibration method.",
+      "attribution": {
+        "kind": "joint",
+        "participant_ids": [
+          "A1",
+          "A2"
+        ],
+        "candidate_ids": [],
+        "rationale": "A1 and A2 jointly develop an inseparable calibration method."
+      },
+      "primary_type": "origination",
+      "secondary_tags": [],
+      "decision_ids": [],
+      "evidence_refs": [
+        "E5"
+      ],
+      "review_status": "unreviewed",
+      "revision_history": []
+    },
+    {
+      "contribution_id": "C6",
+      "description": "A surviving note identifies H1 or H2 as proposer of a holdout design, but does not distinguish them.",
+      "attribution": {
+        "kind": "uncertain",
+        "participant_ids": [],
+        "candidate_ids": [
+          "H1",
+          "H2"
+        ],
+        "rationale": "A surviving note identifies H1 or H2 as proposer of a holdout design, but does not distinguish them."
+      },
+      "primary_type": "origination",
+      "secondary_tags": [],
+      "decision_ids": [],
+      "evidence_refs": [
+        "E6"
+      ],
+      "review_status": "unreviewed",
+      "revision_history": []
+    },
+    {
+      "contribution_id": "C7",
+      "description": "An anonymous note proposes a sensitivity analysis; no author information survives.",
+      "attribution": {
+        "kind": "unknown",
+        "participant_ids": [],
+        "candidate_ids": [],
+        "rationale": "An anonymous note proposes a sensitivity analysis; no author information survives."
+      },
+      "primary_type": "origination",
+      "secondary_tags": [],
+      "decision_ids": [],
+      "evidence_refs": [
+        "E7"
+      ],
+      "review_status": "unreviewed",
+      "revision_history": []
+    }
+  ],
+  "interactions": [],
+  "evidence": [
+    {
+      "evidence_id": "E1",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "H1"
+      ],
+      "source_ref": "synthetic:S1:E1",
+      "sequence": 1,
+      "timestamp": null,
+      "excerpt_or_summary": "H1 proposes baseline comparison.",
+      "representation": "summary",
+      "availability": "available",
+      "revision_history": []
+    },
+    {
+      "evidence_id": "E2",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "A1"
+      ],
+      "source_ref": "synthetic:S1:E2",
+      "sequence": 2,
+      "timestamp": null,
+      "excerpt_or_summary": "A1 proposes repeated trials.",
+      "representation": "summary",
+      "availability": "available",
+      "revision_history": []
+    },
+    {
+      "evidence_id": "E3",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "H1",
+        "A1"
+      ],
+      "source_ref": "synthetic:S1:E3",
+      "sequence": 3,
+      "timestamp": null,
+      "excerpt_or_summary": "H1 and A1 jointly develop an inseparable paired sampling design.",
+      "representation": "summary",
+      "availability": "available",
+      "revision_history": []
+    },
+    {
+      "evidence_id": "E4",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "H1",
+        "H2"
+      ],
+      "source_ref": "synthetic:S1:E4",
+      "sequence": 4,
+      "timestamp": null,
+      "excerpt_or_summary": "H1 and H2 jointly develop an inseparable stratification scheme.",
+      "representation": "summary",
+      "availability": "available",
+      "revision_history": []
+    },
+    {
+      "evidence_id": "E5",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "A1",
+        "A2"
+      ],
+      "source_ref": "synthetic:S1:E5",
+      "sequence": 5,
+      "timestamp": null,
+      "excerpt_or_summary": "A1 and A2 jointly develop an inseparable calibration method.",
+      "representation": "summary",
+      "availability": "available",
+      "revision_history": []
+    },
+    {
+      "evidence_id": "E6",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [],
+      "source_ref": "synthetic:S1:E6",
+      "sequence": 6,
+      "timestamp": null,
+      "excerpt_or_summary": "A surviving note identifies H1 or H2 as proposer of a holdout design, but does not distinguish them.",
+      "representation": "summary",
+      "availability": "available",
+      "revision_history": []
+    },
+    {
+      "evidence_id": "E7",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [],
+      "source_ref": "synthetic:S1:E7",
+      "sequence": 7,
+      "timestamp": null,
+      "excerpt_or_summary": "An anonymous note proposes a sensitivity analysis; no author information survives.",
+      "representation": "summary",
+      "availability": "available",
+      "revision_history": []
+    }
+  ],
+  "coverage_limitations": [
+    "Synthetic scenario; H1 has adoption and review authority by stipulation. Embedded evidence summaries are fictional source descriptions, not empirical evidence."
+  ],
+  "reconciliations": []
+}

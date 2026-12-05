@@ -20,7 +20,8 @@
   "properties": {
     "decision_id": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "description": {
       "type": "string",
@@ -34,7 +35,8 @@
         "string",
         "null"
       ],
-      "minLength": 1
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "rationale": {
       "type": [
@@ -59,7 +61,8 @@
         "properties": {
           "decision_id": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "relationship_type": {
             "enum": [
@@ -78,7 +81,8 @@
       "uniqueItems": true,
       "items": {
         "type": "string",
-        "minLength": 1
+        "minLength": 1,
+        "pattern": "\\S"
       }
     },
     "evidence_refs": {
@@ -86,7 +90,8 @@
       "uniqueItems": true,
       "items": {
         "type": "string",
-        "minLength": 1
+        "minLength": 1,
+        "pattern": "\\S"
       }
     },
     "status_history": {
@@ -152,7 +157,8 @@
             "string",
             "null"
           ],
-          "minLength": 1
+          "minLength": 1,
+          "pattern": "\\S"
         },
         "rationale": {
           "type": [
@@ -166,7 +172,8 @@
           "uniqueItems": true,
           "items": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         },
         "effective_at": {
@@ -175,6 +182,25 @@
             "null"
           ],
           "format": "date-time"
+        }
+      },
+      "if": {
+        "properties": {
+          "new_status": {
+            "const": "adopted"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "actor_id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "evidence_refs": {
+            "minItems": 1
+          }
         }
       }
     }

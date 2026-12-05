@@ -1,0 +1,3 @@
+# Checkpoint initialization
+
+Copy `checkpoint.json` before editing. Populate checkpoint_id, project_id, project_scope and session_id with nonblank values; set the coverage session IDs and boundaries to the actual available evidence. Register participants and populate collections as appropriate. Preserve null for unknown nullable values, and use empty arrays only where allowed. Record coverage gaps. Consult the checkpoint schema and its transitive references, the methodology and workflow, and contextual validation specification. The unpopulated template is intentionally invalid. Validate the populated snapshot before claiming validity; preserve earlier exports and use a successor checkpoint for changes. Do not embed metrics in the checkpoint.

@@ -1,0 +1,6 @@
+A05 verification
+9 schema meta-validations and 11 example validations passed (local registry, format checker).
+12 decision IDs present.
+Core words: 1090.
+All baseline paths preserved. Modified: ['ha-rcts/CHANGELOG.md', 'ha-rcts/README.md', 'ha-rcts/SKILL.md', 'ha-rcts/docs/DESIGN_DECISIONS.md', 'ha-rcts/docs/WORKFLOW.md']
+No behavioral tests or exhaustive semantic equivalence proof executed.

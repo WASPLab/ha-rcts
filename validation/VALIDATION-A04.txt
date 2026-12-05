@@ -1,0 +1,13 @@
+A04 verification
+9 schema meta-validations passed.
+11 example instance validations passed (local registry, date-time format checking).
+22 decision IDs present in register.
+6 baseline files modified; 34 unchanged.
+No behavioral, contextual or intellectual conformance tests executed.
+Modified files:
+ha-rcts/CHANGELOG.md
+ha-rcts/SKILL.md
+ha-rcts/docs/DESIGN_DECISIONS.md
+ha-rcts/docs/LIMITATIONS.md
+ha-rcts/docs/METHODOLOGY.md
+ha-rcts/docs/WORKFLOW.md

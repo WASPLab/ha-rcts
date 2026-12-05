@@ -1,0 +1,549 @@
+# Contextual verification matrix
+
+Scope: 13 supplied checkpoints. Partial checks are not full rule passes. Human review is unavailable.
+
+| Rule | Outcome | Executed checks / limitation |
+|---|---|---|
+| CV-P01 | unavailable | 13 assertions, 0 failures; remaining rule scope or independent review not verified |
+| CV-P02 | unavailable | 0 assertions, 0 failures; remaining rule scope or independent review not verified |
+| CV-E01 | pass | 26 assertions, 0 failures; full listed check within supplied snapshots |
+| CV-E02 | unavailable | 0 assertions, 0 failures; remaining rule scope or independent review not verified |
+| CV-E03 | unavailable | 0 assertions, 0 failures; remaining rule scope or independent review not verified |
+| CV-A01 | unavailable | 69 assertions, 0 failures; remaining rule scope or independent review not verified |
+| CV-A02 | unavailable | 0 assertions, 0 failures; remaining rule scope or independent review not verified |
+| CV-D01 | unavailable | 38 assertions, 0 failures; remaining rule scope or independent review not verified |
+| CV-D02 | pass | 25 assertions, 0 failures; full listed check within supplied snapshots |
+| CV-D03 | pass | 25 assertions, 0 failures; full listed check within supplied snapshots |
+| CV-D04 | unavailable | 0 assertions, 0 failures; remaining rule scope or independent review not verified |
+| CV-D05 | unavailable | 0 assertions, 0 failures; remaining rule scope or independent review not verified |
+| CV-C01 | pass | 57 assertions, 0 failures; full listed check within supplied snapshots |
+| CV-C02 | unavailable | 0 assertions, 0 failures; remaining rule scope or independent review not verified |
+| CV-I01 | pass | 38 assertions, 0 failures; full listed check within supplied snapshots |
+| CV-I02 | unavailable | 0 assertions, 0 failures; remaining rule scope or independent review not verified |
+| CV-I03 | unavailable | 0 assertions, 0 failures; remaining rule scope or independent review not verified |
+| CV-R01 | pass | 13 assertions, 0 failures; full listed check within supplied snapshots |
+| CV-R02 | unavailable | 0 assertions, 0 failures; remaining rule scope or independent review not verified |
+| CV-R03 | unavailable | 0 assertions, 0 failures; remaining rule scope or independent review not verified |
+| CV-CP01 | unavailable | 0 assertions, 0 failures; remaining rule scope or independent review not verified |
+| CV-CP02 | unavailable | 0 assertions, 0 failures; remaining rule scope or independent review not verified |
+| CV-CP03 | pass | 13 assertions, 0 failures; full listed check within supplied snapshots |
+| CV-CP04 | unavailable | 0 assertions, 0 failures; remaining rule scope or independent review not verified |
+| CV-CP05 | unavailable | 0 assertions, 0 failures; remaining rule scope or independent review not verified |
+| CV-CP06 | unavailable | 0 assertions, 0 failures; remaining rule scope or independent review not verified |
+| CV-REC01 | unavailable | 13 assertions, 0 failures; remaining rule scope or independent review not verified |
+| CV-REC02 | pass | 4 assertions, 0 failures; full listed check within supplied snapshots |
+| CV-REC03 | pass | 4 assertions, 0 failures; full listed check within supplied snapshots |
+| CV-REC04 | pass | 4 assertions, 0 failures; full listed check within supplied snapshots |
+| CV-REC05 | pass | 78 assertions, 0 failures; full listed check within supplied snapshots |
+| CV-REC06 | pass | 78 assertions, 0 failures; full listed check within supplied snapshots |
+| CV-REC07 | pass | 4 assertions, 0 failures; full listed check within supplied snapshots |
+| CV-REC08 | unavailable | 0 assertions, 0 failures; remaining rule scope or independent review not verified |
+| CV-REC09 | unavailable | 0 assertions, 0 failures; remaining rule scope or independent review not verified |
+| CV-REC10 | unavailable | 0 assertions, 0 failures; remaining rule scope or independent review not verified |
+| CV-REC11 | unavailable | 0 assertions, 0 failures; remaining rule scope or independent review not verified |
+| CV-REC12 | unavailable | 0 assertions, 0 failures; remaining rule scope or independent review not verified |
+
+## Assertion detail
+
+- CV-P01: pass — examples/reconciled-research-session.json unique participant
+- CV-P01: pass — examples/basic-research-session.json unique participant
+- CV-P01: pass — examples/attribution-research-session.json unique participant
+- CV-P01: pass — examples/checkpoint.example.json unique participant
+- CV-P01: pass — examples/decision-evolution.json unique participant
+- CV-P01: pass — examples/critical-research-discussion.json unique participant
+- CV-P01: pass — examples/reconciliation-lifecycle/01-approved.json unique participant
+- CV-P01: pass — examples/reconciliation-lifecycle/rejected.json unique participant
+- CV-P01: pass — examples/reconciliation-lifecycle/02-revoked.json unique participant
+- CV-P01: pass — examples/checkpoint-lifecycle/03.json unique participant
+- CV-P01: pass — examples/checkpoint-lifecycle/01.json unique participant
+- CV-P01: pass — examples/checkpoint-lifecycle/04.json unique participant
+- CV-P01: pass — examples/checkpoint-lifecycle/02.json unique participant
+- CV-D01: pass — examples/reconciled-research-session.json unique decision
+- CV-D01: pass — examples/reconciled-research-session.json RD-001
+- CV-D01: pass — examples/reconciled-research-session.json RD-002
+- CV-D01: pass — examples/basic-research-session.json unique decision
+- CV-D01: pass — examples/basic-research-session.json RD-001
+- CV-D01: pass — examples/basic-research-session.json RD-002
+- CV-D01: pass — examples/attribution-research-session.json unique decision
+- CV-D01: pass — examples/checkpoint.example.json unique decision
+- CV-D01: pass — examples/decision-evolution.json unique decision
+- CV-D01: pass — examples/decision-evolution.json RD-001
+- CV-D01: pass — examples/decision-evolution.json RD-002
+- CV-D01: pass — examples/decision-evolution.json RD-003
+- CV-D01: pass — examples/decision-evolution.json RD-004
+- CV-D01: pass — examples/decision-evolution.json RD-005
+- CV-D01: pass — examples/decision-evolution.json RD-006
+- CV-D01: pass — examples/critical-research-discussion.json unique decision
+- CV-D01: pass — examples/critical-research-discussion.json RD-001
+- CV-D01: pass — examples/reconciliation-lifecycle/01-approved.json unique decision
+- CV-D01: pass — examples/reconciliation-lifecycle/01-approved.json RD-001
+- CV-D01: pass — examples/reconciliation-lifecycle/01-approved.json RD-002
+- CV-D01: pass — examples/reconciliation-lifecycle/rejected.json unique decision
+- CV-D01: pass — examples/reconciliation-lifecycle/rejected.json RD-001
+- CV-D01: pass — examples/reconciliation-lifecycle/rejected.json RD-002
+- CV-D01: pass — examples/reconciliation-lifecycle/02-revoked.json unique decision
+- CV-D01: pass — examples/reconciliation-lifecycle/02-revoked.json RD-001
+- CV-D01: pass — examples/reconciliation-lifecycle/02-revoked.json RD-002
+- CV-D01: pass — examples/checkpoint-lifecycle/03.json unique decision
+- CV-D01: pass — examples/checkpoint-lifecycle/03.json RD-001
+- CV-D01: pass — examples/checkpoint-lifecycle/03.json RD-002
+- CV-D01: pass — examples/checkpoint-lifecycle/01.json unique decision
+- CV-D01: pass — examples/checkpoint-lifecycle/01.json RD-001
+- CV-D01: pass — examples/checkpoint-lifecycle/01.json RD-002
+- CV-D01: pass — examples/checkpoint-lifecycle/04.json unique decision
+- CV-D01: pass — examples/checkpoint-lifecycle/04.json RD-001
+- CV-D01: pass — examples/checkpoint-lifecycle/04.json RD-002
+- CV-D01: pass — examples/checkpoint-lifecycle/02.json unique decision
+- CV-D01: pass — examples/checkpoint-lifecycle/02.json RD-001
+- CV-D01: pass — examples/checkpoint-lifecycle/02.json RD-002
+- CV-C01: pass — examples/reconciled-research-session.json unique contribution
+- CV-C01: pass — examples/reconciled-research-session.json C1
+- CV-C01: pass — examples/reconciled-research-session.json C2
+- CV-C01: pass — examples/reconciled-research-session.json C3
+- CV-C01: pass — examples/basic-research-session.json unique contribution
+- CV-C01: pass — examples/basic-research-session.json C1
+- CV-C01: pass — examples/basic-research-session.json C2
+- CV-C01: pass — examples/attribution-research-session.json unique contribution
+- CV-C01: pass — examples/attribution-research-session.json C1
+- CV-C01: pass — examples/attribution-research-session.json C2
+- CV-C01: pass — examples/attribution-research-session.json C3
+- CV-C01: pass — examples/attribution-research-session.json C4
+- CV-C01: pass — examples/attribution-research-session.json C5
+- CV-C01: pass — examples/attribution-research-session.json C6
+- CV-C01: pass — examples/attribution-research-session.json C7
+- CV-C01: pass — examples/checkpoint.example.json unique contribution
+- CV-C01: pass — examples/decision-evolution.json unique contribution
+- CV-C01: pass — examples/decision-evolution.json C1
+- CV-C01: pass — examples/decision-evolution.json C2
+- CV-C01: pass — examples/decision-evolution.json C3
+- CV-C01: pass — examples/decision-evolution.json C4
+- CV-C01: pass — examples/decision-evolution.json C5
+- CV-C01: pass — examples/decision-evolution.json C6
+- CV-C01: pass — examples/critical-research-discussion.json unique contribution
+- CV-C01: pass — examples/critical-research-discussion.json C1
+- CV-C01: pass — examples/critical-research-discussion.json C2
+- CV-C01: pass — examples/critical-research-discussion.json C3
+- CV-C01: pass — examples/critical-research-discussion.json C4
+- CV-C01: pass — examples/critical-research-discussion.json C5
+- CV-C01: pass — examples/critical-research-discussion.json C6
+- CV-C01: pass — examples/critical-research-discussion.json C7
+- CV-C01: pass — examples/reconciliation-lifecycle/01-approved.json unique contribution
+- CV-C01: pass — examples/reconciliation-lifecycle/01-approved.json C1
+- CV-C01: pass — examples/reconciliation-lifecycle/01-approved.json C2
+- CV-C01: pass — examples/reconciliation-lifecycle/01-approved.json C3
+- CV-C01: pass — examples/reconciliation-lifecycle/rejected.json unique contribution
+- CV-C01: pass — examples/reconciliation-lifecycle/rejected.json C1
+- CV-C01: pass — examples/reconciliation-lifecycle/rejected.json C2
+- CV-C01: pass — examples/reconciliation-lifecycle/rejected.json C3
+- CV-C01: pass — examples/reconciliation-lifecycle/02-revoked.json unique contribution
+- CV-C01: pass — examples/reconciliation-lifecycle/02-revoked.json C1
+- CV-C01: pass — examples/reconciliation-lifecycle/02-revoked.json C2
+- CV-C01: pass — examples/reconciliation-lifecycle/02-revoked.json C3
+- CV-C01: pass — examples/checkpoint-lifecycle/03.json unique contribution
+- CV-C01: pass — examples/checkpoint-lifecycle/03.json C1
+- CV-C01: pass — examples/checkpoint-lifecycle/03.json C2
+- CV-C01: pass — examples/checkpoint-lifecycle/03.json C3
+- CV-C01: pass — examples/checkpoint-lifecycle/01.json unique contribution
+- CV-C01: pass — examples/checkpoint-lifecycle/01.json C1
+- CV-C01: pass — examples/checkpoint-lifecycle/01.json C2
+- CV-C01: pass — examples/checkpoint-lifecycle/04.json unique contribution
+- CV-C01: pass — examples/checkpoint-lifecycle/04.json C1
+- CV-C01: pass — examples/checkpoint-lifecycle/04.json C2
+- CV-C01: pass — examples/checkpoint-lifecycle/04.json C3
+- CV-C01: pass — examples/checkpoint-lifecycle/02.json unique contribution
+- CV-C01: pass — examples/checkpoint-lifecycle/02.json C1
+- CV-C01: pass — examples/checkpoint-lifecycle/02.json C2
+- CV-I01: pass — examples/reconciled-research-session.json unique interaction
+- CV-I01: pass — examples/reconciled-research-session.json I1
+- CV-I01: pass — examples/reconciled-research-session.json I2
+- CV-I01: pass — examples/basic-research-session.json unique interaction
+- CV-I01: pass — examples/basic-research-session.json I1
+- CV-I01: pass — examples/basic-research-session.json I2
+- CV-I01: pass — examples/attribution-research-session.json unique interaction
+- CV-I01: pass — examples/checkpoint.example.json unique interaction
+- CV-I01: pass — examples/decision-evolution.json unique interaction
+- CV-I01: pass — examples/critical-research-discussion.json unique interaction
+- CV-I01: pass — examples/critical-research-discussion.json I1
+- CV-I01: pass — examples/critical-research-discussion.json I2
+- CV-I01: pass — examples/critical-research-discussion.json I3
+- CV-I01: pass — examples/critical-research-discussion.json I4
+- CV-I01: pass — examples/critical-research-discussion.json I5
+- CV-I01: pass — examples/critical-research-discussion.json I6
+- CV-I01: pass — examples/critical-research-discussion.json I7
+- CV-I01: pass — examples/reconciliation-lifecycle/01-approved.json unique interaction
+- CV-I01: pass — examples/reconciliation-lifecycle/01-approved.json I1
+- CV-I01: pass — examples/reconciliation-lifecycle/01-approved.json I2
+- CV-I01: pass — examples/reconciliation-lifecycle/rejected.json unique interaction
+- CV-I01: pass — examples/reconciliation-lifecycle/rejected.json I1
+- CV-I01: pass — examples/reconciliation-lifecycle/rejected.json I2
+- CV-I01: pass — examples/reconciliation-lifecycle/02-revoked.json unique interaction
+- CV-I01: pass — examples/reconciliation-lifecycle/02-revoked.json I1
+- CV-I01: pass — examples/reconciliation-lifecycle/02-revoked.json I2
+- CV-I01: pass — examples/checkpoint-lifecycle/03.json unique interaction
+- CV-I01: pass — examples/checkpoint-lifecycle/03.json I1
+- CV-I01: pass — examples/checkpoint-lifecycle/03.json I2
+- CV-I01: pass — examples/checkpoint-lifecycle/01.json unique interaction
+- CV-I01: pass — examples/checkpoint-lifecycle/01.json I1
+- CV-I01: pass — examples/checkpoint-lifecycle/01.json I2
+- CV-I01: pass — examples/checkpoint-lifecycle/04.json unique interaction
+- CV-I01: pass — examples/checkpoint-lifecycle/04.json I1
+- CV-I01: pass — examples/checkpoint-lifecycle/04.json I2
+- CV-I01: pass — examples/checkpoint-lifecycle/02.json unique interaction
+- CV-I01: pass — examples/checkpoint-lifecycle/02.json I1
+- CV-I01: pass — examples/checkpoint-lifecycle/02.json I2
+- CV-E01: pass — examples/reconciled-research-session.json unique evidence
+- CV-E01: pass — examples/reconciled-research-session.json
+- CV-E01: pass — examples/basic-research-session.json unique evidence
+- CV-E01: pass — examples/basic-research-session.json
+- CV-E01: pass — examples/attribution-research-session.json unique evidence
+- CV-E01: pass — examples/attribution-research-session.json
+- CV-E01: pass — examples/checkpoint.example.json unique evidence
+- CV-E01: pass — examples/checkpoint.example.json
+- CV-E01: pass — examples/decision-evolution.json unique evidence
+- CV-E01: pass — examples/decision-evolution.json
+- CV-E01: pass — examples/critical-research-discussion.json unique evidence
+- CV-E01: pass — examples/critical-research-discussion.json
+- CV-E01: pass — examples/reconciliation-lifecycle/01-approved.json unique evidence
+- CV-E01: pass — examples/reconciliation-lifecycle/01-approved.json
+- CV-E01: pass — examples/reconciliation-lifecycle/rejected.json unique evidence
+- CV-E01: pass — examples/reconciliation-lifecycle/rejected.json
+- CV-E01: pass — examples/reconciliation-lifecycle/02-revoked.json unique evidence
+- CV-E01: pass — examples/reconciliation-lifecycle/02-revoked.json
+- CV-E01: pass — examples/checkpoint-lifecycle/03.json unique evidence
+- CV-E01: pass — examples/checkpoint-lifecycle/03.json
+- CV-E01: pass — examples/checkpoint-lifecycle/01.json unique evidence
+- CV-E01: pass — examples/checkpoint-lifecycle/01.json
+- CV-E01: pass — examples/checkpoint-lifecycle/04.json unique evidence
+- CV-E01: pass — examples/checkpoint-lifecycle/04.json
+- CV-E01: pass — examples/checkpoint-lifecycle/02.json unique evidence
+- CV-E01: pass — examples/checkpoint-lifecycle/02.json
+- CV-REC01: pass — examples/reconciled-research-session.json unique reconciliation
+- CV-REC01: pass — examples/basic-research-session.json unique reconciliation
+- CV-REC01: pass — examples/attribution-research-session.json unique reconciliation
+- CV-REC01: pass — examples/checkpoint.example.json unique reconciliation
+- CV-REC01: pass — examples/decision-evolution.json unique reconciliation
+- CV-REC01: pass — examples/critical-research-discussion.json unique reconciliation
+- CV-REC01: pass — examples/reconciliation-lifecycle/01-approved.json unique reconciliation
+- CV-REC01: pass — examples/reconciliation-lifecycle/rejected.json unique reconciliation
+- CV-REC01: pass — examples/reconciliation-lifecycle/02-revoked.json unique reconciliation
+- CV-REC01: pass — examples/checkpoint-lifecycle/03.json unique reconciliation
+- CV-REC01: pass — examples/checkpoint-lifecycle/01.json unique reconciliation
+- CV-REC01: pass — examples/checkpoint-lifecycle/04.json unique reconciliation
+- CV-REC01: pass — examples/checkpoint-lifecycle/02.json unique reconciliation
+- CV-CP03: pass — examples/reconciled-research-session.json
+- CV-CP03: pass — examples/basic-research-session.json
+- CV-CP03: pass — examples/attribution-research-session.json
+- CV-CP03: pass — examples/checkpoint.example.json
+- CV-CP03: pass — examples/decision-evolution.json
+- CV-CP03: pass — examples/critical-research-discussion.json
+- CV-CP03: pass — examples/reconciliation-lifecycle/01-approved.json
+- CV-CP03: pass — examples/reconciliation-lifecycle/rejected.json
+- CV-CP03: pass — examples/reconciliation-lifecycle/02-revoked.json
+- CV-CP03: pass — examples/checkpoint-lifecycle/03.json
+- CV-CP03: pass — examples/checkpoint-lifecycle/01.json
+- CV-CP03: pass — examples/checkpoint-lifecycle/04.json
+- CV-CP03: pass — examples/checkpoint-lifecycle/02.json
+- CV-A01: pass — examples/reconciled-research-session.json raw attribution references
+- CV-A01: pass — examples/reconciled-research-session.json raw attribution references
+- CV-A01: pass — examples/reconciled-research-session.json raw attribution references
+- CV-A01: pass — examples/reconciled-research-session.json raw attribution references
+- CV-A01: pass — examples/reconciled-research-session.json raw attribution references
+- CV-A01: pass — examples/basic-research-session.json raw attribution references
+- CV-A01: pass — examples/basic-research-session.json raw attribution references
+- CV-A01: pass — examples/basic-research-session.json raw attribution references
+- CV-A01: pass — examples/basic-research-session.json raw attribution references
+- CV-A01: pass — examples/attribution-research-session.json raw attribution references
+- CV-A01: pass — examples/attribution-research-session.json raw attribution references
+- CV-A01: pass — examples/attribution-research-session.json raw attribution references
+- CV-A01: pass — examples/attribution-research-session.json raw attribution references
+- CV-A01: pass — examples/attribution-research-session.json raw attribution references
+- CV-A01: pass — examples/attribution-research-session.json raw attribution references
+- CV-A01: pass — examples/attribution-research-session.json raw attribution references
+- CV-A01: pass — examples/decision-evolution.json raw attribution references
+- CV-A01: pass — examples/decision-evolution.json raw attribution references
+- CV-A01: pass — examples/decision-evolution.json raw attribution references
+- CV-A01: pass — examples/decision-evolution.json raw attribution references
+- CV-A01: pass — examples/decision-evolution.json raw attribution references
+- CV-A01: pass — examples/decision-evolution.json raw attribution references
+- CV-A01: pass — examples/decision-evolution.json raw attribution references
+- CV-A01: pass — examples/decision-evolution.json raw attribution references
+- CV-A01: pass — examples/decision-evolution.json raw attribution references
+- CV-A01: pass — examples/decision-evolution.json raw attribution references
+- CV-A01: pass — examples/decision-evolution.json raw attribution references
+- CV-A01: pass — examples/decision-evolution.json raw attribution references
+- CV-A01: pass — examples/critical-research-discussion.json raw attribution references
+- CV-A01: pass — examples/critical-research-discussion.json raw attribution references
+- CV-A01: pass — examples/critical-research-discussion.json raw attribution references
+- CV-A01: pass — examples/critical-research-discussion.json raw attribution references
+- CV-A01: pass — examples/critical-research-discussion.json raw attribution references
+- CV-A01: pass — examples/critical-research-discussion.json raw attribution references
+- CV-A01: pass — examples/critical-research-discussion.json raw attribution references
+- CV-A01: pass — examples/critical-research-discussion.json raw attribution references
+- CV-A01: pass — examples/reconciliation-lifecycle/01-approved.json raw attribution references
+- CV-A01: pass — examples/reconciliation-lifecycle/01-approved.json raw attribution references
+- CV-A01: pass — examples/reconciliation-lifecycle/01-approved.json raw attribution references
+- CV-A01: pass — examples/reconciliation-lifecycle/01-approved.json raw attribution references
+- CV-A01: pass — examples/reconciliation-lifecycle/01-approved.json raw attribution references
+- CV-A01: pass — examples/reconciliation-lifecycle/rejected.json raw attribution references
+- CV-A01: pass — examples/reconciliation-lifecycle/rejected.json raw attribution references
+- CV-A01: pass — examples/reconciliation-lifecycle/rejected.json raw attribution references
+- CV-A01: pass — examples/reconciliation-lifecycle/rejected.json raw attribution references
+- CV-A01: pass — examples/reconciliation-lifecycle/rejected.json raw attribution references
+- CV-A01: pass — examples/reconciliation-lifecycle/02-revoked.json raw attribution references
+- CV-A01: pass — examples/reconciliation-lifecycle/02-revoked.json raw attribution references
+- CV-A01: pass — examples/reconciliation-lifecycle/02-revoked.json raw attribution references
+- CV-A01: pass — examples/reconciliation-lifecycle/02-revoked.json raw attribution references
+- CV-A01: pass — examples/reconciliation-lifecycle/02-revoked.json raw attribution references
+- CV-A01: pass — examples/checkpoint-lifecycle/03.json raw attribution references
+- CV-A01: pass — examples/checkpoint-lifecycle/03.json raw attribution references
+- CV-A01: pass — examples/checkpoint-lifecycle/03.json raw attribution references
+- CV-A01: pass — examples/checkpoint-lifecycle/03.json raw attribution references
+- CV-A01: pass — examples/checkpoint-lifecycle/03.json raw attribution references
+- CV-A01: pass — examples/checkpoint-lifecycle/01.json raw attribution references
+- CV-A01: pass — examples/checkpoint-lifecycle/01.json raw attribution references
+- CV-A01: pass — examples/checkpoint-lifecycle/01.json raw attribution references
+- CV-A01: pass — examples/checkpoint-lifecycle/01.json raw attribution references
+- CV-A01: pass — examples/checkpoint-lifecycle/04.json raw attribution references
+- CV-A01: pass — examples/checkpoint-lifecycle/04.json raw attribution references
+- CV-A01: pass — examples/checkpoint-lifecycle/04.json raw attribution references
+- CV-A01: pass — examples/checkpoint-lifecycle/04.json raw attribution references
+- CV-A01: pass — examples/checkpoint-lifecycle/04.json raw attribution references
+- CV-A01: pass — examples/checkpoint-lifecycle/02.json raw attribution references
+- CV-A01: pass — examples/checkpoint-lifecycle/02.json raw attribution references
+- CV-A01: pass — examples/checkpoint-lifecycle/02.json raw attribution references
+- CV-A01: pass — examples/checkpoint-lifecycle/02.json raw attribution references
+- CV-D03: pass — examples/reconciled-research-session.json RD-001
+- CV-D03: pass — examples/reconciled-research-session.json RD-002
+- CV-D03: pass — examples/basic-research-session.json RD-001
+- CV-D03: pass — examples/basic-research-session.json RD-002
+- CV-D03: pass — examples/decision-evolution.json RD-001
+- CV-D03: pass — examples/decision-evolution.json RD-002
+- CV-D03: pass — examples/decision-evolution.json RD-003
+- CV-D03: pass — examples/decision-evolution.json RD-004
+- CV-D03: pass — examples/decision-evolution.json RD-005
+- CV-D03: pass — examples/decision-evolution.json RD-006
+- CV-D03: pass — examples/critical-research-discussion.json RD-001
+- CV-D03: pass — examples/reconciliation-lifecycle/01-approved.json RD-001
+- CV-D03: pass — examples/reconciliation-lifecycle/01-approved.json RD-002
+- CV-D03: pass — examples/reconciliation-lifecycle/rejected.json RD-001
+- CV-D03: pass — examples/reconciliation-lifecycle/rejected.json RD-002
+- CV-D03: pass — examples/reconciliation-lifecycle/02-revoked.json RD-001
+- CV-D03: pass — examples/reconciliation-lifecycle/02-revoked.json RD-002
+- CV-D03: pass — examples/checkpoint-lifecycle/03.json RD-001
+- CV-D03: pass — examples/checkpoint-lifecycle/03.json RD-002
+- CV-D03: pass — examples/checkpoint-lifecycle/01.json RD-001
+- CV-D03: pass — examples/checkpoint-lifecycle/01.json RD-002
+- CV-D03: pass — examples/checkpoint-lifecycle/04.json RD-001
+- CV-D03: pass — examples/checkpoint-lifecycle/04.json RD-002
+- CV-D03: pass — examples/checkpoint-lifecycle/02.json RD-001
+- CV-D03: pass — examples/checkpoint-lifecycle/02.json RD-002
+- CV-D02: pass — examples/reconciled-research-session.json RD-001
+- CV-D02: pass — examples/reconciled-research-session.json RD-002
+- CV-D02: pass — examples/basic-research-session.json RD-001
+- CV-D02: pass — examples/basic-research-session.json RD-002
+- CV-D02: pass — examples/decision-evolution.json RD-001
+- CV-D02: pass — examples/decision-evolution.json RD-002
+- CV-D02: pass — examples/decision-evolution.json RD-003
+- CV-D02: pass — examples/decision-evolution.json RD-004
+- CV-D02: pass — examples/decision-evolution.json RD-005
+- CV-D02: pass — examples/decision-evolution.json RD-006
+- CV-D02: pass — examples/critical-research-discussion.json RD-001
+- CV-D02: pass — examples/reconciliation-lifecycle/01-approved.json RD-001
+- CV-D02: pass — examples/reconciliation-lifecycle/01-approved.json RD-002
+- CV-D02: pass — examples/reconciliation-lifecycle/rejected.json RD-001
+- CV-D02: pass — examples/reconciliation-lifecycle/rejected.json RD-002
+- CV-D02: pass — examples/reconciliation-lifecycle/02-revoked.json RD-001
+- CV-D02: pass — examples/reconciliation-lifecycle/02-revoked.json RD-002
+- CV-D02: pass — examples/checkpoint-lifecycle/03.json RD-001
+- CV-D02: pass — examples/checkpoint-lifecycle/03.json RD-002
+- CV-D02: pass — examples/checkpoint-lifecycle/01.json RD-001
+- CV-D02: pass — examples/checkpoint-lifecycle/01.json RD-002
+- CV-D02: pass — examples/checkpoint-lifecycle/04.json RD-001
+- CV-D02: pass — examples/checkpoint-lifecycle/04.json RD-002
+- CV-D02: pass — examples/checkpoint-lifecycle/02.json RD-001
+- CV-D02: pass — examples/checkpoint-lifecycle/02.json RD-002
+- CV-R01: pass — examples/reconciled-research-session.json
+- CV-R01: pass — examples/basic-research-session.json
+- CV-R01: pass — examples/attribution-research-session.json
+- CV-R01: pass — examples/checkpoint.example.json
+- CV-R01: pass — examples/decision-evolution.json
+- CV-R01: pass — examples/critical-research-discussion.json
+- CV-R01: pass — examples/reconciliation-lifecycle/01-approved.json
+- CV-R01: pass — examples/reconciliation-lifecycle/rejected.json
+- CV-R01: pass — examples/reconciliation-lifecycle/02-revoked.json
+- CV-R01: pass — examples/checkpoint-lifecycle/03.json
+- CV-R01: pass — examples/checkpoint-lifecycle/01.json
+- CV-R01: pass — examples/checkpoint-lifecycle/04.json
+- CV-R01: pass — examples/checkpoint-lifecycle/02.json
+- CV-REC02: pass — examples/reconciled-research-session.json
+- CV-REC02: pass — examples/reconciliation-lifecycle/01-approved.json
+- CV-REC02: pass — examples/reconciliation-lifecycle/rejected.json
+- CV-REC02: pass — examples/reconciliation-lifecycle/02-revoked.json
+- CV-REC03: pass — examples/reconciled-research-session.json
+- CV-REC03: pass — examples/reconciliation-lifecycle/01-approved.json
+- CV-REC03: pass — examples/reconciliation-lifecycle/rejected.json
+- CV-REC03: pass — examples/reconciliation-lifecycle/02-revoked.json
+- CV-REC04: pass — examples/reconciled-research-session.json
+- CV-REC04: pass — examples/reconciliation-lifecycle/01-approved.json
+- CV-REC04: pass — examples/reconciliation-lifecycle/rejected.json
+- CV-REC04: pass — examples/reconciliation-lifecycle/02-revoked.json
+- CV-REC07: pass — examples/reconciled-research-session.json
+- CV-REC07: pass — examples/reconciliation-lifecycle/01-approved.json
+- CV-REC07: pass — examples/reconciliation-lifecycle/rejected.json
+- CV-REC07: pass — examples/reconciliation-lifecycle/02-revoked.json
+- CV-REC06: pass — examples/reconciled-research-session.json participant
+- CV-REC06: pass — examples/reconciled-research-session.json decision
+- CV-REC06: pass — examples/reconciled-research-session.json contribution
+- CV-REC06: pass — examples/reconciled-research-session.json interaction
+- CV-REC06: pass — examples/reconciled-research-session.json evidence
+- CV-REC06: pass — examples/reconciled-research-session.json reconciliation
+- CV-REC06: pass — examples/basic-research-session.json participant
+- CV-REC06: pass — examples/basic-research-session.json decision
+- CV-REC06: pass — examples/basic-research-session.json contribution
+- CV-REC06: pass — examples/basic-research-session.json interaction
+- CV-REC06: pass — examples/basic-research-session.json evidence
+- CV-REC06: pass — examples/basic-research-session.json reconciliation
+- CV-REC06: pass — examples/attribution-research-session.json participant
+- CV-REC06: pass — examples/attribution-research-session.json decision
+- CV-REC06: pass — examples/attribution-research-session.json contribution
+- CV-REC06: pass — examples/attribution-research-session.json interaction
+- CV-REC06: pass — examples/attribution-research-session.json evidence
+- CV-REC06: pass — examples/attribution-research-session.json reconciliation
+- CV-REC06: pass — examples/checkpoint.example.json participant
+- CV-REC06: pass — examples/checkpoint.example.json decision
+- CV-REC06: pass — examples/checkpoint.example.json contribution
+- CV-REC06: pass — examples/checkpoint.example.json interaction
+- CV-REC06: pass — examples/checkpoint.example.json evidence
+- CV-REC06: pass — examples/checkpoint.example.json reconciliation
+- CV-REC06: pass — examples/decision-evolution.json participant
+- CV-REC06: pass — examples/decision-evolution.json decision
+- CV-REC06: pass — examples/decision-evolution.json contribution
+- CV-REC06: pass — examples/decision-evolution.json interaction
+- CV-REC06: pass — examples/decision-evolution.json evidence
+- CV-REC06: pass — examples/decision-evolution.json reconciliation
+- CV-REC06: pass — examples/critical-research-discussion.json participant
+- CV-REC06: pass — examples/critical-research-discussion.json decision
+- CV-REC06: pass — examples/critical-research-discussion.json contribution
+- CV-REC06: pass — examples/critical-research-discussion.json interaction
+- CV-REC06: pass — examples/critical-research-discussion.json evidence
+- CV-REC06: pass — examples/critical-research-discussion.json reconciliation
+- CV-REC06: pass — examples/reconciliation-lifecycle/01-approved.json participant
+- CV-REC06: pass — examples/reconciliation-lifecycle/01-approved.json decision
+- CV-REC06: pass — examples/reconciliation-lifecycle/01-approved.json contribution
+- CV-REC06: pass — examples/reconciliation-lifecycle/01-approved.json interaction
+- CV-REC06: pass — examples/reconciliation-lifecycle/01-approved.json evidence
+- CV-REC06: pass — examples/reconciliation-lifecycle/01-approved.json reconciliation
+- CV-REC06: pass — examples/reconciliation-lifecycle/rejected.json participant
+- CV-REC06: pass — examples/reconciliation-lifecycle/rejected.json decision
+- CV-REC06: pass — examples/reconciliation-lifecycle/rejected.json contribution
+- CV-REC06: pass — examples/reconciliation-lifecycle/rejected.json interaction
+- CV-REC06: pass — examples/reconciliation-lifecycle/rejected.json evidence
+- CV-REC06: pass — examples/reconciliation-lifecycle/rejected.json reconciliation
+- CV-REC06: pass — examples/reconciliation-lifecycle/02-revoked.json participant
+- CV-REC06: pass — examples/reconciliation-lifecycle/02-revoked.json decision
+- CV-REC06: pass — examples/reconciliation-lifecycle/02-revoked.json contribution
+- CV-REC06: pass — examples/reconciliation-lifecycle/02-revoked.json interaction
+- CV-REC06: pass — examples/reconciliation-lifecycle/02-revoked.json evidence
+- CV-REC06: pass — examples/reconciliation-lifecycle/02-revoked.json reconciliation
+- CV-REC06: pass — examples/checkpoint-lifecycle/03.json participant
+- CV-REC06: pass — examples/checkpoint-lifecycle/03.json decision
+- CV-REC06: pass — examples/checkpoint-lifecycle/03.json contribution
+- CV-REC06: pass — examples/checkpoint-lifecycle/03.json interaction
+- CV-REC06: pass — examples/checkpoint-lifecycle/03.json evidence
+- CV-REC06: pass — examples/checkpoint-lifecycle/03.json reconciliation
+- CV-REC06: pass — examples/checkpoint-lifecycle/01.json participant
+- CV-REC06: pass — examples/checkpoint-lifecycle/01.json decision
+- CV-REC06: pass — examples/checkpoint-lifecycle/01.json contribution
+- CV-REC06: pass — examples/checkpoint-lifecycle/01.json interaction
+- CV-REC06: pass — examples/checkpoint-lifecycle/01.json evidence
+- CV-REC06: pass — examples/checkpoint-lifecycle/01.json reconciliation
+- CV-REC06: pass — examples/checkpoint-lifecycle/04.json participant
+- CV-REC06: pass — examples/checkpoint-lifecycle/04.json decision
+- CV-REC06: pass — examples/checkpoint-lifecycle/04.json contribution
+- CV-REC06: pass — examples/checkpoint-lifecycle/04.json interaction
+- CV-REC06: pass — examples/checkpoint-lifecycle/04.json evidence
+- CV-REC06: pass — examples/checkpoint-lifecycle/04.json reconciliation
+- CV-REC06: pass — examples/checkpoint-lifecycle/02.json participant
+- CV-REC06: pass — examples/checkpoint-lifecycle/02.json decision
+- CV-REC06: pass — examples/checkpoint-lifecycle/02.json contribution
+- CV-REC06: pass — examples/checkpoint-lifecycle/02.json interaction
+- CV-REC06: pass — examples/checkpoint-lifecycle/02.json evidence
+- CV-REC06: pass — examples/checkpoint-lifecycle/02.json reconciliation
+- CV-REC05: pass — examples/reconciled-research-session.json participant direct mappings
+- CV-REC05: pass — examples/reconciled-research-session.json decision direct mappings
+- CV-REC05: pass — examples/reconciled-research-session.json contribution direct mappings
+- CV-REC05: pass — examples/reconciled-research-session.json interaction direct mappings
+- CV-REC05: pass — examples/reconciled-research-session.json evidence direct mappings
+- CV-REC05: pass — examples/reconciled-research-session.json reconciliation direct mappings
+- CV-REC05: pass — examples/basic-research-session.json participant direct mappings
+- CV-REC05: pass — examples/basic-research-session.json decision direct mappings
+- CV-REC05: pass — examples/basic-research-session.json contribution direct mappings
+- CV-REC05: pass — examples/basic-research-session.json interaction direct mappings
+- CV-REC05: pass — examples/basic-research-session.json evidence direct mappings
+- CV-REC05: pass — examples/basic-research-session.json reconciliation direct mappings
+- CV-REC05: pass — examples/attribution-research-session.json participant direct mappings
+- CV-REC05: pass — examples/attribution-research-session.json decision direct mappings
+- CV-REC05: pass — examples/attribution-research-session.json contribution direct mappings
+- CV-REC05: pass — examples/attribution-research-session.json interaction direct mappings
+- CV-REC05: pass — examples/attribution-research-session.json evidence direct mappings
+- CV-REC05: pass — examples/attribution-research-session.json reconciliation direct mappings
+- CV-REC05: pass — examples/checkpoint.example.json participant direct mappings
+- CV-REC05: pass — examples/checkpoint.example.json decision direct mappings
+- CV-REC05: pass — examples/checkpoint.example.json contribution direct mappings
+- CV-REC05: pass — examples/checkpoint.example.json interaction direct mappings
+- CV-REC05: pass — examples/checkpoint.example.json evidence direct mappings
+- CV-REC05: pass — examples/checkpoint.example.json reconciliation direct mappings
+- CV-REC05: pass — examples/decision-evolution.json participant direct mappings
+- CV-REC05: pass — examples/decision-evolution.json decision direct mappings
+- CV-REC05: pass — examples/decision-evolution.json contribution direct mappings
+- CV-REC05: pass — examples/decision-evolution.json interaction direct mappings
+- CV-REC05: pass — examples/decision-evolution.json evidence direct mappings
+- CV-REC05: pass — examples/decision-evolution.json reconciliation direct mappings
+- CV-REC05: pass — examples/critical-research-discussion.json participant direct mappings
+- CV-REC05: pass — examples/critical-research-discussion.json decision direct mappings
+- CV-REC05: pass — examples/critical-research-discussion.json contribution direct mappings
+- CV-REC05: pass — examples/critical-research-discussion.json interaction direct mappings
+- CV-REC05: pass — examples/critical-research-discussion.json evidence direct mappings
+- CV-REC05: pass — examples/critical-research-discussion.json reconciliation direct mappings
+- CV-REC05: pass — examples/reconciliation-lifecycle/01-approved.json participant direct mappings
+- CV-REC05: pass — examples/reconciliation-lifecycle/01-approved.json decision direct mappings
+- CV-REC05: pass — examples/reconciliation-lifecycle/01-approved.json contribution direct mappings
+- CV-REC05: pass — examples/reconciliation-lifecycle/01-approved.json interaction direct mappings
+- CV-REC05: pass — examples/reconciliation-lifecycle/01-approved.json evidence direct mappings
+- CV-REC05: pass — examples/reconciliation-lifecycle/01-approved.json reconciliation direct mappings
+- CV-REC05: pass — examples/reconciliation-lifecycle/rejected.json participant direct mappings
+- CV-REC05: pass — examples/reconciliation-lifecycle/rejected.json decision direct mappings
+- CV-REC05: pass — examples/reconciliation-lifecycle/rejected.json contribution direct mappings
+- CV-REC05: pass — examples/reconciliation-lifecycle/rejected.json interaction direct mappings
+- CV-REC05: pass — examples/reconciliation-lifecycle/rejected.json evidence direct mappings
+- CV-REC05: pass — examples/reconciliation-lifecycle/rejected.json reconciliation direct mappings
+- CV-REC05: pass — examples/reconciliation-lifecycle/02-revoked.json participant direct mappings
+- CV-REC05: pass — examples/reconciliation-lifecycle/02-revoked.json decision direct mappings
+- CV-REC05: pass — examples/reconciliation-lifecycle/02-revoked.json contribution direct mappings
+- CV-REC05: pass — examples/reconciliation-lifecycle/02-revoked.json interaction direct mappings
+- CV-REC05: pass — examples/reconciliation-lifecycle/02-revoked.json evidence direct mappings
+- CV-REC05: pass — examples/reconciliation-lifecycle/02-revoked.json reconciliation direct mappings
+- CV-REC05: pass — examples/checkpoint-lifecycle/03.json participant direct mappings
+- CV-REC05: pass — examples/checkpoint-lifecycle/03.json decision direct mappings
+- CV-REC05: pass — examples/checkpoint-lifecycle/03.json contribution direct mappings
+- CV-REC05: pass — examples/checkpoint-lifecycle/03.json interaction direct mappings
+- CV-REC05: pass — examples/checkpoint-lifecycle/03.json evidence direct mappings
+- CV-REC05: pass — examples/checkpoint-lifecycle/03.json reconciliation direct mappings
+- CV-REC05: pass — examples/checkpoint-lifecycle/01.json participant direct mappings
+- CV-REC05: pass — examples/checkpoint-lifecycle/01.json decision direct mappings
+- CV-REC05: pass — examples/checkpoint-lifecycle/01.json contribution direct mappings
+- CV-REC05: pass — examples/checkpoint-lifecycle/01.json interaction direct mappings
+- CV-REC05: pass — examples/checkpoint-lifecycle/01.json evidence direct mappings
+- CV-REC05: pass — examples/checkpoint-lifecycle/01.json reconciliation direct mappings
+- CV-REC05: pass — examples/checkpoint-lifecycle/04.json participant direct mappings
+- CV-REC05: pass — examples/checkpoint-lifecycle/04.json decision direct mappings
+- CV-REC05: pass — examples/checkpoint-lifecycle/04.json contribution direct mappings
+- CV-REC05: pass — examples/checkpoint-lifecycle/04.json interaction direct mappings
+- CV-REC05: pass — examples/checkpoint-lifecycle/04.json evidence direct mappings
+- CV-REC05: pass — examples/checkpoint-lifecycle/04.json reconciliation direct mappings
+- CV-REC05: pass — examples/checkpoint-lifecycle/02.json participant direct mappings
+- CV-REC05: pass — examples/checkpoint-lifecycle/02.json decision direct mappings
+- CV-REC05: pass — examples/checkpoint-lifecycle/02.json contribution direct mappings
+- CV-REC05: pass — examples/checkpoint-lifecycle/02.json interaction direct mappings
+- CV-REC05: pass — examples/checkpoint-lifecycle/02.json evidence direct mappings
+- CV-REC05: pass — examples/checkpoint-lifecycle/02.json reconciliation direct mappings

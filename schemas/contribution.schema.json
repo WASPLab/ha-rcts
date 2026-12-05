@@ -18,7 +18,8 @@
   "properties": {
     "contribution_id": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "description": {
       "type": "string",
@@ -45,7 +46,8 @@
       "uniqueItems": true,
       "items": {
         "type": "string",
-        "minLength": 1
+        "minLength": 1,
+        "pattern": "\\S"
       },
       "minItems": 1
     },

@@ -20,11 +20,13 @@
   "properties": {
     "evidence_id": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "session_id": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "source_type": {
       "type": "string",
@@ -91,7 +93,8 @@
       "uniqueItems": true,
       "items": {
         "type": "string",
-        "minLength": 1
+        "minLength": 1,
+        "pattern": "\\S"
       },
       "description": "Identifiers of registered participants who produced the original evidence, independently of intellectual contribution attribution."
     }

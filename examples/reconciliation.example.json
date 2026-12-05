@@ -1,0 +1,17 @@
+{
+  "reconciliation_id": "REC-001",
+  "record_kind": "contribution",
+  "reconciliation_type": "duplicate",
+  "source_record_id": "C-002",
+  "canonical_record_id": "C-001",
+  "reason": "Both records represent the same intellectual input.",
+  "actor_id": "A1",
+  "evidence_refs": [
+    "E1",
+    "E2"
+  ],
+  "effective_at": null,
+  "status": "proposed",
+  "review_status": "unreviewed",
+  "revision_history": []
+}

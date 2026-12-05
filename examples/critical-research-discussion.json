@@ -1,0 +1,604 @@
+{
+  "schema_version": "0.1.0",
+  "methodology_version": "0.1.0-draft",
+  "checkpoint_id": "synthetic-critical-CP1",
+  "previous_checkpoint_id": null,
+  "checkpoint_type": "snapshot",
+  "project_id": "synthetic-critical",
+  "project_scope": "Experimental evaluation design",
+  "session_id": "S1",
+  "created_at": null,
+  "tracking_mode": "prospective",
+  "review": {
+    "status": "pending",
+    "reviewed_by": [],
+    "reviewed_at": null
+  },
+  "coverage": {
+    "session_ids": [
+      "S1"
+    ],
+    "start_reference": "E1",
+    "end_reference": "E14",
+    "cutoff": "E14"
+  },
+  "participants": [
+    {
+      "participant_id": "H1",
+      "display_label": "Researcher 1",
+      "participant_type": "human",
+      "participation_scope": "internal",
+      "model_version": null,
+      "revision_history": []
+    },
+    {
+      "participant_id": "A1",
+      "display_label": "AI Assistant 1",
+      "participant_type": "AI",
+      "participation_scope": "internal",
+      "model_version": null,
+      "revision_history": []
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "RD-001",
+      "description": "Fixed baseline",
+      "origin_attribution": {
+        "kind": "individual",
+        "participant_ids": [
+          "H1"
+        ],
+        "candidate_ids": [],
+        "rationale": null
+      },
+      "origin_contribution_id": "C1",
+      "rationale": null,
+      "status": "adopted",
+      "related_decisions": [],
+      "contribution_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E12",
+        "E14"
+      ],
+      "status_history": [
+        {
+          "previous_status": null,
+          "new_status": "proposed",
+          "actor_id": "H1",
+          "rationale": null,
+          "evidence_refs": [
+            "E1"
+          ],
+          "effective_at": null
+        },
+        {
+          "previous_status": "proposed",
+          "new_status": "rejected",
+          "actor_id": "H1",
+          "rationale": null,
+          "evidence_refs": [
+            "E12"
+          ],
+          "effective_at": null
+        },
+        {
+          "previous_status": "rejected",
+          "new_status": "adopted",
+          "actor_id": "H1",
+          "rationale": null,
+          "evidence_refs": [
+            "E14"
+          ],
+          "effective_at": null
+        }
+      ],
+      "review_status": "unreviewed",
+      "revision_history": []
+    }
+  ],
+  "contributions": [
+    {
+      "contribution_id": "C1",
+      "description": "Fixed baseline",
+      "attribution": {
+        "kind": "individual",
+        "participant_ids": [
+          "H1"
+        ],
+        "candidate_ids": [],
+        "rationale": null
+      },
+      "primary_type": "origination",
+      "secondary_tags": [],
+      "decision_ids": [
+        "RD-001"
+      ],
+      "evidence_refs": [
+        "E1"
+      ],
+      "review_status": "unreviewed",
+      "revision_history": []
+    },
+    {
+      "contribution_id": "C2",
+      "description": "Add repeated trials to the baseline.",
+      "attribution": {
+        "kind": "individual",
+        "participant_ids": [
+          "A1"
+        ],
+        "candidate_ids": [],
+        "rationale": null
+      },
+      "primary_type": "refinement",
+      "secondary_tags": [],
+      "decision_ids": [
+        "RD-001"
+      ],
+      "evidence_refs": [
+        "E2"
+      ],
+      "review_status": "unreviewed",
+      "revision_history": []
+    },
+    {
+      "contribution_id": "C3",
+      "description": "Use a matched control instead of the fixed baseline.",
+      "attribution": {
+        "kind": "individual",
+        "participant_ids": [
+          "A1"
+        ],
+        "candidate_ids": [],
+        "rationale": null
+      },
+      "primary_type": "alternative",
+      "secondary_tags": [],
+      "decision_ids": [
+        "RD-001"
+      ],
+      "evidence_refs": [
+        "E3"
+      ],
+      "review_status": "unreviewed",
+      "revision_history": []
+    },
+    {
+      "contribution_id": "C4",
+      "description": "The baseline confounds workload with treatment.",
+      "attribution": {
+        "kind": "individual",
+        "participant_ids": [
+          "A1"
+        ],
+        "candidate_ids": [],
+        "rationale": null
+      },
+      "primary_type": "critique",
+      "secondary_tags": [],
+      "decision_ids": [
+        "RD-001"
+      ],
+      "evidence_refs": [
+        "E4"
+      ],
+      "review_status": "unreviewed",
+      "revision_history": []
+    },
+    {
+      "contribution_id": "C5",
+      "description": "Matching controls workload because each pair shares a workload.",
+      "attribution": {
+        "kind": "individual",
+        "participant_ids": [
+          "A1"
+        ],
+        "candidate_ids": [],
+        "rationale": null
+      },
+      "primary_type": "justification",
+      "secondary_tags": [],
+      "decision_ids": [
+        "RD-001"
+      ],
+      "evidence_refs": [
+        "E5"
+      ],
+      "review_status": "unreviewed",
+      "revision_history": []
+    },
+    {
+      "contribution_id": "C6",
+      "description": "A synthetic pilot comparison confirms the expected ordering under the stated test conditions.",
+      "attribution": {
+        "kind": "individual",
+        "participant_ids": [
+          "A1"
+        ],
+        "candidate_ids": [],
+        "rationale": null
+      },
+      "primary_type": "validation",
+      "secondary_tags": [],
+      "decision_ids": [
+        "RD-001"
+      ],
+      "evidence_refs": [
+        "E6"
+      ],
+      "review_status": "unreviewed",
+      "revision_history": []
+    },
+    {
+      "contribution_id": "C7",
+      "description": "Combine the paired controls and repeated trials into a unified evaluation plan.",
+      "attribution": {
+        "kind": "individual",
+        "participant_ids": [
+          "A1"
+        ],
+        "candidate_ids": [],
+        "rationale": null
+      },
+      "primary_type": "synthesis",
+      "secondary_tags": [
+        "refinement"
+      ],
+      "decision_ids": [
+        "RD-001"
+      ],
+      "evidence_refs": [
+        "E7"
+      ],
+      "review_status": "unreviewed",
+      "revision_history": []
+    }
+  ],
+  "interactions": [
+    {
+      "interaction_id": "I1",
+      "actor_id": "A1",
+      "target_kind": "decision",
+      "target_id": "RD-001",
+      "target_participant_ids": [
+        "H1"
+      ],
+      "interaction_type": "agreement",
+      "condition": "Workloads are matched",
+      "evidence_refs": [
+        "E8"
+      ],
+      "linked_contribution_id": null,
+      "review_status": "unreviewed",
+      "revision_history": []
+    },
+    {
+      "interaction_id": "I2",
+      "actor_id": "A1",
+      "target_kind": "decision",
+      "target_id": "RD-001",
+      "target_participant_ids": [
+        "H1"
+      ],
+      "interaction_type": "disagreement",
+      "condition": null,
+      "evidence_refs": [
+        "E9"
+      ],
+      "linked_contribution_id": null,
+      "review_status": "unreviewed",
+      "revision_history": []
+    },
+    {
+      "interaction_id": "I3",
+      "actor_id": "A1",
+      "target_kind": "decision",
+      "target_id": "RD-001",
+      "target_participant_ids": [
+        "H1"
+      ],
+      "interaction_type": "challenge",
+      "condition": null,
+      "evidence_refs": [
+        "E10"
+      ],
+      "linked_contribution_id": null,
+      "review_status": "unreviewed",
+      "revision_history": []
+    },
+    {
+      "interaction_id": "I4",
+      "actor_id": "A1",
+      "target_kind": "decision",
+      "target_id": "RD-001",
+      "target_participant_ids": [
+        "H1"
+      ],
+      "interaction_type": "request_for_justification",
+      "condition": null,
+      "evidence_refs": [
+        "E11"
+      ],
+      "linked_contribution_id": null,
+      "review_status": "unreviewed",
+      "revision_history": []
+    },
+    {
+      "interaction_id": "I5",
+      "actor_id": "H1",
+      "target_kind": "decision",
+      "target_id": "RD-001",
+      "target_participant_ids": [
+        "H1"
+      ],
+      "interaction_type": "rejection",
+      "condition": null,
+      "evidence_refs": [
+        "E12"
+      ],
+      "linked_contribution_id": null,
+      "review_status": "unreviewed",
+      "revision_history": []
+    },
+    {
+      "interaction_id": "I6",
+      "actor_id": "A1",
+      "target_kind": "decision",
+      "target_id": "RD-001",
+      "target_participant_ids": [
+        "H1"
+      ],
+      "interaction_type": "agreement",
+      "condition": null,
+      "evidence_refs": [
+        "E13"
+      ],
+      "linked_contribution_id": null,
+      "review_status": "unreviewed",
+      "revision_history": []
+    },
+    {
+      "interaction_id": "I7",
+      "actor_id": "H1",
+      "target_kind": "decision",
+      "target_id": "RD-001",
+      "target_participant_ids": [
+        "H1"
+      ],
+      "interaction_type": "acceptance",
+      "condition": null,
+      "evidence_refs": [
+        "E14"
+      ],
+      "linked_contribution_id": null,
+      "review_status": "unreviewed",
+      "revision_history": []
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "E1",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "H1"
+      ],
+      "source_ref": "synthetic:S1:E1",
+      "sequence": 1,
+      "timestamp": null,
+      "excerpt_or_summary": "H1 proposes a fixed baseline.",
+      "representation": "summary",
+      "availability": "available",
+      "revision_history": []
+    },
+    {
+      "evidence_id": "E2",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "A1"
+      ],
+      "source_ref": "synthetic:S1:E2",
+      "sequence": 2,
+      "timestamp": null,
+      "excerpt_or_summary": "Add repeated trials to the baseline.",
+      "representation": "summary",
+      "availability": "available",
+      "revision_history": []
+    },
+    {
+      "evidence_id": "E3",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "A1"
+      ],
+      "source_ref": "synthetic:S1:E3",
+      "sequence": 3,
+      "timestamp": null,
+      "excerpt_or_summary": "Use a matched control instead of the fixed baseline.",
+      "representation": "summary",
+      "availability": "available",
+      "revision_history": []
+    },
+    {
+      "evidence_id": "E4",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "A1"
+      ],
+      "source_ref": "synthetic:S1:E4",
+      "sequence": 4,
+      "timestamp": null,
+      "excerpt_or_summary": "The baseline confounds workload with treatment.",
+      "representation": "summary",
+      "availability": "available",
+      "revision_history": []
+    },
+    {
+      "evidence_id": "E5",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "A1"
+      ],
+      "source_ref": "synthetic:S1:E5",
+      "sequence": 5,
+      "timestamp": null,
+      "excerpt_or_summary": "Matching controls workload because each pair shares a workload.",
+      "representation": "summary",
+      "availability": "available",
+      "revision_history": []
+    },
+    {
+      "evidence_id": "E6",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "A1"
+      ],
+      "source_ref": "synthetic:S1:E6",
+      "sequence": 6,
+      "timestamp": null,
+      "excerpt_or_summary": "A synthetic pilot comparison confirms the expected ordering under the stated test conditions.",
+      "representation": "summary",
+      "availability": "available",
+      "revision_history": []
+    },
+    {
+      "evidence_id": "E7",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "A1"
+      ],
+      "source_ref": "synthetic:S1:E7",
+      "sequence": 7,
+      "timestamp": null,
+      "excerpt_or_summary": "Combine the paired controls and repeated trials into a unified evaluation plan.",
+      "representation": "summary",
+      "availability": "available",
+      "revision_history": []
+    },
+    {
+      "evidence_id": "E8",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "A1"
+      ],
+      "source_ref": "synthetic:S1:E8",
+      "sequence": 8,
+      "timestamp": null,
+      "excerpt_or_summary": "A1 agrees with the baseline only if workloads are matched.",
+      "representation": "summary",
+      "availability": "available",
+      "revision_history": []
+    },
+    {
+      "evidence_id": "E9",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "A1"
+      ],
+      "source_ref": "synthetic:S1:E9",
+      "sequence": 9,
+      "timestamp": null,
+      "excerpt_or_summary": "A1 disagrees with the fixed baseline.",
+      "representation": "summary",
+      "availability": "available",
+      "revision_history": []
+    },
+    {
+      "evidence_id": "E10",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "A1"
+      ],
+      "source_ref": "synthetic:S1:E10",
+      "sequence": 10,
+      "timestamp": null,
+      "excerpt_or_summary": "A1 challenges whether the baseline is representative.",
+      "representation": "summary",
+      "availability": "available",
+      "revision_history": []
+    },
+    {
+      "evidence_id": "E11",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "A1"
+      ],
+      "source_ref": "synthetic:S1:E11",
+      "sequence": 11,
+      "timestamp": null,
+      "excerpt_or_summary": "A1 asks H1 to justify the baseline.",
+      "representation": "summary",
+      "availability": "available",
+      "revision_history": []
+    },
+    {
+      "evidence_id": "E12",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "H1"
+      ],
+      "source_ref": "synthetic:S1:E12",
+      "sequence": 12,
+      "timestamp": null,
+      "excerpt_or_summary": "H1 rejects the fixed baseline.",
+      "representation": "summary",
+      "availability": "available",
+      "revision_history": []
+    },
+    {
+      "evidence_id": "E13",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "A1"
+      ],
+      "source_ref": "synthetic:S1:E13",
+      "sequence": 13,
+      "timestamp": null,
+      "excerpt_or_summary": "After further discussion A1 explicitly agrees with the fixed baseline.",
+      "representation": "summary",
+      "availability": "available",
+      "revision_history": []
+    },
+    {
+      "evidence_id": "E14",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "H1"
+      ],
+      "source_ref": "synthetic:S1:E14",
+      "sequence": 14,
+      "timestamp": null,
+      "excerpt_or_summary": "H1 explicitly adopts the fixed baseline.",
+      "representation": "summary",
+      "availability": "available",
+      "revision_history": []
+    }
+  ],
+  "coverage_limitations": [
+    "Synthetic scenario; H1 has adoption and review authority by stipulation. Embedded evidence summaries are fictional source descriptions, not empirical evidence."
+  ],
+  "reconciliations": []
+}

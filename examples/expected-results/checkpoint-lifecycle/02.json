@@ -1,0 +1,290 @@
+{
+  "source": "checkpoint-lifecycle/02.json",
+  "project_id": "synthetic-checkpoint-lifecycle",
+  "cutoff": "E4",
+  "scope": "Experimental evaluation design",
+  "assumptions": "Synthetic snapshot-state expectations; not a historical reconstruction or empirical result. All targets included; unresolved duplicate candidates are retained.",
+  "stored_contributions": 2,
+  "effective_contributions": 2,
+  "excluded_contribution_ids": [],
+  "contribution_distribution": {
+    "individual human": {
+      "numerator": 1,
+      "denominator": 2,
+      "percent": 50.0,
+      "status": "available"
+    },
+    "individual AI": {
+      "numerator": 1,
+      "denominator": 2,
+      "percent": 50.0,
+      "status": "available"
+    },
+    "mixed human\u2013AI joint": {
+      "numerator": 0,
+      "denominator": 2,
+      "percent": 0.0,
+      "status": "available"
+    },
+    "human-only joint": {
+      "numerator": 0,
+      "denominator": 2,
+      "percent": 0.0,
+      "status": "available"
+    },
+    "AI-only joint": {
+      "numerator": 0,
+      "denominator": 2,
+      "percent": 0.0,
+      "status": "available"
+    },
+    "uncertain": {
+      "numerator": 0,
+      "denominator": 2,
+      "percent": 0.0,
+      "status": "available"
+    },
+    "unknown": {
+      "numerator": 0,
+      "denominator": 2,
+      "percent": 0.0,
+      "status": "available"
+    }
+  },
+  "decision_origination_distribution": {
+    "individual human": {
+      "numerator": 1,
+      "denominator": 2,
+      "percent": 50.0,
+      "status": "available"
+    },
+    "individual AI": {
+      "numerator": 1,
+      "denominator": 2,
+      "percent": 50.0,
+      "status": "available"
+    },
+    "mixed human\u2013AI joint": {
+      "numerator": 0,
+      "denominator": 2,
+      "percent": 0.0,
+      "status": "available"
+    },
+    "human-only joint": {
+      "numerator": 0,
+      "denominator": 2,
+      "percent": 0.0,
+      "status": "available"
+    },
+    "AI-only joint": {
+      "numerator": 0,
+      "denominator": 2,
+      "percent": 0.0,
+      "status": "available"
+    },
+    "uncertain": {
+      "numerator": 0,
+      "denominator": 2,
+      "percent": 0.0,
+      "status": "available"
+    },
+    "unknown": {
+      "numerator": 0,
+      "denominator": 2,
+      "percent": 0.0,
+      "status": "available"
+    }
+  },
+  "origination_contribution_distribution": {
+    "individual human": {
+      "numerator": 1,
+      "denominator": 1,
+      "percent": 100.0,
+      "status": "available"
+    },
+    "individual AI": {
+      "numerator": 0,
+      "denominator": 1,
+      "percent": 0.0,
+      "status": "available"
+    },
+    "mixed human\u2013AI joint": {
+      "numerator": 0,
+      "denominator": 1,
+      "percent": 0.0,
+      "status": "available"
+    },
+    "human-only joint": {
+      "numerator": 0,
+      "denominator": 1,
+      "percent": 0.0,
+      "status": "available"
+    },
+    "AI-only joint": {
+      "numerator": 0,
+      "denominator": 1,
+      "percent": 0.0,
+      "status": "available"
+    },
+    "uncertain": {
+      "numerator": 0,
+      "denominator": 1,
+      "percent": 0.0,
+      "status": "available"
+    },
+    "unknown": {
+      "numerator": 0,
+      "denominator": 1,
+      "percent": 0.0,
+      "status": "available"
+    }
+  },
+  "contribution_type_distribution": {
+    "origination": {
+      "numerator": 1,
+      "denominator": 2,
+      "percent": 50.0,
+      "status": "available"
+    },
+    "refinement": {
+      "numerator": 1,
+      "denominator": 2,
+      "percent": 50.0,
+      "status": "available"
+    },
+    "alternative": {
+      "numerator": 0,
+      "denominator": 2,
+      "percent": 0.0,
+      "status": "available"
+    },
+    "critique": {
+      "numerator": 0,
+      "denominator": 2,
+      "percent": 0.0,
+      "status": "available"
+    },
+    "justification": {
+      "numerator": 0,
+      "denominator": 2,
+      "percent": 0.0,
+      "status": "available"
+    },
+    "validation": {
+      "numerator": 0,
+      "denominator": 2,
+      "percent": 0.0,
+      "status": "available"
+    },
+    "synthesis": {
+      "numerator": 0,
+      "denominator": 2,
+      "percent": 0.0,
+      "status": "available"
+    }
+  },
+  "joint_contribution_rate": {
+    "numerator": 0,
+    "denominator": 2,
+    "percent": 0.0,
+    "status": "available"
+  },
+  "unresolved_attribution_rate": {
+    "numerator": 0,
+    "denominator": 2,
+    "percent": 0.0,
+    "status": "available"
+  },
+  "participant_metrics": {
+    "H1": {
+      "refinement_rate": {
+        "numerator": 0,
+        "denominator": 1,
+        "percent": 0.0,
+        "status": "available"
+      },
+      "adoption_rate": {
+        "numerator": 1,
+        "denominator": 1,
+        "percent": 100.0,
+        "status": "available"
+      },
+      "rejection_rate": {
+        "numerator": 0,
+        "denominator": 1,
+        "percent": 0.0,
+        "status": "available"
+      },
+      "proposal_status_counts": {
+        "proposed": 0,
+        "under_review": 0,
+        "adopted": 1,
+        "rejected": 0,
+        "deferred": 0,
+        "superseded": 0
+      },
+      "excluded_nonexclusive_origins": 0,
+      "agreement_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent": null,
+        "status": "N/A"
+      },
+      "conditional_positions_excluded": 0,
+      "challenge_rate": {
+        "numerator": 0,
+        "denominator": 1,
+        "percent": 0.0,
+        "status": "available"
+      }
+    },
+    "A1": {
+      "refinement_rate": {
+        "numerator": 1,
+        "denominator": 1,
+        "percent": 100.0,
+        "status": "available"
+      },
+      "adoption_rate": {
+        "numerator": 1,
+        "denominator": 1,
+        "percent": 100.0,
+        "status": "available"
+      },
+      "rejection_rate": {
+        "numerator": 0,
+        "denominator": 1,
+        "percent": 0.0,
+        "status": "available"
+      },
+      "proposal_status_counts": {
+        "proposed": 0,
+        "under_review": 0,
+        "adopted": 1,
+        "rejected": 0,
+        "deferred": 0,
+        "superseded": 0
+      },
+      "excluded_nonexclusive_origins": 0,
+      "agreement_rate": {
+        "numerator": 1,
+        "denominator": 1,
+        "percent": 100.0,
+        "status": "available"
+      },
+      "conditional_positions_excluded": 0,
+      "challenge_rate": {
+        "numerator": 0,
+        "denominator": 1,
+        "percent": 0.0,
+        "status": "available"
+      }
+    }
+  },
+  "duplicate_record_rate_contribution": {
+    "numerator": 0,
+    "denominator": 2,
+    "percent": 0.0,
+    "status": "available"
+  }
+}

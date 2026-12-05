@@ -1,0 +1,39 @@
+PASS meta checkpoint.schema.json
+PASS meta contribution.schema.json
+PASS meta evidence.schema.json
+PASS meta decision.schema.json
+PASS meta attribution.schema.json
+PASS meta participant.schema.json
+PASS meta interaction.schema.json
+PASS meta revision.schema.json
+PASS meta reconciliation.schema.json
+PASS example attribution.example.json
+PASS example basic-research-session.json
+PASS example checkpoint.example.json
+PASS example contribution.example.json
+PASS example decision.example.json
+PASS example evidence.example.json
+PASS example interaction.example.json
+PASS example participant.example.json
+PASS example reconciled-research-session.json
+PASS example reconciliation.example.json
+PASS example revision.example.json
+PASS participant whitespace ID rejected
+PASS decision whitespace ID rejected
+PASS contribution whitespace ID rejected
+PASS interaction whitespace ID rejected
+PASS evidence whitespace ID rejected
+PASS reconciliation whitespace ID rejected
+PASS revision whitespace ID rejected
+PASS human model rejected
+PASS human null accepted
+PASS AI null accepted
+PASS adoption missing actor rejected
+PASS adoption missing evidence rejected
+PASS adoption with actor and evidence accepted
+PASS whitespace reviewer rejected
+PASS whitespace predecessor rejected
+PASS null predecessor accepted
+PASS unpopulated template rejected
+PASS populated template accepted
+Structural tests only; contextual specification not executed.

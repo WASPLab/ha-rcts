@@ -65,7 +65,7 @@ intellectual contribution tracking.
   validation, and synthesis.
 
 - **Research Interaction Tracking:** Record agreement, disagreement,
-  acceptance, rejection, and critical engagement independently
+  acceptance, rejection, and challenge interactions independently
   of contribution origination.
 
 - **Contribution Measurement:** Generate quantitative and qualitative
@@ -85,6 +85,8 @@ intellectual contribution tracking.
 HA-RCTS is designed to work with AI assistants that support custom instructions,
 reusable skills, uploaded files, or project-level knowledge.
 
+See the [quick-start guide](docs/QUICK_START.md), [versioning policy](docs/VERSIONING.md) and [privacy guidance](docs/PRIVACY.md).
+
 ### Installation
 
 1. Download or clone the HA-RCTS repository.
@@ -92,7 +94,7 @@ reusable skills, uploaded files, or project-level knowledge.
 3. Instruct the AI assistant to follow `SKILL.md` as the primary operational instructions.
 
 The complete skill package should be accessible to the AI assistant, but its
-supporting resources do not need to be loaded simultaneously.
+supporting resources do not need to be loaded simultaneously. Consult the [runtime resource map](docs/RESOURCE_MAP.md) for operation-specific dependencies.
 
 ### Using HA-RCTS
 
@@ -152,24 +154,28 @@ When required resources are unavailable, the assistant must disclose the resulti
 | [Objectives](docs/OBJECTIVES.md) | Project objectives |
 | [Design Principles](docs/DESIGN_PRINCIPLES.md) | Fundamental design principles |
 | [Methodology](docs/METHODOLOGY.md) | Authoritative attribution and measurement methodology |
+| [Contextual Validation](docs/CONTEXTUAL_VALIDATION.md) | Contextual verification specification |
 | [Operational Workflow](docs/WORKFLOW.md) | Detailed operational procedures |
 | [Limitations](docs/LIMITATIONS.md) | Known limitations and assumptions |
-| [Schemas](schemas/) | Eight reference JSON schemas |
+| [Schemas](schemas/) | Nine reference JSON schemas |
 | [Templates](templates/) | Standardized research record templates |
 | [Examples](examples/) | Illustrative research records and sessions |
+| [Design Decision Register](docs/DESIGN_DECISIONS.md) | Approved decisions and implementation traceability |
+| [Changelog](CHANGELOG.md) | Cumulative development changes |
 | [Roadmap](ROADMAP.md) | Planned development and future extensions |
 
 ## Project Status
 
-HA-RCTS v0.1.0 is under active development.
+HA-RCTS v0.1.0 is being prepared as an initial public experimental release. Specification and distribution readiness do not establish empirical reliability. Publication remains subject to the [release gate](docs/RELEASE_GATE.md). This archive is RC1, an unpublished candidate; see [draft release notes](RELEASE_NOTES.md) and [candidate assessment](validation/VALIDATION-A07C.md).
 
 The current skill package includes:
 
 - Core research skill instructions.
 - Modular knowledge architecture based on progressive disclosure.
 - Reference contribution attribution and measurement methodology.
-- Eight machine-readable JSON schemas.
+- Nine machine-readable JSON schemas.
 - A research checkpoint template and illustrative examples.
+- Evidence-based duplicate reconciliation and effective-record measurement specification.
 - Research continuity, review, and correction procedures.
 
 Future development will focus on contextual validation, deterministic metric
@@ -204,3 +210,5 @@ The project may be used, modified, extended, and redistributed for academic,
 research, and commercial purposes, subject to the terms of the license.
 
 See the [LICENSE](LICENSE) file for details.
+
+The framework license does not automatically license researcher-generated checkpoints, private conversations or research discoveries.

@@ -15,7 +15,8 @@
   "properties": {
     "revision_id": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "prior_values": {
       "type": "object",
@@ -34,14 +35,16 @@
         "string",
         "null"
       ],
-      "minLength": 1
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "evidence_refs": {
       "type": "array",
       "uniqueItems": true,
       "items": {
         "type": "string",
-        "minLength": 1
+        "minLength": 1,
+        "pattern": "\\S"
       }
     },
     "effective_at": {

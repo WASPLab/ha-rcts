@@ -22,6 +22,14 @@ HA-RCTS is an intended research documentation instrument, not a validated measur
 | Scientific validity | Correct attribution does not establish correctness of a scientific claim. Apply independent scientific evaluation. |
 | Lack of empirical validation | Accuracy, completeness, reproducibility, and cross-domain applicability have not been established. Evaluate against independently annotated research sessions before making performance claims. |
 
+## Cross-model interpretative variability
+
+Intellectual contribution identification and classification involve contextual interpretation. Different AI models may produce different but methodologically defensible classifications of the same research interaction. Such variability is an acknowledged and acceptable limitation of HA-RCTS, provided that classifications remain evidence-based, follow the reference methodology, and are subject to human review. Cross-model interpretative consistency should be evaluated empirically rather than assumed.
+
+## Historical reconstruction
+
+Missing chronological evidence or historical records may prevent reconstruction of the effective state at a requested cutoff. Report affected metrics as unavailable, disclose the gaps, and calculate unaffected metrics. Do not substitute current values for unknown historical values.
+
 ## Reporting requirements
 
 Disclose the project and reporting period, accessible evidence, missing sessions, unresolved attribution, review status, methodology version, and relevant platform limitations. Avoid presenting contribution percentages as precise estimates of total intellectual effort when evidence coverage is incomplete.
@@ -31,3 +39,12 @@ Disclose the project and reporting period, accessible evidence, missing sessions
 Researchers can identify participants, access sufficient evidence for review, and preserve records in an appropriate location. These assumptions may not hold in every environment. When they fail, report the limitation rather than inventing records or claiming successful tracking.
 
 See [Design Principles](DESIGN_PRINCIPLES.md) and [Methodology](METHODOLOGY.md).
+
+
+### Reconciliation limitations
+
+Duplicate identification is interpretative; approved canonical resolution is deterministic only with sufficient validated inputs. Revocation does not automatically undo related revisions. Participant reconciliation may require attribution corrections. Duplicate Record Rate measures identified duplicates, not true duplication. ERRL and contextual validation tooling are not yet implemented.
+
+## Tracking and persistence limitations
+
+Identification, structured recording and confirmed preservation are distinct. Conversation context may be incomplete or lost, and background capture, scheduled checkpoints and persistent storage depend on actual platform capabilities. Paused or inaccessible intervals must be disclosed; retrospective reconstruction cannot establish completeness without sufficient evidence. Formal reports distinguish actual validation and calculation methods from specified or unavailable procedures.

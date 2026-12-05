@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "HA-RCTS Research Checkpoint",
-  "description": "A portable snapshot of documented research decisions, intellectual contributions, interactions, participants, and supporting evidence.",
+  "description": "A portable snapshot of documented research decisions, intellectual contributions, interactions, participants, and supporting evidence. Includes record reconciliation history.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -22,6 +22,7 @@
     "contributions",
     "interactions",
     "evidence",
+    "reconciliations",
     "coverage_limitations"
   ],
   "properties": {
@@ -32,22 +33,33 @@
       "const": "0.1.0-draft"
     },
     "checkpoint_id": {
-      "$ref": "#/$defs/nonempty_string"
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "previous_checkpoint_id": {
-      "$ref": "#/$defs/nullable_string"
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "checkpoint_type": {
       "const": "snapshot"
     },
     "project_id": {
-      "$ref": "#/$defs/nonempty_string"
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "project_scope": {
       "$ref": "#/$defs/nonempty_string"
     },
     "session_id": {
-      "$ref": "#/$defs/nonempty_string"
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "created_at": {
       "$ref": "#/$defs/nullable_timestamp"
@@ -102,6 +114,12 @@
       "items": {
         "$ref": "#/$defs/nonempty_string"
       }
+    },
+    "reconciliations": {
+      "type": "array",
+      "items": {
+        "$ref": "reconciliation.schema.json"
+      }
     }
   },
   "$defs": {
@@ -127,7 +145,9 @@
       "type": "array",
       "uniqueItems": true,
       "items": {
-        "$ref": "#/$defs/nonempty_string"
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
       }
     },
     "review": {

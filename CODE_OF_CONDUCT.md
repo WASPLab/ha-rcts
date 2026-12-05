@@ -1,0 +1,3 @@
+# Code of conduct
+
+Treat participants respectfully, welcome differing technical and scientific perspectives, and critique ideas rather than people. Harassment, discrimination, threats, disclosure of private information and retaliation are unacceptable. Respect consent, confidentiality and intellectual provenance. Report concerns privately to a repository maintainer using an available private contact channel; do not post sensitive reports publicly. Maintainers should assess concerns fairly, protect confidentiality as far as possible, and may remove content or restrict participation when necessary. A dedicated reporting contact and enforcement process should be established by the project owner before public launch.

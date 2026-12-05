@@ -1,0 +1,344 @@
+{
+  "schema_version": "0.1.0",
+  "methodology_version": "0.1.0-draft",
+  "checkpoint_id": "CP-001",
+  "previous_checkpoint_id": null,
+  "checkpoint_type": "snapshot",
+  "project_id": "synthetic-reconciliation-lifecycle",
+  "project_scope": "Experimental evaluation design",
+  "session_id": "S1",
+  "created_at": null,
+  "tracking_mode": "prospective",
+  "review": {
+    "status": "pending",
+    "reviewed_by": [],
+    "reviewed_at": null
+  },
+  "coverage": {
+    "session_ids": [
+      "S1"
+    ],
+    "start_reference": "E1",
+    "end_reference": "E4",
+    "cutoff": "E4"
+  },
+  "participants": [
+    {
+      "participant_id": "H1",
+      "display_label": "Researcher 1",
+      "participant_type": "human",
+      "participation_scope": "internal",
+      "model_version": null,
+      "revision_history": []
+    },
+    {
+      "participant_id": "A1",
+      "display_label": "AI Assistant 1",
+      "participant_type": "AI",
+      "participation_scope": "internal",
+      "model_version": null,
+      "revision_history": []
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "RD-001",
+      "description": "Use a baseline comparison",
+      "origin_attribution": {
+        "kind": "individual",
+        "participant_ids": [
+          "H1"
+        ],
+        "candidate_ids": [],
+        "rationale": null
+      },
+      "origin_contribution_id": "C1",
+      "rationale": null,
+      "status": "adopted",
+      "related_decisions": [],
+      "contribution_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E3"
+      ],
+      "status_history": [
+        {
+          "previous_status": null,
+          "new_status": "proposed",
+          "actor_id": "H1",
+          "rationale": null,
+          "evidence_refs": [
+            "E1"
+          ],
+          "effective_at": null
+        },
+        {
+          "previous_status": "proposed",
+          "new_status": "adopted",
+          "actor_id": "H1",
+          "rationale": null,
+          "evidence_refs": [
+            "E3"
+          ],
+          "effective_at": null
+        }
+      ],
+      "review_status": "unreviewed",
+      "revision_history": []
+    },
+    {
+      "decision_id": "RD-002",
+      "description": "Conduct repeated trials",
+      "origin_attribution": {
+        "kind": "individual",
+        "participant_ids": [
+          "A1"
+        ],
+        "candidate_ids": [],
+        "rationale": null
+      },
+      "origin_contribution_id": "C2",
+      "rationale": null,
+      "status": "proposed",
+      "related_decisions": [
+        {
+          "decision_id": "RD-001",
+          "relationship_type": "refines"
+        }
+      ],
+      "contribution_ids": [
+        "C2"
+      ],
+      "evidence_refs": [
+        "E2"
+      ],
+      "status_history": [
+        {
+          "previous_status": null,
+          "new_status": "proposed",
+          "actor_id": "A1",
+          "rationale": null,
+          "evidence_refs": [
+            "E2"
+          ],
+          "effective_at": null
+        }
+      ],
+      "review_status": "unreviewed",
+      "revision_history": []
+    }
+  ],
+  "contributions": [
+    {
+      "contribution_id": "C1",
+      "description": "Propose baseline comparison",
+      "attribution": {
+        "kind": "individual",
+        "participant_ids": [
+          "H1"
+        ],
+        "candidate_ids": [],
+        "rationale": null
+      },
+      "primary_type": "origination",
+      "secondary_tags": [],
+      "decision_ids": [
+        "RD-001"
+      ],
+      "evidence_refs": [
+        "E1"
+      ],
+      "review_status": "unreviewed",
+      "revision_history": []
+    },
+    {
+      "contribution_id": "C2",
+      "description": "Conduct repeated trials to improve the statistical reliability of the experimental evaluation.",
+      "attribution": {
+        "kind": "individual",
+        "participant_ids": [
+          "A1"
+        ],
+        "candidate_ids": [],
+        "rationale": null
+      },
+      "primary_type": "refinement",
+      "secondary_tags": [],
+      "decision_ids": [
+        "RD-001",
+        "RD-002"
+      ],
+      "evidence_refs": [
+        "E2"
+      ],
+      "review_status": "unreviewed",
+      "revision_history": []
+    },
+    {
+      "contribution_id": "C3",
+      "description": "Propose baseline comparison",
+      "attribution": {
+        "kind": "individual",
+        "participant_ids": [
+          "H1"
+        ],
+        "candidate_ids": [],
+        "rationale": null
+      },
+      "primary_type": "origination",
+      "secondary_tags": [],
+      "decision_ids": [
+        "RD-001"
+      ],
+      "evidence_refs": [
+        "E1"
+      ],
+      "review_status": "unreviewed",
+      "revision_history": []
+    }
+  ],
+  "interactions": [
+    {
+      "interaction_id": "I1",
+      "actor_id": "A1",
+      "target_kind": "decision",
+      "target_id": "RD-001",
+      "target_participant_ids": [
+        "H1"
+      ],
+      "interaction_type": "agreement",
+      "condition": null,
+      "evidence_refs": [
+        "E2"
+      ],
+      "linked_contribution_id": null,
+      "review_status": "unreviewed",
+      "revision_history": []
+    },
+    {
+      "interaction_id": "I2",
+      "actor_id": "H1",
+      "target_kind": "decision",
+      "target_id": "RD-001",
+      "target_participant_ids": [
+        "H1"
+      ],
+      "interaction_type": "acceptance",
+      "condition": null,
+      "evidence_refs": [
+        "E3"
+      ],
+      "linked_contribution_id": null,
+      "review_status": "unreviewed",
+      "revision_history": []
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "E1",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "H1"
+      ],
+      "source_ref": "local:S1:turn-1",
+      "sequence": 1,
+      "timestamp": null,
+      "excerpt_or_summary": "I propose using a baseline comparison to evaluate our approach.",
+      "representation": "exact_quote",
+      "availability": "available",
+      "revision_history": []
+    },
+    {
+      "evidence_id": "E2",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "A1"
+      ],
+      "source_ref": "local:S1:turn-2",
+      "sequence": 2,
+      "timestamp": null,
+      "excerpt_or_summary": "I agree with using a baseline comparison. I also suggest conducting repeated trials to improve statistical reliability.",
+      "representation": "exact_quote",
+      "availability": "available",
+      "revision_history": []
+    },
+    {
+      "evidence_id": "E3",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "H1"
+      ],
+      "source_ref": "local:S1:turn-3",
+      "sequence": 3,
+      "timestamp": null,
+      "excerpt_or_summary": "Let us adopt the baseline comparison.",
+      "representation": "exact_quote",
+      "availability": "available",
+      "revision_history": []
+    },
+    {
+      "evidence_id": "E4",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "H1"
+      ],
+      "source_ref": "local:S1:turn-4",
+      "sequence": 4,
+      "timestamp": null,
+      "excerpt_or_summary": "I confirm C3 duplicates C1; both describe the same input in E1.",
+      "representation": "exact_quote",
+      "availability": "available",
+      "revision_history": []
+    }
+  ],
+  "coverage_limitations": [
+    "Illustrative synthetic data; not empirical results.",
+    "Internal participation scope is assumed for both synthetic participants.",
+    "H1 is assumed to have adoption authority in this synthetic example."
+  ],
+  "reconciliations": [
+    {
+      "reconciliation_id": "REC-001",
+      "record_kind": "contribution",
+      "reconciliation_type": "duplicate",
+      "source_record_id": "C3",
+      "canonical_record_id": "C1",
+      "reason": "Both records represent the same intellectual input.",
+      "actor_id": "H1",
+      "evidence_refs": [
+        "E1",
+        "E4"
+      ],
+      "effective_at": null,
+      "status": "approved",
+      "review_status": "reviewed",
+      "revision_history": [
+        {
+          "revision_id": "REV-REC-001",
+          "prior_values": {
+            "status": "proposed",
+            "review_status": "unreviewed"
+          },
+          "new_values": {
+            "status": "approved",
+            "review_status": "reviewed"
+          },
+          "reason": "Human confirms duplicate identity.",
+          "actor_id": "H1",
+          "evidence_refs": [
+            "E4"
+          ],
+          "effective_at": null
+        }
+      ]
+    }
+  ]
+}

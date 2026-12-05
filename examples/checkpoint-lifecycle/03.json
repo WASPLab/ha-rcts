@@ -1,0 +1,332 @@
+{
+  "schema_version": "0.1.0",
+  "methodology_version": "0.1.0-draft",
+  "checkpoint_id": "CP-003",
+  "previous_checkpoint_id": "CP-002",
+  "checkpoint_type": "snapshot",
+  "project_id": "synthetic-checkpoint-lifecycle",
+  "project_scope": "Experimental evaluation design",
+  "session_id": "S3",
+  "created_at": null,
+  "tracking_mode": "mixed",
+  "review": {
+    "status": "pending",
+    "reviewed_by": [],
+    "reviewed_at": null
+  },
+  "coverage": {
+    "session_ids": [
+      "S1",
+      "S2",
+      "S3"
+    ],
+    "start_reference": "E1",
+    "end_reference": "E5",
+    "cutoff": "E5"
+  },
+  "participants": [
+    {
+      "participant_id": "H1",
+      "display_label": "Researcher 1",
+      "participant_type": "human",
+      "participation_scope": "internal",
+      "model_version": null,
+      "revision_history": []
+    },
+    {
+      "participant_id": "A1",
+      "display_label": "AI Assistant 1",
+      "participant_type": "AI",
+      "participation_scope": "internal",
+      "model_version": null,
+      "revision_history": []
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "RD-001",
+      "description": "Use a baseline comparison",
+      "origin_attribution": {
+        "kind": "individual",
+        "participant_ids": [
+          "H1"
+        ],
+        "candidate_ids": [],
+        "rationale": null
+      },
+      "origin_contribution_id": "C1",
+      "rationale": null,
+      "status": "adopted",
+      "related_decisions": [],
+      "contribution_ids": [
+        "C1",
+        "C2"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E3"
+      ],
+      "status_history": [
+        {
+          "previous_status": null,
+          "new_status": "proposed",
+          "actor_id": "H1",
+          "rationale": null,
+          "evidence_refs": [
+            "E1"
+          ],
+          "effective_at": null
+        },
+        {
+          "previous_status": "proposed",
+          "new_status": "adopted",
+          "actor_id": "H1",
+          "rationale": null,
+          "evidence_refs": [
+            "E3"
+          ],
+          "effective_at": null
+        }
+      ],
+      "review_status": "unreviewed",
+      "revision_history": []
+    },
+    {
+      "decision_id": "RD-002",
+      "description": "Conduct repeated trials",
+      "origin_attribution": {
+        "kind": "individual",
+        "participant_ids": [
+          "A1"
+        ],
+        "candidate_ids": [],
+        "rationale": null
+      },
+      "origin_contribution_id": "C2",
+      "rationale": null,
+      "status": "adopted",
+      "related_decisions": [
+        {
+          "decision_id": "RD-001",
+          "relationship_type": "refines"
+        }
+      ],
+      "contribution_ids": [
+        "C2"
+      ],
+      "evidence_refs": [
+        "E2",
+        "E4"
+      ],
+      "status_history": [
+        {
+          "previous_status": null,
+          "new_status": "proposed",
+          "actor_id": "A1",
+          "rationale": null,
+          "evidence_refs": [
+            "E2"
+          ],
+          "effective_at": null
+        },
+        {
+          "previous_status": "proposed",
+          "new_status": "adopted",
+          "actor_id": "H1",
+          "rationale": null,
+          "evidence_refs": [
+            "E4"
+          ],
+          "effective_at": null
+        }
+      ],
+      "review_status": "unreviewed",
+      "revision_history": []
+    }
+  ],
+  "contributions": [
+    {
+      "contribution_id": "C1",
+      "description": "Propose baseline comparison",
+      "attribution": {
+        "kind": "individual",
+        "participant_ids": [
+          "H1"
+        ],
+        "candidate_ids": [],
+        "rationale": null
+      },
+      "primary_type": "origination",
+      "secondary_tags": [],
+      "decision_ids": [
+        "RD-001"
+      ],
+      "evidence_refs": [
+        "E1"
+      ],
+      "review_status": "unreviewed",
+      "revision_history": []
+    },
+    {
+      "contribution_id": "C2",
+      "description": "Conduct repeated trials to improve the statistical reliability of the experimental evaluation.",
+      "attribution": {
+        "kind": "individual",
+        "participant_ids": [
+          "A1"
+        ],
+        "candidate_ids": [],
+        "rationale": null
+      },
+      "primary_type": "refinement",
+      "secondary_tags": [],
+      "decision_ids": [
+        "RD-001",
+        "RD-002"
+      ],
+      "evidence_refs": [
+        "E2"
+      ],
+      "review_status": "unreviewed",
+      "revision_history": []
+    },
+    {
+      "contribution_id": "C3",
+      "description": "Sensitivity analysis",
+      "attribution": {
+        "kind": "unknown",
+        "participant_ids": [],
+        "candidate_ids": [],
+        "rationale": "Recovered note has no author information."
+      },
+      "primary_type": "origination",
+      "secondary_tags": [],
+      "decision_ids": [],
+      "evidence_refs": [
+        "E5"
+      ],
+      "review_status": "unreviewed",
+      "revision_history": []
+    }
+  ],
+  "interactions": [
+    {
+      "interaction_id": "I1",
+      "actor_id": "A1",
+      "target_kind": "decision",
+      "target_id": "RD-001",
+      "target_participant_ids": [
+        "H1"
+      ],
+      "interaction_type": "agreement",
+      "condition": null,
+      "evidence_refs": [
+        "E2"
+      ],
+      "linked_contribution_id": null,
+      "review_status": "unreviewed",
+      "revision_history": []
+    },
+    {
+      "interaction_id": "I2",
+      "actor_id": "H1",
+      "target_kind": "decision",
+      "target_id": "RD-001",
+      "target_participant_ids": [
+        "H1"
+      ],
+      "interaction_type": "acceptance",
+      "condition": null,
+      "evidence_refs": [
+        "E3"
+      ],
+      "linked_contribution_id": null,
+      "review_status": "unreviewed",
+      "revision_history": []
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "E1",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "H1"
+      ],
+      "source_ref": "local:S1:turn-1",
+      "sequence": 1,
+      "timestamp": null,
+      "excerpt_or_summary": "I propose using a baseline comparison to evaluate our approach.",
+      "representation": "exact_quote",
+      "availability": "available",
+      "revision_history": []
+    },
+    {
+      "evidence_id": "E2",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "A1"
+      ],
+      "source_ref": "local:S1:turn-2",
+      "sequence": 2,
+      "timestamp": null,
+      "excerpt_or_summary": "I agree with using a baseline comparison. I also suggest conducting repeated trials to improve statistical reliability.",
+      "representation": "exact_quote",
+      "availability": "available",
+      "revision_history": []
+    },
+    {
+      "evidence_id": "E3",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "H1"
+      ],
+      "source_ref": "local:S1:turn-3",
+      "sequence": 3,
+      "timestamp": null,
+      "excerpt_or_summary": "Let us adopt the baseline comparison.",
+      "representation": "exact_quote",
+      "availability": "available",
+      "revision_history": []
+    },
+    {
+      "evidence_id": "E4",
+      "session_id": "S2",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "H1"
+      ],
+      "source_ref": "synthetic:S2:E4",
+      "sequence": 1,
+      "timestamp": null,
+      "excerpt_or_summary": "H1 adopts repeated trials.",
+      "representation": "summary",
+      "availability": "available",
+      "revision_history": []
+    },
+    {
+      "evidence_id": "E5",
+      "session_id": "S3",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "H1"
+      ],
+      "source_ref": "synthetic:S3:E5",
+      "sequence": 1,
+      "timestamp": null,
+      "excerpt_or_summary": "H1 recovers an earlier anonymous note proposing sensitivity analysis; author unknown.",
+      "representation": "summary",
+      "availability": "available",
+      "revision_history": []
+    }
+  ],
+  "coverage_limitations": [
+    "Illustrative synthetic data; not empirical results.",
+    "Internal participation scope is assumed for both synthetic participants.",
+    "H1 is assumed to have adoption authority in this synthetic example.",
+    "Recovered note is recorded at discovery; its earlier exact chronological position is unknown. Historical metrics before discovery may be incomplete."
+  ],
+  "reconciliations": []
+}

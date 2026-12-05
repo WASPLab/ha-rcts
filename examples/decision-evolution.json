@@ -1,0 +1,673 @@
+{
+  "schema_version": "0.1.0",
+  "methodology_version": "0.1.0-draft",
+  "checkpoint_id": "synthetic-evolution-CP1",
+  "previous_checkpoint_id": null,
+  "checkpoint_type": "snapshot",
+  "project_id": "synthetic-evolution",
+  "project_scope": "Experimental evaluation design",
+  "session_id": "S1",
+  "created_at": null,
+  "tracking_mode": "prospective",
+  "review": {
+    "status": "pending",
+    "reviewed_by": [],
+    "reviewed_at": null
+  },
+  "coverage": {
+    "session_ids": [
+      "S1"
+    ],
+    "start_reference": "E1",
+    "end_reference": "E12",
+    "cutoff": "E12"
+  },
+  "participants": [
+    {
+      "participant_id": "H1",
+      "display_label": "Researcher 1",
+      "participant_type": "human",
+      "participation_scope": "internal",
+      "model_version": null,
+      "revision_history": []
+    },
+    {
+      "participant_id": "A1",
+      "display_label": "AI Assistant 1",
+      "participant_type": "AI",
+      "participation_scope": "internal",
+      "model_version": null,
+      "revision_history": []
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "RD-001",
+      "description": "Use fixed baseline",
+      "origin_attribution": {
+        "kind": "individual",
+        "participant_ids": [
+          "H1"
+        ],
+        "candidate_ids": [],
+        "rationale": null
+      },
+      "origin_contribution_id": "C1",
+      "rationale": null,
+      "status": "superseded",
+      "related_decisions": [],
+      "contribution_ids": [
+        "C1"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E5"
+      ],
+      "status_history": [
+        {
+          "previous_status": null,
+          "new_status": "proposed",
+          "actor_id": "H1",
+          "rationale": null,
+          "evidence_refs": [
+            "E1"
+          ],
+          "effective_at": null
+        },
+        {
+          "previous_status": "proposed",
+          "new_status": "adopted",
+          "actor_id": "H1",
+          "rationale": "H1 adopts fixed baseline.",
+          "evidence_refs": [
+            "E2"
+          ],
+          "effective_at": null
+        },
+        {
+          "previous_status": "adopted",
+          "new_status": "superseded",
+          "actor_id": "H1",
+          "rationale": "H1 supersedes fixed baseline with adopted matched baseline.",
+          "evidence_refs": [
+            "E5"
+          ],
+          "effective_at": null
+        }
+      ],
+      "review_status": "unreviewed",
+      "revision_history": []
+    },
+    {
+      "decision_id": "RD-002",
+      "description": "Use matched baseline instead, superseding fixed baseline",
+      "origin_attribution": {
+        "kind": "individual",
+        "participant_ids": [
+          "H1"
+        ],
+        "candidate_ids": [],
+        "rationale": null
+      },
+      "origin_contribution_id": "C2",
+      "rationale": null,
+      "status": "adopted",
+      "related_decisions": [
+        {
+          "decision_id": "RD-001",
+          "relationship_type": "supersedes"
+        }
+      ],
+      "contribution_ids": [
+        "C2"
+      ],
+      "evidence_refs": [
+        "E3",
+        "E4"
+      ],
+      "status_history": [
+        {
+          "previous_status": null,
+          "new_status": "proposed",
+          "actor_id": "H1",
+          "rationale": null,
+          "evidence_refs": [
+            "E3"
+          ],
+          "effective_at": null
+        },
+        {
+          "previous_status": "proposed",
+          "new_status": "adopted",
+          "actor_id": "H1",
+          "rationale": "H1 explicitly marks Use matched baseline instead, superseding fixed baseline as adopted.",
+          "evidence_refs": [
+            "E4"
+          ],
+          "effective_at": null
+        }
+      ],
+      "review_status": "unreviewed",
+      "revision_history": []
+    },
+    {
+      "decision_id": "RD-003",
+      "description": "Use randomized baseline as alternative to matched baseline",
+      "origin_attribution": {
+        "kind": "individual",
+        "participant_ids": [
+          "H1"
+        ],
+        "candidate_ids": [],
+        "rationale": null
+      },
+      "origin_contribution_id": "C3",
+      "rationale": null,
+      "status": "rejected",
+      "related_decisions": [
+        {
+          "decision_id": "RD-002",
+          "relationship_type": "alternative_to"
+        }
+      ],
+      "contribution_ids": [
+        "C3"
+      ],
+      "evidence_refs": [
+        "E6",
+        "E7"
+      ],
+      "status_history": [
+        {
+          "previous_status": null,
+          "new_status": "proposed",
+          "actor_id": "H1",
+          "rationale": null,
+          "evidence_refs": [
+            "E6"
+          ],
+          "effective_at": null
+        },
+        {
+          "previous_status": "proposed",
+          "new_status": "rejected",
+          "actor_id": "H1",
+          "rationale": "H1 explicitly marks Use randomized baseline as alternative to matched baseline as rejected.",
+          "evidence_refs": [
+            "E7"
+          ],
+          "effective_at": null
+        }
+      ],
+      "review_status": "unreviewed",
+      "revision_history": []
+    },
+    {
+      "decision_id": "RD-004",
+      "description": "Add repeated trials to matched baseline",
+      "origin_attribution": {
+        "kind": "individual",
+        "participant_ids": [
+          "H1"
+        ],
+        "candidate_ids": [],
+        "rationale": null
+      },
+      "origin_contribution_id": "C4",
+      "rationale": null,
+      "status": "under_review",
+      "related_decisions": [
+        {
+          "decision_id": "RD-002",
+          "relationship_type": "refines"
+        }
+      ],
+      "contribution_ids": [
+        "C4"
+      ],
+      "evidence_refs": [
+        "E8",
+        "E9"
+      ],
+      "status_history": [
+        {
+          "previous_status": null,
+          "new_status": "proposed",
+          "actor_id": "H1",
+          "rationale": null,
+          "evidence_refs": [
+            "E8"
+          ],
+          "effective_at": null
+        },
+        {
+          "previous_status": "proposed",
+          "new_status": "under_review",
+          "actor_id": "H1",
+          "rationale": "H1 explicitly marks Add repeated trials to matched baseline as under_review.",
+          "evidence_refs": [
+            "E9"
+          ],
+          "effective_at": null
+        }
+      ],
+      "review_status": "unreviewed",
+      "revision_history": []
+    },
+    {
+      "decision_id": "RD-005",
+      "description": "Use calibration that depends on matched baseline",
+      "origin_attribution": {
+        "kind": "individual",
+        "participant_ids": [
+          "H1"
+        ],
+        "candidate_ids": [],
+        "rationale": null
+      },
+      "origin_contribution_id": "C5",
+      "rationale": null,
+      "status": "deferred",
+      "related_decisions": [
+        {
+          "decision_id": "RD-002",
+          "relationship_type": "depends_on"
+        }
+      ],
+      "contribution_ids": [
+        "C5"
+      ],
+      "evidence_refs": [
+        "E10",
+        "E11"
+      ],
+      "status_history": [
+        {
+          "previous_status": null,
+          "new_status": "proposed",
+          "actor_id": "H1",
+          "rationale": null,
+          "evidence_refs": [
+            "E10"
+          ],
+          "effective_at": null
+        },
+        {
+          "previous_status": "proposed",
+          "new_status": "deferred",
+          "actor_id": "H1",
+          "rationale": "H1 explicitly marks Use calibration that depends on matched baseline as deferred.",
+          "evidence_refs": [
+            "E11"
+          ],
+          "effective_at": null
+        }
+      ],
+      "review_status": "unreviewed",
+      "revision_history": []
+    },
+    {
+      "decision_id": "RD-006",
+      "description": "Report resource use alongside matched baseline",
+      "origin_attribution": {
+        "kind": "individual",
+        "participant_ids": [
+          "H1"
+        ],
+        "candidate_ids": [],
+        "rationale": null
+      },
+      "origin_contribution_id": "C6",
+      "rationale": null,
+      "status": "proposed",
+      "related_decisions": [
+        {
+          "decision_id": "RD-002",
+          "relationship_type": "related_to"
+        }
+      ],
+      "contribution_ids": [
+        "C6"
+      ],
+      "evidence_refs": [
+        "E12"
+      ],
+      "status_history": [
+        {
+          "previous_status": null,
+          "new_status": "proposed",
+          "actor_id": "H1",
+          "rationale": null,
+          "evidence_refs": [
+            "E12"
+          ],
+          "effective_at": null
+        }
+      ],
+      "review_status": "unreviewed",
+      "revision_history": []
+    }
+  ],
+  "contributions": [
+    {
+      "contribution_id": "C1",
+      "description": "Use fixed baseline",
+      "attribution": {
+        "kind": "individual",
+        "participant_ids": [
+          "H1"
+        ],
+        "candidate_ids": [],
+        "rationale": null
+      },
+      "primary_type": "origination",
+      "secondary_tags": [],
+      "decision_ids": [
+        "RD-001"
+      ],
+      "evidence_refs": [
+        "E1"
+      ],
+      "review_status": "unreviewed",
+      "revision_history": []
+    },
+    {
+      "contribution_id": "C2",
+      "description": "Use matched baseline instead, superseding fixed baseline",
+      "attribution": {
+        "kind": "individual",
+        "participant_ids": [
+          "H1"
+        ],
+        "candidate_ids": [],
+        "rationale": null
+      },
+      "primary_type": "origination",
+      "secondary_tags": [],
+      "decision_ids": [
+        "RD-002"
+      ],
+      "evidence_refs": [
+        "E3"
+      ],
+      "review_status": "unreviewed",
+      "revision_history": []
+    },
+    {
+      "contribution_id": "C3",
+      "description": "Use randomized baseline as alternative to matched baseline",
+      "attribution": {
+        "kind": "individual",
+        "participant_ids": [
+          "H1"
+        ],
+        "candidate_ids": [],
+        "rationale": null
+      },
+      "primary_type": "alternative",
+      "secondary_tags": [],
+      "decision_ids": [
+        "RD-003"
+      ],
+      "evidence_refs": [
+        "E6"
+      ],
+      "review_status": "unreviewed",
+      "revision_history": []
+    },
+    {
+      "contribution_id": "C4",
+      "description": "Add repeated trials to matched baseline",
+      "attribution": {
+        "kind": "individual",
+        "participant_ids": [
+          "H1"
+        ],
+        "candidate_ids": [],
+        "rationale": null
+      },
+      "primary_type": "refinement",
+      "secondary_tags": [],
+      "decision_ids": [
+        "RD-004"
+      ],
+      "evidence_refs": [
+        "E8"
+      ],
+      "review_status": "unreviewed",
+      "revision_history": []
+    },
+    {
+      "contribution_id": "C5",
+      "description": "Use calibration that depends on matched baseline",
+      "attribution": {
+        "kind": "individual",
+        "participant_ids": [
+          "H1"
+        ],
+        "candidate_ids": [],
+        "rationale": null
+      },
+      "primary_type": "origination",
+      "secondary_tags": [],
+      "decision_ids": [
+        "RD-005"
+      ],
+      "evidence_refs": [
+        "E10"
+      ],
+      "review_status": "unreviewed",
+      "revision_history": []
+    },
+    {
+      "contribution_id": "C6",
+      "description": "Report resource use alongside matched baseline",
+      "attribution": {
+        "kind": "individual",
+        "participant_ids": [
+          "H1"
+        ],
+        "candidate_ids": [],
+        "rationale": null
+      },
+      "primary_type": "origination",
+      "secondary_tags": [],
+      "decision_ids": [
+        "RD-006"
+      ],
+      "evidence_refs": [
+        "E12"
+      ],
+      "review_status": "unreviewed",
+      "revision_history": []
+    }
+  ],
+  "interactions": [],
+  "evidence": [
+    {
+      "evidence_id": "E1",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "H1"
+      ],
+      "source_ref": "synthetic:S1:E1",
+      "sequence": 1,
+      "timestamp": null,
+      "excerpt_or_summary": "Use fixed baseline",
+      "representation": "summary",
+      "availability": "available",
+      "revision_history": []
+    },
+    {
+      "evidence_id": "E2",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "H1"
+      ],
+      "source_ref": "synthetic:S1:E2",
+      "sequence": 2,
+      "timestamp": null,
+      "excerpt_or_summary": "H1 adopts fixed baseline.",
+      "representation": "summary",
+      "availability": "available",
+      "revision_history": []
+    },
+    {
+      "evidence_id": "E3",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "H1"
+      ],
+      "source_ref": "synthetic:S1:E3",
+      "sequence": 3,
+      "timestamp": null,
+      "excerpt_or_summary": "Use matched baseline instead, superseding fixed baseline",
+      "representation": "summary",
+      "availability": "available",
+      "revision_history": []
+    },
+    {
+      "evidence_id": "E4",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "H1"
+      ],
+      "source_ref": "synthetic:S1:E4",
+      "sequence": 4,
+      "timestamp": null,
+      "excerpt_or_summary": "H1 explicitly marks Use matched baseline instead, superseding fixed baseline as adopted.",
+      "representation": "summary",
+      "availability": "available",
+      "revision_history": []
+    },
+    {
+      "evidence_id": "E5",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "H1"
+      ],
+      "source_ref": "synthetic:S1:E5",
+      "sequence": 5,
+      "timestamp": null,
+      "excerpt_or_summary": "H1 supersedes fixed baseline with adopted matched baseline.",
+      "representation": "summary",
+      "availability": "available",
+      "revision_history": []
+    },
+    {
+      "evidence_id": "E6",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "H1"
+      ],
+      "source_ref": "synthetic:S1:E6",
+      "sequence": 6,
+      "timestamp": null,
+      "excerpt_or_summary": "Use randomized baseline as alternative to matched baseline",
+      "representation": "summary",
+      "availability": "available",
+      "revision_history": []
+    },
+    {
+      "evidence_id": "E7",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "H1"
+      ],
+      "source_ref": "synthetic:S1:E7",
+      "sequence": 7,
+      "timestamp": null,
+      "excerpt_or_summary": "H1 explicitly marks Use randomized baseline as alternative to matched baseline as rejected.",
+      "representation": "summary",
+      "availability": "available",
+      "revision_history": []
+    },
+    {
+      "evidence_id": "E8",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "H1"
+      ],
+      "source_ref": "synthetic:S1:E8",
+      "sequence": 8,
+      "timestamp": null,
+      "excerpt_or_summary": "Add repeated trials to matched baseline",
+      "representation": "summary",
+      "availability": "available",
+      "revision_history": []
+    },
+    {
+      "evidence_id": "E9",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "H1"
+      ],
+      "source_ref": "synthetic:S1:E9",
+      "sequence": 9,
+      "timestamp": null,
+      "excerpt_or_summary": "H1 explicitly marks Add repeated trials to matched baseline as under_review.",
+      "representation": "summary",
+      "availability": "available",
+      "revision_history": []
+    },
+    {
+      "evidence_id": "E10",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "H1"
+      ],
+      "source_ref": "synthetic:S1:E10",
+      "sequence": 10,
+      "timestamp": null,
+      "excerpt_or_summary": "Use calibration that depends on matched baseline",
+      "representation": "summary",
+      "availability": "available",
+      "revision_history": []
+    },
+    {
+      "evidence_id": "E11",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "H1"
+      ],
+      "source_ref": "synthetic:S1:E11",
+      "sequence": 11,
+      "timestamp": null,
+      "excerpt_or_summary": "H1 explicitly marks Use calibration that depends on matched baseline as deferred.",
+      "representation": "summary",
+      "availability": "available",
+      "revision_history": []
+    },
+    {
+      "evidence_id": "E12",
+      "session_id": "S1",
+      "source_type": "conversation",
+      "source_participant_ids": [
+        "H1"
+      ],
+      "source_ref": "synthetic:S1:E12",
+      "sequence": 12,
+      "timestamp": null,
+      "excerpt_or_summary": "Report resource use alongside matched baseline",
+      "representation": "summary",
+      "availability": "available",
+      "revision_history": []
+    }
+  ],
+  "coverage_limitations": [
+    "Synthetic scenario; H1 has adoption and review authority by stipulation. Embedded evidence summaries are fictional source descriptions, not empirical evidence."
+  ],
+  "reconciliations": []
+}
