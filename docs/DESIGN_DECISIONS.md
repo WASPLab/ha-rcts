@@ -136,3 +136,7 @@ Maintain this register and CHANGELOG.md with each approved change. Record new de
 ## A07-C candidate preparation
 
 RC1 packages approved A07 decisions without changing normative resources. Publication remains blocked by outstanding release-gate checks and owner confirmations.
+
+## RC2 — project contact
+
+Owner confirmed ha-rcts@wasplabs.ca ready; documented as official contact and private reporting channel. No response-time commitment adopted.

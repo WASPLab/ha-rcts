@@ -1,6 +1,6 @@
 # HA-RCTS v0.1.0 — Initial Public Experimental Release (draft)
 
-Candidate: RC1. Publication gate OPEN; not authorized for public distribution yet.
+Candidate: RC2 (contact documentation update). Publication gate OPEN; not authorized for public distribution yet.
 
 ## Included
 - Evidence-based decision, contribution and interaction tracking; seven attribution buckets.

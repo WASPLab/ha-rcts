@@ -50,3 +50,7 @@ Added contextual matrix, historical case checks and synthetic authority clarific
 ## A07-B routing refinements
 
 Implemented approved A07B-D06–D09; schemas and methodology unchanged. Release gate remains open.
+
+## RC2 — project contact
+
+Documented owner-confirmed project email and private reporting guidance. No normative changes.

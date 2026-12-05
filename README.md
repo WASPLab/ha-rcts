@@ -202,6 +202,10 @@ integrations, and empirical evaluations.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines.
 
+## Contact and maintainers
+
+Official project contact and private reporting: [ha-rcts@wasplabs.ca](mailto:ha-rcts@wasplabs.ca). See [maintainers](MAINTAINERS.md) and [private reporting](SECURITY.md).
+
 ## License
 
 HA-RCTS is licensed under the Apache License, Version 2.0.
