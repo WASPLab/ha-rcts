@@ -148,3 +148,11 @@ CV-D06 requires matching attribution kind and unordered confirmed/candidate ID s
 ## VAL-01 — approved validation reliability correction
 
 VAL-01-D01–D05: explicit development dependencies, fail-fast date-time preflight, positive and negative cases, structural rerun, and recorded environment versions. Implemented in validation setup and script.
+
+## REL-01–04 — approved release consistency corrections
+
+REL-D01–D07: synchronize release notes and README, consolidate RC2 assessment, preserve changelog history in reverse milestone order, retain draft identifiers, disclose CV-D06 compatibility implications, and require synchronized candidate documentation for future releases.
+
+## Analytics AN01 development extension
+
+User approved AN-D01–AN-D13 and AN01-D01–AN01-D15. Initial validation-only implementation is in `analytics/`. Metric-specific restrictions, effective-record resolution and full rule branch testing remain outstanding. See `analytics/README.md` and `validation/VALIDATION-AN01.txt`.
