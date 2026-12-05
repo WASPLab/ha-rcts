@@ -16,6 +16,7 @@ Scope: 13 supplied checkpoints. Partial checks are not full rule passes. Human r
 | CV-D03 | pass | 25 assertions, 0 failures; full listed check within supplied snapshots |
 | CV-D04 | unavailable | 0 assertions, 0 failures; remaining rule scope or independent review not verified |
 | CV-D05 | unavailable | 0 assertions, 0 failures; remaining rule scope or independent review not verified |
+| CV-D06 | pass | 25 matching linked decisions; 0 not applicable; 10 targeted cases passed; snapshot comparison only |
 | CV-C01 | pass | 57 assertions, 0 failures; full listed check within supplied snapshots |
 | CV-C02 | unavailable | 0 assertions, 0 failures; remaining rule scope or independent review not verified |
 | CV-I01 | pass | 38 assertions, 0 failures; full listed check within supplied snapshots |

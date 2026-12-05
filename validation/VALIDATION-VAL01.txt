@@ -1,0 +1,43 @@
+PASS date-time '2026-12-05T12:00:00Z': expected valid=True
+PASS date-time '2026-12-05T12:00:00-05:00': expected valid=True
+PASS date-time '2026-02-30T12:00:00Z': expected valid=False
+PASS date-time '2026-12-05': expected valid=False
+PASS date-time '2026-12-05T12:00:00': expected valid=False
+PASS date-time 'not-a-date': expected valid=False
+PASS date-time '': expected valid=False
+PASS missing checker rejected by preflight
+Python 3.13.5
+jsonschema 4.26.0
+rfc3339-validator 0.1.4
+referencing 0.37.0
+PASS schema attribution.schema.json
+PASS schema checkpoint.schema.json
+PASS schema contribution.schema.json
+PASS schema decision.schema.json
+PASS schema evidence.schema.json
+PASS schema interaction.schema.json
+PASS schema participant.schema.json
+PASS schema reconciliation.schema.json
+PASS schema revision.schema.json
+PASS example examples/attribution-research-session.json
+PASS example examples/attribution.example.json
+PASS example examples/basic-research-session.json
+PASS example examples/checkpoint-lifecycle/01.json
+PASS example examples/checkpoint-lifecycle/02.json
+PASS example examples/checkpoint-lifecycle/03.json
+PASS example examples/checkpoint-lifecycle/04.json
+PASS example examples/checkpoint.example.json
+PASS example examples/contribution.example.json
+PASS example examples/critical-research-discussion.json
+PASS example examples/decision-evolution.json
+PASS example examples/decision.example.json
+PASS example examples/evidence.example.json
+PASS example examples/interaction.example.json
+PASS example examples/participant.example.json
+PASS example examples/reconciled-research-session.json
+PASS example examples/reconciliation-lifecycle/01-approved.json
+PASS example examples/reconciliation-lifecycle/02-revoked.json
+PASS example examples/reconciliation-lifecycle/rejected.json
+PASS example examples/reconciliation.example.json
+PASS example examples/revision.example.json
+PASS totals: 9 schemas; 21 examples; 7 date-time cases; 1 missing-checker simulation

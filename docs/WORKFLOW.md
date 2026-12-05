@@ -14,6 +14,8 @@ Identify substantive research ideas, proposals, hypotheses, and decisions that m
 ## Step 4: Intellectual Contribution Identification and Attribution
 Assign each substantive contribution a unique identifier, attribute it to its originating participant or participants, classify its type, associate it with relevant decisions where applicable, and link supporting evidence. Record uncertain or unknown attribution when evidence is insufficient; never force attribution to satisfy reporting requirements.
 
+When a decision links an originating contribution, apply CV-D06 before checkpointing or reporting. Compare attribution kind and unordered confirmed/candidate ID sets at the same supported record state. Flag mismatches for evidence-based review; correct each affected record through its own revision history, never by silent synchronization. Review contradictory rationales separately. Withhold affected metrics while discrepancies remain unresolved.
+
 ## Step 5: Research Interaction Tracking
 Record agreement, disagreement, critical challenges, acceptance, rejection, and requests for justification or evidence independently of origination. Silence, continuation of discussion, and absence of objection must not automatically be interpreted as agreement or acceptance.
 
@@ -81,7 +83,7 @@ Identify candidate duplicates using evidence, register a proposed reconciliation
 
 ## Validation configuration
 
-Use a Draft 2020-12 validator with date-time format checking enabled. Make all nine schemas locally accessible and resolve relative references against the schema directory or an explicitly configured local registry; network access is not required. Consult [Contextual Validation](CONTEXTUAL_VALIDATION.md) for cross-record checks. Initialization templates are not necessarily valid records; populate mandatory placeholders and validate completed records before export.
+Use a Draft 2020-12 validator with date-time format checking enabled. Verify that the date-time checker is registered and rejects invalid timestamps before claiming structural validation passed. For Python development validation, install both `jsonschema` and `rfc3339-validator` and enable `FormatChecker()`; see [validation setup](../validation/README.md). If format enforcement cannot be established, report validation as partial or unavailable, not passed. Make all nine schemas locally accessible and resolve relative references against the schema directory or an explicitly configured local registry; network access is not required. Consult [Contextual Validation](CONTEXTUAL_VALIDATION.md) for cross-record checks. Initialization templates are not necessarily valid records; populate mandatory placeholders and validate completed records before export.
 
 ## Operational state and persistence (A04)
 
@@ -140,7 +142,7 @@ Initialize the three logs in the research record schemas section and the checkpo
 
 #### Tracking state and persistence
 
-Use four logical states: not initialized, active, paused, session ended. Initialize from not initialized; pause active tracking; resume paused tracking; end active or paused tracking; resume from a checkpoint into active tracking from not initialized or ended. Consult `docs/WORKFLOW.md` for transitions and capture/preservation procedures. Checkpoint generation does not change tracking state. Track new contributions only while active; disclose gaps and reconstruct missed intervals only on request with evidence. Distinguish identified (recognized), recorded (structured record produced), and preserved (successful authorized export or storage confirmed). MUST NOT claim persistence from recognition or record creation alone.
+Use four logical states: not initialized, active, paused, session ended. Initialize from not initialized; pause active tracking; resume paused tracking; end active or paused tracking; resume from a checkpoint into active tracking from not initialized or ended. See [Operational state and persistence (A04)](#operational-state-and-persistence-a04) for transitions and capture/preservation procedures. Checkpoint generation does not change tracking state. Track new contributions only while active; disclose gaps and reconstruct missed intervals only on request with evidence. Distinguish identified (recognized), recorded (structured record produced), and preserved (successful authorized export or storage confirmed). MUST NOT claim persistence from recognition or record creation alone.
 
 
 ### 5. Research decision tracking
@@ -234,7 +236,7 @@ Track within available context without interrupting every research turn. At rese
 
 Do not assume background execution, automatic persistence, or complete conversation access. If a record cannot be recovered, identify the gap instead of reconstructing it as fact.
 
-Consult `docs/WORKFLOW.md` for validation failure handling and conservative import conflict resolution. MUST distinguish identifier conflicts from semantic duplicates; never use arbitrary last-write-wins. Preserve recoverable invalid records as clearly labeled recovery artifacts, not valid checkpoints; continue unaffected operations and withhold unreliable metrics. Report checks actually performed and outstanding. Consult `docs/WORKFLOW.md` for checkpoint field semantics, import and migration procedures, and `templates/checkpoint.json` for the canonical template. Validate against the checkpoint and referenced schemas when available; fill placeholders before export. Preserve prior snapshots and stable histories. New revised snapshots require a new ID, predecessor and pending review; explicit review of an unchanged snapshot may update review metadata with researcher knowledge while preserving the prior export. Keep metrics separate. Do not claim formal validation unless performed.
+See [Validation outcomes and recovery](#validation-outcomes-and-recovery) and [Conservative checkpoint import](#conservative-checkpoint-import) for validation failure handling and conservative import conflict resolution. MUST distinguish identifier conflicts from semantic duplicates; never use arbitrary last-write-wins. Preserve recoverable invalid records as clearly labeled recovery artifacts, not valid checkpoints; continue unaffected operations and withhold unreliable metrics. Report checks actually performed and outstanding. See [Detailed checkpoint and recovery procedures](#detailed-checkpoint-and-recovery-procedures) for checkpoint field semantics, import and migration procedures, and `templates/checkpoint.json` for the canonical template. Validate against the checkpoint and referenced schemas when available; fill placeholders before export. Preserve prior snapshots and stable histories. New revised snapshots require a new ID, predecessor and pending review; explicit review of an unchanged snapshot may update review metadata with researcher knowledge while preserving the prior export. Keep metrics separate. Do not claim formal validation unless performed.
 
 
 ### 11. Human review and correction
@@ -248,7 +250,7 @@ Approval Scope Rule: approval applies only to the explicitly identified operatio
 
 On request, generate a report containing checkpoint ID when available, project scope, reporting period and coverage cutoff, participants, schema and methodology versions, evidence coverage, decision status summary, contribution counts and distributions, interaction metrics, selected provenance chains, unresolved attribution, review status, and limitations. Distinguish observations from interpretations. Include evidence references for material attribution claims.
 
-Formal contribution reports MUST include tracking mode, coverage and gaps, structural/contextual/intellectual validation outcomes, canonical resolution status, metric calculation method and record preservation status. Report actual checks and capabilities, not merely specified procedures. This summary is not required in routine conversation. See `docs/WORKFLOW.md`.
+Formal contribution reports MUST include tracking mode, coverage and gaps, structural/contextual/intellectual validation outcomes, canonical resolution status, metric calculation method and record preservation status. Report actual checks and capabilities, not merely specified procedures. This summary is not required in routine conversation. See [Formal report transparency](#formal-report-transparency).
 
 For an AI disclosure statement, describe the documented nature and extent of AI involvement, with relevant counts only when supported. Label the statement as a draft for researcher review. Do not determine authorship, ownership, or policy compliance. Human researchers remain accountable for scientific claims and external disclosure.
 

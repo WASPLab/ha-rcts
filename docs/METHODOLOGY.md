@@ -63,6 +63,8 @@ The following logical descriptions summarize the reference model; the nine JSON 
 
 Maintain project and session IDs, participant IDs, types, and participation scopes, reporting scope, methodology version, and available timestamps or sequence numbers. Use stable evidence references such as session/message IDs, document versions, or researcher-supplied excerpts. Never fabricate missing references or timestamps.
 
+When `origin_contribution_id` is not null, the decision’s `origin_attribution` must match the referenced contribution’s `attribution` in kind, confirmed participant IDs and candidate IDs (compare ID sets without regard to order). Rationales need not be identical; contradictory rationales require semantic review. Apply the requirement to the same record state or supported historical cutoff. If attribution is corrected, review both records and make any necessary evidence-supported corrections through their respective revision histories; never silently overwrite either record. Unresolved discrepancies must be reported and affected metrics withheld as unavailable.
+
 ### Evidence classification and chronology
 
 Evidence records use stable project-unique IDs and may support multiple decisions, contributions, or interactions. The source type is one of `conversation`, `document`, `code`, `experiment`, `dataset`, or `other`. The source reference identifies the original source using an available reference or a clearly marked local reference; use null when unavailable.

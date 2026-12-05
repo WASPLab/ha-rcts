@@ -34,6 +34,10 @@ This document translates the [reference methodology](METHODOLOGY.md) into verifi
 | CV-D04 | Adoption actor resolves and is authorized; evidence supports action | Resolve actor and evidence; review authority | M |
 | CV-D05 | Origin and relationships supported by evidence | Review research context | H |
 
+| CV-D06 | Non-null origin contribution reference has matching attribution kind, confirmed ID set and candidate ID set | Resolve referenced contribution at the same state/cutoff; compare kind and unordered ID sets; mismatch fails, null reference is not applicable, missing required state is unavailable | D |
+
+Contradictory attribution rationales require semantic review under CV-A02/CV-D05; CV-D06 does not establish intellectual correctness.
+
 ## C rules
 
 | Rule | Requirement | Verification procedure | Mode |

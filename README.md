@@ -166,7 +166,7 @@ When required resources are unavailable, the assistant must disclose the resulti
 
 ## Project Status
 
-HA-RCTS v0.1.0 is being prepared as an initial public experimental release. Specification and distribution readiness do not establish empirical reliability. Publication remains subject to the [release gate](docs/RELEASE_GATE.md). This archive is RC1, an unpublished candidate; see [draft release notes](RELEASE_NOTES.md) and [candidate assessment](validation/VALIDATION-A07C.md).
+HA-RCTS v0.1.0 is being prepared as an initial public experimental release. Specification and distribution readiness do not establish empirical reliability. Publication remains subject to the [release gate](docs/RELEASE_GATE.md). This archive is RC2, an unpublished candidate; see [draft release notes](RELEASE_NOTES.md) and [candidate assessment](validation/VALIDATION-A07C.md).
 
 The current skill package includes:
 

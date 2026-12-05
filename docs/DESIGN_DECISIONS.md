@@ -140,3 +140,11 @@ RC1 packages approved A07 decisions without changing normative resources. Public
 ## RC2 — project contact
 
 Owner confirmed ha-rcts@wasplabs.ca ready; documented as official contact and private reporting channel. No response-time commitment adopted.
+
+## CV-01 — approved correction
+
+CV-D06 requires matching attribution kind and unordered confirmed/candidate ID sets for linked decision origins. Rationale conflicts require semantic review; corrections preserve separate revision histories.
+
+## VAL-01 — approved validation reliability correction
+
+VAL-01-D01–D05: explicit development dependencies, fail-fast date-time preflight, positive and negative cases, structural rerun, and recorded environment versions. Implemented in validation setup and script.

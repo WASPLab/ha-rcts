@@ -2,6 +2,10 @@
 
 ## 0.1.0 — unreleased
 
+### RC2 corrections
+- CV-01: added CV-D06 and targeted verification.
+- Integrated previously supplied standalone CS-01, WF-01 and README-01 corrections.
+
 ### A07-C — RC1
 - Added draft release notes and candidate verification assessment; publication gate remains open.
 - Reran schema and example structural checks; no normative changes.
@@ -54,3 +58,7 @@ Implemented approved A07B-D06–D09; schemas and methodology unchanged. Release 
 ## RC2 — project contact
 
 Documented owner-confirmed project email and private reporting guidance. No normative changes.
+
+## VAL-01 — validation reliability
+
+Added explicit date-time validation dependency, fail-fast preflight, reproducible structural checks and environment report. No schema changes.

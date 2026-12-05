@@ -5,3 +5,5 @@
 - A07B-003: general historical reconstruction pending.
 - A07B-004: matrix created; unavailable rules remain open.
 
+
+- VAL-01 (High): silent date-time bypass risk; resolved for the new structural validation procedure. Prior run dependency availability remains unverified.
